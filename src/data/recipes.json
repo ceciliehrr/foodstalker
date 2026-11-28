@@ -8714,17 +8714,27 @@
     "tipsurl": "https://www.godt.no/oppskrift/2191/hellstroems-medisterpoelser-og-medisterkaker",
     "ingredients": [
       {
-        "title": "Medisterpølser",
+        "title": "Medisterdeig",
         "ingredients": [
           {
-            "quantity": "350 g",
+            "quantity": "850 g",
             "name": "svinenakke",
             "details": ""
           },
           {
-            "quantity": "150 g",
+            "quantity": "350 g",
             "name": "spekk",
             "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Til medisterpølsene",
+        "ingredients": [
+          {
+            "quantity": "500 g",
+            "name": "medisterdeig",
+            "details": "se over"
           },
           {
             "quantity": "1.5 ss",
@@ -8764,7 +8774,7 @@
         ]
       },
       {
-        "title": "Til steking",
+        "title": "Til steking av pølsene",
         "ingredients": [
           {
             "quantity": "2 fedd",
@@ -8784,17 +8794,12 @@
         ]
       },
       {
-        "title": "Medisterkaker",
+        "title": "Til medisterkakene",
         "ingredients": [
           {
-            "quantity": "500 g",
-            "name": "svinenakke",
-            "details": ""
-          },
-          {
-            "quantity": "200 g",
-            "name": "spekk",
-            "details": ""
+            "quantity": "700 g",
+            "name": "medisterdeig",
+            "details": "se over"
           },
           {
             "quantity": "1.5 ss",
@@ -8856,10 +8861,14 @@
       },
       {
         "title": "",
-        "description": "For medisterkaker kverner vi medisterdeigen bare 1 runde. Med medisterpølser kjører vi medisterdeigen en gang til med finere kvern, for å få en ryddigere konsistens."
+        "description": "Del medisterdeigen i to: ca. 500 g til pølsene og ca. 700 g til kakene."
       },
       {
         "title": "Medisterpølser",
+        "description": "Kjør medisterdeigen til pølsene en runde til gjennom finere kvern, så får du en ryddigere konsistens. Medisterkakene trenger bare én runde."
+      },
+      {
+        "title": "",
         "description": "Bland alle krydderne og potetmel i en liten bolle."
       },
       {
