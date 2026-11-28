@@ -8,7 +8,7 @@ import sitronEmoji from "../assets/tema/lemon.svg";
 import hostEmoji from "../assets/tema/fallen-leaf.svg";
 
 // Sesongtemaet som fremheves på forsiden (snarveiraden). Bytt når sesongen skifter.
-export const activeTheme = "host";
+export const activeTheme = "jul";
 
 export const themes = {
   jul: {
@@ -17,6 +17,9 @@ export const themes = {
     description:
       "Opplev den beste julematen med våre utvalgte juleoppskrifter. Fra tradisjonell ribbe til julebakst – alt du trenger for en perfekt jul.",
     emoji: juletreEmoji,
+    // Snarveikortet på forsiden ("Utforsk mer")
+    shortcut: "Juleoppskrifter",
+    shortcutEmoji: "🎄",
     dividerText: "God jul!",
     introText: "",
   },
