@@ -1408,8 +1408,8 @@
           },
           {
             "quantity": "1 ts",
-            "name": "ristet sesamfrø (kan kuttes ut",
-            "details": "fisefint)"
+            "name": "ristet sesamfrø",
+            "details": "kan kuttes ut, fisefint"
           }
         ]
       }
@@ -2118,8 +2118,8 @@
           },
           {
             "quantity": "1 dl",
-            "name": "(Hvis vi har",
-            "details": "overs) urter (for eksempel rosmarin)"
+            "name": "urter (for eksempel rosmarin)",
+            "details": "hvis vi har til overs"
           },
           {
             "quantity": "",
@@ -2282,8 +2282,8 @@
         "ingredients": [
           {
             "quantity": "6 dl",
-            "name": "okse",
-            "details": "eller <a href='/oppskrift/kyllingkraft'>kyllingkraft</a>"
+            "name": "okse- eller <a href='/oppskrift/kyllingkraft'>kyllingkraft</a>",
+            "details": ""
           },
           {
             "quantity": "4 ss",
@@ -2647,8 +2647,8 @@
           },
           {
             "quantity": "1.5 l",
-            "name": "okse",
-            "details": "eller grønnsakskraft"
+            "name": "okse- eller grønnsakskraft",
+            "details": ""
           },
           {
             "quantity": "1 stk",
@@ -3680,8 +3680,8 @@
           },
           {
             "quantity": "1 l",
-            "name": "kylling",
-            "details": "eller grønnsakskraft"
+            "name": "kylling- eller grønnsakskraft",
+            "details": ""
           },
           {
             "quantity": "1 klunk",
@@ -4218,8 +4218,8 @@
           },
           {
             "quantity": "Hele denne",
-            "name": "<a href='/oppskrift/red",
-            "details": "curry-paste'>red curry pastaen</a>"
+            "name": "<a href='/oppskrift/red-curry-paste'>red curry pastaen</a>",
+            "details": ""
           },
           {
             "quantity": "0.5 l",
@@ -4664,7 +4664,7 @@
       },
       {
         "title": "",
-        "description": "Ha olivenolje, chili og hvitløk i kald stekepanne og sett på høy varme. Vi bruker nest høyest."
+        "description": "Ha det meste av olivenoljen, chili og hvitløk i kald stekepanne og sett på høy varme. Vi bruker nest høyest."
       },
       {
         "title": "",
@@ -4672,7 +4672,7 @@
       },
       {
         "title": "",
-        "description": "Når pastaen er al dente. Altså smak om den har litt tyggemotstand, men ikke hard. Sil av vannet. Ha i sitronskallet. Skvis over saften av en halv sitron. Og tilsett ca 1 ss olivenolje. Ha i bladpersille og bland alt sammen."
+        "description": "Når pastaen er al dente. Altså smak om den har litt tyggemotstand, men ikke hard. Sil av vannet. Ha i sitronskallet. Skvis over saften av en halv sitron. Og tilsett resten av olivenoljen. Ha i bladpersille og bland alt sammen."
       },
       {
         "title": "",
@@ -5191,7 +5191,7 @@
       },
       {
         "title": "",
-        "description": "Tilsett oksekraft og fortsett å koke ned sausen til den er ca 5 dl. Det tar jo litt tid. Sett på en podkast."
+        "description": "Tilsett oksekraft og fortsett å koke ned sausen til den er ca 5 dl (for 4 porsjoner). Det tar jo litt tid. Sett på en podkast."
       },
       {
         "title": "",
@@ -5935,8 +5935,8 @@
           },
           {
             "quantity": "1 godt lag",
-            "name": "grovt salt (som du tror du skal strø med",
-            "details": "billig)"
+            "name": "grovt salt",
+            "details": "som du tror du skal strø med, billig"
           }
         ]
       },
@@ -7233,8 +7233,8 @@
           },
           {
             "quantity": "1.5 ts",
-            "name": "soyasaus (mindre salt",
-            "details": "thin)"
+            "name": "soyasaus",
+            "details": "mindre salt, thin"
           },
           {
             "quantity": "1 neve",
@@ -8227,8 +8227,8 @@
           },
           {
             "quantity": "nok",
-            "name": "salat",
-            "details": "fire"
+            "name": "salat til fire",
+            "details": ""
           },
           {
             "quantity": "1 -2 ss",
@@ -9318,7 +9318,7 @@
       },
       {
         "title": "",
-        "description": "Nå skal gelatinen løses opp. Kok opp 0.5 dl vann i en liten kjele. Skvis vannet ut av gelatinen og legg i det kokende vannet mens du rører det ut. Ta litt og litt av gangen."
+        "description": "Nå skal gelatinen løses opp. Kok opp vannet i en liten kjele. Skvis vannet ut av gelatinen og legg i det kokende vannet mens du rører det ut. Ta litt og litt av gangen."
       },
       {
         "title": "",
@@ -10434,8 +10434,8 @@
           },
           {
             "quantity": "0.3 ts",
-            "name": "tørket",
-            "details": "knust chiliflak"
+            "name": "tørket chiliflak",
+            "details": "knust"
           },
           {
             "quantity": "2 ss",
@@ -10443,9 +10443,9 @@
             "details": ""
           },
           {
-            "quantity": "olje eller smør",
-            "name": "til steking",
-            "details": ""
+            "quantity": "",
+            "name": "olje eller smør",
+            "details": "til steking"
           },
           {
             "quantity": "tilbehør du liker",
@@ -10605,7 +10605,7 @@
         "ingredients": [
           {
             "quantity": "300 g",
-            "name": "kvernet kyllingfilet/lår uten skinnvog ben",
+            "name": "kvernet kyllingfilet/lår uten skinn og ben",
             "details": "eller kjøp kyllingkjøttdeig ved late dager"
           },
           {
@@ -11020,8 +11020,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "hvitvin-",
-            "details": "rødvin- eller eplecider-eddik"
+            "name": "hvitvin-, rødvin- eller eplecider-eddik",
+            "details": ""
           },
           {
             "quantity": "1 stk",
@@ -12167,8 +12167,8 @@
           },
           {
             "quantity": "2.5 dl",
-            "name": "h",
-            "details": "melk"
+            "name": "H-melk",
+            "details": ""
           },
           {
             "quantity": "30 g",
@@ -12710,8 +12710,8 @@
           },
           {
             "quantity": "2.5 dl",
-            "name": "H",
-            "details": "melk"
+            "name": "H-melk",
+            "details": ""
           },
           {
             "quantity": "0.8 dl",
@@ -12791,11 +12791,11 @@
       },
       {
         "title": "Vaniljekrem",
-        "description": "Ha 2 dl av H-melka, fløte og sukker i en kjele. Del vaniljestangen på langs og skrap ut frøene med den uskarpe enden av kniven. Ha frøene og hele vaniljestangen i kjelen.\r\nRør sammen og varm melkeblandinga til kokepunktet."
+        "description": "Ha H-melka, fløte og sukker i en kjele, men spar litt av melka (ca. en femtedel) til neste steg. Del vaniljestangen på langs og skrap ut frøene med den uskarpe enden av kniven. Ha frøene og hele vaniljestangen i kjelen.\r\nRør sammen og varm melkeblandinga til kokepunktet."
       },
       {
         "title": "",
-        "description": "Visp sammen 0.5 dl H-melk og maisenna i en liten bolle. Visp inn eggeplommene i melka.  Visp inn 2/3 del av den varme melken, litt og litt i eggeblandinga. Det er viktig at det vispes inn litt av gangen ellers koagulerer egget. Hell alt tilbake i kjelen og la det koke opp, og deretter koke i ett minutt. Rør med vispa hele tiden."
+        "description": "Visp sammen melka du sparte og maisenna i en liten bolle. Visp inn eggeplommene i melka.  Visp inn 2/3 del av den varme melken, litt og litt i eggeblandinga. Det er viktig at det vispes inn litt av gangen ellers koagulerer egget. Hell alt tilbake i kjelen og la det koke opp, og deretter koke i ett minutt. Rør med vispa hele tiden."
       },
       {
         "title": "",
@@ -13515,8 +13515,8 @@
         "ingredients": [
           {
             "quantity": "2 skiver",
-            "name": "ribberull eller annet pålegg som passer. (tomat",
-            "details": "mortadella osv)"
+            "name": "ribberull eller annet pålegg som passer",
+            "details": "tomat, mortadella osv."
           }
         ]
       }
@@ -13528,7 +13528,7 @@
       },
       {
         "title": "",
-        "description": "Ha i 1 ss olivenolje og vend deigen i oljen. Dekk bollen med plastfolie. La deigen stå i kjøleskapet i minimum 12 timer. "
+        "description": "Ha i halvparten av olivenoljen til focaccian og vend deigen i oljen. Dekk bollen med plastfolie. La deigen stå i kjøleskapet i minimum 12 timer. "
       },
       {
         "title": "",
@@ -13536,7 +13536,7 @@
       },
       {
         "title": "",
-        "description": "Drypp 1 ss olivenolje i formen. Bruk to gafler til å punktere deigen. Brett deigen slik at du får en rund ball. Ha deigen i den smurte formen og venn inn i oljen. Strekk deigen så utover i formen. Dekk med plasfolie og la den stå i romtemperatur for å heve i 3-4 timer."
+        "description": "Drypp resten av olivenoljen til focaccian i formen. Bruk to gafler til å punktere deigen. Brett deigen slik at du får en rund ball. Ha deigen i den smurte formen og venn inn i oljen. Strekk deigen så utover i formen. Dekk med plasfolie og la den stå i romtemperatur for å heve i 3-4 timer."
       },
       {
         "title": "",
@@ -15117,7 +15117,7 @@
     "steps": [
       {
         "title": "Pasta",
-        "description": "Mål opp eggene. Eggene må være totalt på 185 gram, hvis ikke de er det har du i vann til du får 185 gram."
+        "description": "Mål opp eggene. Til 4 porsjoner skal eggene veie 185 gram til sammen, altså ca. 46 gram per porsjon. Hvis de veier mindre, har du i vann til du får riktig vekt."
       },
       {
         "title": "",
@@ -15278,9 +15278,9 @@
             "details": ""
           },
           {
-            "quantity": "",
-            "name": "smak",
-            "details": "med salt"
+            "quantity": "smak til",
+            "name": "med salt",
+            "details": ""
           }
         ]
       },
@@ -16565,8 +16565,8 @@
         "title": "Utstyr",
         "ingredients": [
           {
-            "quantity": "tråd/hyssing som kan brukes i mat",
-            "name": "",
+            "quantity": "",
+            "name": "tråd/hyssing som kan brukes i mat",
             "details": ""
           }
         ]
@@ -17141,8 +17141,8 @@
           },
           {
             "quantity": "1 -2 dråper",
-            "name": "<a href='https://www.vinmonopolet.no/Land/Trinidad",
-            "details": "og-Tobago/Angostura-Aromatic-Bitters/p/19604'>Angostura bitters</a>"
+            "name": "<a href='https://www.vinmonopolet.no/Land/Trinidad-og-Tobago/Angostura-Aromatic-Bitters/p/19604'>Angostura bitters</a>",
+            "details": ""
           },
           {
             "quantity": "1 stk",
