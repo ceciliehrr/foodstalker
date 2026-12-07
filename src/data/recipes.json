@@ -18191,7 +18191,7 @@
     "longDescription": "Havregrøt er jo frokost hele året, men i desember fortjener den litt ekstra. Med pepperkakekrydder i grøten og kirsebær, sjokolade og ristede mandler på toppen smaker den nesten som riskrem – bare at du spiser den til frokost. ",
     "time": 10,
     "portions": 1,
-    "tips": "Rist et helt brett med mandler og lag en stor porsjon pepperkakekrydder på en gang, så er julefrokosten klar på fem minutter resten av desember. Vaniljekesam kan byttes ut med vaniljeskyr, yoghurt eller lignende.",
+    "tips": "Lag ditt eget pepperkakekrydder: bland 4 ss kanel, 4 ss ingefær, 2 ss nellik og 2 ss kardemomme (alt malt) i et glass med lokk. Det holder seg lenge og er digg i alt fra pannekaker til gløgg. Rist et helt brett med mandler på en gang også, så er julefrokosten klar på fem minutter resten av desember. Vaniljekesam kan byttes ut med vaniljeskyr, yoghurt eller lignende.",
     "chef": "theasmaker og Cecilie",
     "tipsurl": "https://www.instagram.com/theasmaker/",
     "ingredients": [
@@ -18221,7 +18221,7 @@
           {
             "quantity": "0.5 ts",
             "name": "pepperkakekrydder",
-            "details": "se oppskrift under"
+            "details": "se tips for hjemmelaget"
           }
         ]
       },
@@ -18254,38 +18254,9 @@
             "details": ""
           }
         ]
-      },
-      {
-        "title": "Pepperkakekrydder",
-        "ingredients": [
-          {
-            "quantity": "4 ss",
-            "name": "kanel",
-            "details": "malt"
-          },
-          {
-            "quantity": "4 ss",
-            "name": "ingefær",
-            "details": "malt"
-          },
-          {
-            "quantity": "2 ss",
-            "name": "nellik",
-            "details": "malt"
-          },
-          {
-            "quantity": "2 ss",
-            "name": "kardemomme",
-            "details": "malt"
-          }
-        ]
       }
     ],
     "steps": [
-      {
-        "title": "Pepperkakekrydder",
-        "description": "Bland kanel, ingefær, nellik og kardemomme i et glass med lokk. Det blir mye – resten holder seg lenge og er digg i alt fra pannekaker til gløgg."
-      },
       {
         "title": "Mandler",
         "description": "Rist mandlene i ovnen på 180 grader i 13–15 minutter. La dem avkjøles og hakk dem grovt."
