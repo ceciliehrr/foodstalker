@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import ImageGallery from "../../components/ImageGallery.vue";
 import Ingredients from "../../components/Ingredients.vue";
 import getRecipes from "../../data/recipes.json";
-import { Image } from "astro:assets";
+import { Image, getImage, inferRemoteSize } from "astro:assets";
 import Description from "../../components/Description.astro";
 import StepByStep from "../../components/StepByStep.astro";
 import Divider from "../../components/Divider.astro";
@@ -26,8 +26,36 @@ export async function getStaticPaths() {
 const { id } = Astro.params;
 const { post } = Astro.props;
 
-const images = post.images;
 const mainImage = post.imageurl;
+
+// Galleri-bildene optimaliseres ved bygg (WebP) i stedet for å sende originalfilen fra
+// Bunny — noen originaler er 6000 px / opptil 26 MB. 1200 px dekker mobil med 3x-skjerm
+// (én kolonne i full bredde), quality 85 er samme som hovedbildet.
+const images = await Promise.all(
+  (post.images ?? [])
+    .filter((image: any) => image.url)
+    .map(async (image: any) => {
+      // Høyden må regnes ut fra originalens forhold — med bare width + inferSize beholder
+      // Astro originalhøyden og bildet blir beskåret/strukket.
+      const original = await inferRemoteSize(image.url);
+      const width = Math.min(1200, original.width);
+      const optimized = await getImage({
+        src: image.url,
+        width,
+        height: Math.round((width * original.height) / original.width),
+        widths: [400, 800, 1200].filter((w) => w < width).concat(width),
+        format: "webp",
+        quality: 85,
+      });
+      return {
+        ...image,
+        url: optimized.src,
+        srcset: optimized.srcSet.attribute,
+        width: optimized.attributes.width,
+        height: optimized.attributes.height,
+      };
+    })
+);
 
 const title = post.title;
 

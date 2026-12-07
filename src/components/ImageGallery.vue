@@ -4,6 +4,10 @@
       <img
         class="image-gallery__image"
         :src="image.url"
+        :srcset="image.srcset"
+        sizes="(max-width: 450px) 100vw, 33vw"
+        :width="image.width"
+        :height="image.height"
         :alt="image.alt || 'Recipe image'"
         loading="lazy"
         decoding="async"
