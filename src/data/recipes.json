@@ -18191,7 +18191,7 @@
     "longDescription": "Havregrøt er jo frokost hele året, men i desember fortjener den litt ekstra. Med pepperkakekrydder i grøten og kirsebær, sjokolade og ristede mandler på toppen smaker den nesten som riskrem – bare at du spiser den til frokost. ",
     "time": 10,
     "portions": 1,
-    "tips": "Lag ditt eget pepperkakekrydder: bland 4 ss kanel, 4 ss ingefær, 2 ss nellik og 2 ss kardemomme (alt malt) i et glass med lokk. Det holder seg lenge og er digg i alt fra pannekaker til gløgg. Rist et helt brett med mandler på en gang også, så er julefrokosten klar på fem minutter resten av desember. Vaniljekesam kan byttes ut med vaniljeskyr, yoghurt eller lignende.",
+    "tips": "Lag ditt eget pepperkakekrydder: bland 4 ss kanel, 4 ss ingefær, 2 ss nellik og 2 ss kardemomme (alt malt) i et glass med lokk. Det holder seg lenge og er digg i alt fra pannekaker til gløgg. Rist et helt brett med mandler på en gang også, så er julefrokosten klar på fem minutter resten av desember. Vaniljeskyr kan byttes ut med vaniljekesam, yoghurt eller lignende.",
     "chef": "theasmaker og Cecilie",
     "tipsurl": "https://www.instagram.com/theasmaker/",
     "ingredients": [
@@ -18234,13 +18234,13 @@
             "details": "ristet"
           },
           {
-            "quantity": "smak til",
+            "quantity": "1 ss",
             "name": "kirsebærsyltetøy",
-            "details": "uten tilsatt sukker"
+            "details": ""
           },
           {
-            "quantity": "smak til",
-            "name": "vaniljekesam",
+            "quantity": "1 ss",
+            "name": "vaniljeskyr",
             "details": ""
           },
           {
@@ -18267,7 +18267,7 @@
       },
       {
         "title": "Topping",
-        "description": "Ha grøten i en skål og topp med en klatt vaniljekesam, kirsebærsyltetøy, ristede mandler, rosiner og hakket mørk sjokolade."
+        "description": "Ha grøten i en skål og topp med vaniljeskyr, kirsebærsyltetøy, ristede mandler, rosiner og hakket mørk sjokolade."
       }
     ],
     "images": [
