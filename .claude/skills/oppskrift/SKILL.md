@@ -80,18 +80,59 @@ prøver å hente/optimalisere eksterne bilder ved bygg). `npm run dev` går fint
 akkurat den siden. Legg gjerne inn 6 tomme `images`-slots (riktig orientation-mønster, tom
 `url`/`alt`) som brukeren selv fyller inn etter fotografering.
 
+## Bildebehandling (brukerens arbeidsflyt)
+
+Brukeren redigerer bildene selv i **Lightroom Classic** før de lastes opp:
+
+1. **Auto** (autofiks) i Basic-panelet.
+2. Preset **Food → FD01**.
+3. **Ingen beskjæring.** Nettsiden beskjærer selv med `object-fit: cover` der det trengs, og
+   Astro konverterer til WebP og riktig størrelse ved bygg. Ikke foreslå beskjæring, Photoshop
+   eller egen WebP-konvertering.
+4. Eksporterer to versjoner av hvert bilde: én **stor** (arkiv) og én som er **maks 300 KB**
+   (JPEG, sRGB, «Limit File Size To: 300 K»). **Det er de små som lastes opp til Bunny** og
+   brukes på nettsiden. Tidligere oppskrifter ligger på ca. 300–360 KB per bilde.
+   **Image Sizing må være på** (Resize to Fit → Long Edge ca. 1600 px): uten det eksporteres
+   full 6000 px, og Lightroom klarer ikke å nå 300 KB — filene blir 1–2 MB likevel. Nettsiden
+   viser bildene på maks 800 px bredde, så 1600 px holder også for retina.
+
+5. Web-eksporten har **egen eksport-preset og egen mappe** (aldri samme mappe som de store), med
+   **Existing Files: Overwrite WITHOUT WARNING** — da beholder en re-eksport samme filnavn.
+   Brukeren purger Bunny-cachen selv etter re-opplasting.
+
+Sjekk filstørrelsene når du lister en Bunny-mappe: ligger bildene på 1–2 MB / 6000 px, mangler
+Image Sizing i eksporten (skjedde med `julehavregrøt` des. 2026) — si fra til brukeren. Filnavn
+med `-2`/`-3` er Lightroom sin navnekollisjon i eksportmappen, ikke en egen versjon.
+
+Når du hjelper med bilder: gjenta denne flyten (f.eks. ved spørsmål om eksport eller Lightroom),
+og husk at det trengs 3 liggende + 3 stående bilder (se orientation-mønsteret over).
+
+## Regler avtalt med brukeren (des. 2026)
+
+- **Navn:** Bunny-mappen heter `ÅR/<id>`, nøyaktig lik oppskriftens `id` — æøå beholdes. Skriv
+  æøå rått i URL-ene i `recipes.json` (ikke `%C3%B8`), URL-encode kun i curl-kall. Eldre
+  oppskrifter har ofte annet mappenavn enn id og blandet encoding — ikke rett dem.
+- **Bildevalg:** Brukeren sikter på å laste opp nøyaktig 3 liggende + 3 stående. Er det flere
+  eller færre: lag et forslag og **spør brukeren** før det skrives inn.
+- **For få bilder av én orientering:** gjenbruk et bilde av samme orientering to ganger (ikke
+  placeholder). Nevn det i forslaget du viser brukeren.
+- **Hovedbilde (`imageurl`):** spør alltid brukeren — aldri velg selv.
+
 ## Hente bilder fra Bunny CDN
 
-Brukeren laster ofte opp bilder til Bunny Storage før oppskriften skal skrives, og har CLI-en
-`bunny` installert og innlogget på sin maskin.
+Brukeren laster ofte opp bilder til Bunny Storage før oppskriften skal skrives.
 
-1. Sjekk først om `bunny` finnes i *denne* shell-sesjonen (`which bunny`). Den er ofte **ikke**
-   det, selv om brukeren er logget inn — CLI-en kan være installert/innlogget i en annen terminal
-   på deres maskin, utenfor det Claude Code har tilgang til. Ikke anta at "logget inn" betyr
-   tilgjengelig her.
-2. Hvis kommandoen ikke finnes i denne sesjonen: be brukeren selv kjøre listekommandoen (i egen
-   terminal, eller prefikset med `!` i chatten) og lime inn output til deg, f.eks.:
-   `bunny storage files list "ÅR/mappenavn"`.
+1. **Liste filer i en mappe:** `.env` har `BUNNY_STORAGE_KEY` — en **read-only**-nøkkel til
+   storage-sonen `foodstalker` (gitignored, aldri skriv ut verdien). Bruk hovedendepunktet
+   `storage.bunnycdn.com` (`se.storage...` gir 401):
+   ```bash
+   set -a && . ./.env && set +a
+   curl -s -H "AccessKey: $BUNNY_STORAGE_KEY" \
+     "https://storage.bunnycdn.com/foodstalker/ÅR/mappenavn-url-encodet/"
+   ```
+   Svaret er JSON med `ObjectName` og `Length` per fil. Nøkkelen kan ikke laste opp eller slette.
+2. Mangler nøkkelen: be brukeren lime inn filnavnene fra Bunny-dashbordet (merk alt i mappen og
+   kopier). `bunny`-CLI-en er ikke installert i Claude Code-sesjonen.
 3. Selve bildefilene er offentlig tilgjengelige på `https://foodstalker.b-cdn.net/ÅR/mappenavn/fil.jpg`
    — ingen autentisering trengs for å laste dem ned med `curl`. Mappenavn med norske tegn (æøå) må
    URL-encodes i curl-kallet (`%C3%B8` for `ø` osv.), men lagres **rått** (ikke encodet) i
@@ -100,9 +141,9 @@ Brukeren laster ofte opp bilder til Bunny Storage før oppskriften skal skrives,
    `sips -g pixelWidth -g pixelHeight fil.jpg` (landscape når bredde > høyde), og bruk `Read`
    -verktøyet på de lokale filene for å faktisk se motivet — det trengs for å skrive treffende
    alt-tekster og for å plukke riktige 6 bilder (se under).
-5. Det er vanlig å ha flere bilder tilgjengelig enn de 6 som trengs til orientation-mønsteret. Velg
+5. Det er vanlig å ha flere bilder tilgjengelig enn de 6 som trengs til orientation-mønsteret. Foreslå
    de 6 som forteller historien best (ingredienser → prosess → ferdig rett → evt. serveringsforslag)
-   i stedet for bare de første 6 alfabetisk/kronologisk.
+   i stedet for bare de første 6 alfabetisk/kronologisk — og spør brukeren før du skriver dem inn.
 6. Hovedbildet (topplevel `imageurl`) trenger ikke gjentas i `images`-arrayet (71 av 110 sjekket
    oppskrifter gjør ikke det), men gjøres det, ligger det oftest i siste `portrait`-slot — det er et
    vanlig mønster, ikke en fast regel.

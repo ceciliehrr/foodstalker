@@ -1207,7 +1207,15 @@
         "alt": "dyp tallerken med knokesupp med et dryss persille på."
       }
     ],
-    "keywords": ["suppe", "gris", "grønnskaker", "sunt", "svin", "senior", "høst"]
+    "keywords": [
+      "suppe",
+      "gris",
+      "grønnskaker",
+      "sunt",
+      "svin",
+      "senior",
+      "høst"
+    ]
   },
   {
     "id": "nakkekotelett-med-plommer",
@@ -11381,7 +11389,16 @@
         "alt": "eplekake"
       }
     ],
-    "keywords": ["kake", "epler", "rask", "middag", "søtt", "dessert", "senior", "høst"]
+    "keywords": [
+      "kake",
+      "epler",
+      "rask",
+      "middag",
+      "søtt",
+      "dessert",
+      "senior",
+      "høst"
+    ]
   },
   {
     "id": "gravet-laks",
@@ -18162,5 +18179,158 @@
       "sjokolade",
       "søtt"
     ]
+  },
+  {
+    "id": "julehavregrøt",
+    "imageurl": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01814.jpg",
+    "alt": "havregrøt med kirsebærsyltetøy, mandler og rosiner i blå porselensskål, med appelsinskiver og kanelstang rundt",
+    "title": "Julehavregrøt",
+    "date": "2026-12-07",
+    "category": "hverdag",
+    "description": "Hverdagsgrøten tar på seg julestasen, hilsen rampenissen som har lagt til denne oppskriften i skjul!",
+    "longDescription": "Havregrøt er jo frokost hele året, men i desember fortjener den litt ekstra. Med pepperkakekrydder i grøten og kirsebær, sjokolade og ristede mandler på toppen smaker den nesten som riskrem – bare at du spiser den til frokost. ",
+    "time": 10,
+    "portions": 1,
+    "tips": "Rist et helt brett med mandler og lag en stor porsjon pepperkakekrydder på en gang, så er julefrokosten klar på fem minutter resten av desember. Vaniljekesam kan byttes ut med vaniljeskyr, yoghurt eller lignende.",
+    "chef": "theasmaker og Cecilie",
+    "tipsurl": "https://www.instagram.com/theasmaker/",
+    "ingredients": [
+      {
+        "title": "Grøt",
+        "ingredients": [
+          {
+            "quantity": "1.5 dl",
+            "name": "vann",
+            "details": ""
+          },
+          {
+            "quantity": "0.75 dl",
+            "name": "lettmelk",
+            "details": ""
+          },
+          {
+            "quantity": "0.75 dl",
+            "name": "lettkokte havregryn",
+            "details": ""
+          },
+          {
+            "quantity": "0.13 ts",
+            "name": "salt",
+            "details": "en klype"
+          },
+          {
+            "quantity": "0.5 ts",
+            "name": "pepperkakekrydder",
+            "details": "se oppskrift under"
+          }
+        ]
+      },
+      {
+        "title": "Topping",
+        "ingredients": [
+          {
+            "quantity": "smak til",
+            "name": "mandler",
+            "details": "ristet"
+          },
+          {
+            "quantity": "smak til",
+            "name": "kirsebærsyltetøy",
+            "details": "uten tilsatt sukker"
+          },
+          {
+            "quantity": "smak til",
+            "name": "vaniljekesam",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "mørk sjokolade",
+            "details": "hakket"
+          },
+          {
+            "quantity": "smak til",
+            "name": "rosiner",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Pepperkakekrydder",
+        "ingredients": [
+          {
+            "quantity": "4 ss",
+            "name": "kanel",
+            "details": "malt"
+          },
+          {
+            "quantity": "4 ss",
+            "name": "ingefær",
+            "details": "malt"
+          },
+          {
+            "quantity": "2 ss",
+            "name": "nellik",
+            "details": "malt"
+          },
+          {
+            "quantity": "2 ss",
+            "name": "kardemomme",
+            "details": "malt"
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Pepperkakekrydder",
+        "description": "Bland kanel, ingefær, nellik og kardemomme i et glass med lokk. Det blir mye – resten holder seg lenge og er digg i alt fra pannekaker til gløgg."
+      },
+      {
+        "title": "Mandler",
+        "description": "Rist mandlene i ovnen på 180 grader i 13–15 minutter. La dem avkjøles og hakk dem grovt."
+      },
+      {
+        "title": "Grøt",
+        "description": "Ha vann, melk, havregryn, salt og pepperkakekrydder i en liten kjele. Kok opp under omrøring og la det småkoke et par minutter til grøten er tykk og kremete."
+      },
+      {
+        "title": "Topping",
+        "description": "Ha grøten i en skål og topp med en klatt vaniljekesam, kirsebærsyltetøy, ristede mandler, rosiner og hakket mørk sjokolade."
+      }
+    ],
+    "images": [
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01855.jpg",
+        "alt": "ingredienser på kjøkkenbenken: havregryn, melk, skyr, mandler, rosiner, kirsebærsyltetøy, mørk sjokolade og pepperkakekrydder"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01826.jpg",
+        "alt": "nærbilde av havregrøt toppet med kirsebærsyltetøy, mandler og rosiner"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01839-3.jpg",
+        "alt": "julehavregrøt i blå porselensskål sett ovenfra, med tørkede appelsinskiver og julekuler"
+      },
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01837.jpg",
+        "alt": "havregrøt med topping på kjøkkenhåndkle, omgitt av kanelstenger, mandler og appelsinskiver"
+      },
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01839.jpg",
+        "alt": "julefrokost med havregrøt i blå skål på mørkt trebord"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/julehavregrøt/DSC01814.jpg",
+        "alt": "havregrøt med kirsebærsyltetøy, mandler og rosiner i blå porselensskål, med appelsinskiver og kanelstang rundt"
+      }
+    ],
+    "keywords": ["havregrøt", "grøt", "jul", "frokost", "pepperkakekrydder"]
   }
 ]
