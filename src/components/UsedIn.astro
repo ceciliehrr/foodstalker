@@ -1,0 +1,36 @@
+---
+// «Brukes i»: andre oppskrifter som lenker til denne (f.eks. kyllingkraft → supper).
+import Divider from "./Divider.astro";
+import RecipeMiniList from "./RecipeMiniList.astro";
+import { getUsedIn } from "../utils/recipeLinks.js";
+
+export interface Props {
+  recipeId: string;
+}
+const usedIn = getUsedIn(Astro.props.recipeId);
+---
+
+{
+  usedIn.length > 0 && (
+    <section class="fs-usedin">
+      <Divider text="Brukes i" />
+      <RecipeMiniList recipes={usedIn} />
+      <p class="fs-usedin__more">
+        Flere byggeklosser finner du under{" "}
+        <a href="/grunnoppskrifter">grunnoppskrifter</a>.
+      </p>
+    </section>
+  )
+}
+
+<style lang="scss">
+  .fs-usedin {
+    max-width: 60rem;
+    margin: 2rem auto;
+
+    &__more {
+      text-align: center;
+      margin-top: 1rem;
+    }
+  }
+</style>
