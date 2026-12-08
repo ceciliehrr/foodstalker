@@ -51,14 +51,19 @@ Ingrediensdataene brukes til **porsjonsskalering** (må bli riktig) og senere en
 **`quantity` – bare tre varianter:**
 1. Tall + enhet: `"200 g"`, `"1.5 dl"`, `"2-3 ss"` (punktum som desimaltegn).
 2. `"ca."` + tall + enhet: `"ca. 600 g"` – skaleres, beholder «ca.».
-3. `"smak til"` – den eneste frasen for alt som ikke er målt (også stekefett og pynt).
+3. `"smak til"` – bare for det man faktisk smaker til med: salt, pepper, syre, sukker/honning,
+   sennep o.l. i en saus. **Ikke** for stekefett, urter, pynt eller tilbehør – der brukes et
+   kjøkkenmål (`1-2 ss` olje til steking, `1 neve` koriander, `1 håndfull` isbiter) og resten
+   av forklaringen i `details`.
 
 Tom `quantity` er ikke lov. Annen tekst («Husk:», «hakket», «bland inn», «nok») hører ikke hjemme
 i `quantity`.
 
 **Enheter – fast liste, kjøkkenmål er lov, med riktig entall/flertall:** g, kg, dl, l, cl, ss, ts,
 krm, stk, fedd, pakke, pose/poser, boks/bokser, og kjøkkenmål som neve/never, klype/klyper, dryss,
-skvis, klunk/klunker, kvast, bunt, skive/skiver, håndfull/håndfuller. Beskrivende ord som «liten»,
+skvis, klunk/klunker, kvast, bunt, skive/skiver, håndfull/håndfuller, beger, glass, m (meter), kurv, blad/blader, stilk/stilker,
+remse/remser, plate/plater, flaske, dråpe/dråper, tommel, og `oppskrift` (for en hel
+grunnoppskrift det lenkes til, f.eks. `1 oppskrift` pasta). Beskrivende ord som «liten»,
 «stor», «rause», «godt» er ikke enheter.
 
 **`name` – én vare per linje, samme vare heter det samme:**
@@ -71,6 +76,9 @@ skvis, klunk/klunker, kvast, bunt, skive/skiver, håndfull/håndfuller. Beskrive
   ødela oppskrifter (fersk gjær ble «gjær»).
 - Ord om **hva man gjør hjemme** står i `details`: hakket, finhakket, kuttet, revet, kald,
   romtemperert (`persille` / `hakket`).
+
+**Endringer som kan påvirke smak eller forståelse** (nye/gjettede mengder, endret navn,
+flytting ut av ingredienslisten) skal alltid listes eksplisitt for brukeren.
 
 **Opprydding i eksisterende data:** aldri masseendring rett på `master`. Egen branch, små bolker
 per regel med lesbar før→etter-liste som brukeren ser gjennom, og et sjekkskript som bekrefter at
