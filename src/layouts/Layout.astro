@@ -1,5 +1,6 @@
 ---
 import Navbar from "../components/Navbar.vue";
+import { activeTheme } from "../config/themes.js";
 import Footer from "../components/Footer.vue";
 import "../styles/main.scss";
 export interface Props {
@@ -67,7 +68,14 @@ const {
   </head>
 
   <body class={hideFoodstalkerLayout ? "" : "fs-body"}>
-    {!hideFoodstalkerLayout && <Navbar client:idle />}
+    {
+      !hideFoodstalkerLayout && (
+        <Navbar
+          client:idle
+          showNisse={activeTheme === "jul" && Astro.url.pathname === "/"}
+        />
+      )
+    }
     <main
       class={hideFoodstalkerLayout
         ? ""

@@ -65,6 +65,7 @@
         </div>
         <span v-else><span class="close"></span></span>
       </button>
+      <Rampenisse v-if="showNisse" />
     </div>
     <nav class="mobile-menu" v-show="showMobileMenu">
       <ul>
@@ -123,7 +124,14 @@
 </template>
 
 <script>
+import Rampenisse from "./Rampenisse.vue";
+
 export default {
+  components: { Rampenisse },
+  props: {
+    // Rampenissen som drysser snø – settes av Layout.astro i julen på forsiden
+    showNisse: { type: Boolean, default: false },
+  },
   data() {
     return {
       showMobileMenu: false,
