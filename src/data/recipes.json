@@ -64,8 +64,8 @@
           },
           {
             "quantity": "1 neve",
-            "name": "hakket persille",
-            "details": "til pynt"
+            "name": "persille",
+            "details": "hakket, til pynt"
           },
           {
             "quantity": "smak til",
@@ -74,8 +74,8 @@
           },
           {
             "quantity": "smak til",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           },
           {
             "quantity": "1-2 ss",
@@ -339,13 +339,13 @@
           },
           {
             "quantity": "1 neve",
-            "name": "finhakket fersk thaibasilikum",
-            "details": "du kan bruke vanlig fersk basilikum"
+            "name": "fersk thaibasilikum",
+            "details": "finhakket, du kan bruke vanlig fersk basilikum"
           },
           {
             "quantity": "1 neve",
-            "name": "finhakket fersk koriander",
-            "details": ""
+            "name": "fersk koriander",
+            "details": "finhakket"
           },
           {
             "quantity": "1 boks",
@@ -662,7 +662,7 @@
         "ingredients": [
           {
             "quantity": "1 stk",
-            "name": "løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -747,7 +747,7 @@
           },
           {
             "quantity": "0.5 stk",
-            "name": "løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -868,7 +868,7 @@
           },
           {
             "quantity": "2 stk",
-            "name": "løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -883,8 +883,8 @@
           },
           {
             "quantity": "1.5 ts",
-            "name": "sort pepper",
-            "details": "knust"
+            "name": "pepper",
+            "details": "sort, knust"
           },
           {
             "quantity": "5 stk",
@@ -963,8 +963,8 @@
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket ingefær",
-            "details": ""
+            "name": "ingefær",
+            "details": "finhakket"
           }
         ]
       },
@@ -1121,8 +1121,8 @@
           },
           {
             "quantity": "1 ss",
-            "name": "svart pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "svart"
           },
           {
             "quantity": "3 stk",
@@ -1287,8 +1287,8 @@
           },
           {
             "quantity": "smak til",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           },
           {
             "quantity": "1-2 ss",
@@ -1431,8 +1431,8 @@
           },
           {
             "quantity": "1 ts",
-            "name": "ristet sesamfrø",
-            "details": "kan kuttes ut, fisefint"
+            "name": "sesamfrø",
+            "details": "ristet, kan kuttes ut, fisefint"
           }
         ]
       }
@@ -1644,8 +1644,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "revet fersk ingefær",
-            "details": ""
+            "name": "fersk ingefær",
+            "details": "revet"
           },
           {
             "quantity": "3 fedd",
@@ -2006,8 +2006,8 @@
           },
           {
             "quantity": "smak til",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           },
           {
             "quantity": "1-2 ss",
@@ -2016,8 +2016,8 @@
           },
           {
             "quantity": "50 g",
-            "name": "revet parmesan",
-            "details": "så mye du liker"
+            "name": "parmesan",
+            "details": "revet, så mye du liker"
           }
         ]
       }
@@ -2300,8 +2300,8 @@
           },
           {
             "quantity": "smak til",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           },
           {
             "quantity": "1-2 ss",
@@ -2345,8 +2345,8 @@
           },
           {
             "quantity": "2 stk",
-            "name": "knuste hvitløkfedd",
-            "details": ""
+            "name": "hvitløkfedd",
+            "details": "knuste"
           },
           {
             "quantity": "4 ss",
@@ -2660,8 +2660,8 @@
           },
           {
             "quantity": "1 ts",
-            "name": "knust karve",
-            "details": ""
+            "name": "karve",
+            "details": "knust"
           },
           {
             "quantity": "0.5 ts",
@@ -2856,8 +2856,8 @@
           },
           {
             "quantity": "1 stk",
-            "name": "rød løk",
-            "details": "liten"
+            "name": "liten rødløk",
+            "details": ""
           },
           {
             "quantity": "0.5 stk",
@@ -3851,7 +3851,7 @@
         "ingredients": [
           {
             "quantity": "2 stk",
-            "name": "gule løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -4038,8 +4038,8 @@
           },
           {
             "quantity": "1 ss",
-            "name": "hakket ingefær",
-            "details": ""
+            "name": "ingefær",
+            "details": "hakket"
           },
           {
             "quantity": "1-2 ss",
@@ -4139,7 +4139,7 @@
           },
           {
             "quantity": "1 stk",
-            "name": "løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -4485,8 +4485,8 @@
           },
           {
             "quantity": "50 g",
-            "name": "finhakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "finhakket"
           },
           {
             "quantity": "20 stk",
@@ -4495,8 +4495,8 @@
           },
           {
             "quantity": "200 g",
-            "name": "kaldt smør i terninger",
-            "details": ""
+            "name": "smør",
+            "details": "kaldt, i terninger"
           },
           {
             "quantity": "1-2 ss",
@@ -5047,8 +5047,8 @@
           },
           {
             "quantity": "100 g",
-            "name": "revet parmesan",
-            "details": ""
+            "name": "parmesan",
+            "details": "revet"
           },
           {
             "quantity": "2 dl",
@@ -5174,8 +5174,8 @@
           },
           {
             "quantity": "2 dl",
-            "name": "hakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "hakket"
           },
           {
             "quantity": "2 fedd",
@@ -5189,8 +5189,8 @@
           },
           {
             "quantity": "5 stk",
-            "name": "knuste pepperkorn",
-            "details": ""
+            "name": "pepperkorn",
+            "details": "knuste"
           },
           {
             "quantity": "2 stk",
@@ -5219,8 +5219,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "kaldt vann",
-            "details": ""
+            "name": "vann",
+            "details": "kaldt"
           },
           {
             "quantity": "smak til",
@@ -5329,7 +5329,7 @@
           },
           {
             "quantity": "1 stk",
-            "name": "løk",
+            "name": "gul løk",
             "details": ""
           },
           {
@@ -5485,8 +5485,8 @@
           },
           {
             "quantity": "0.25 ts",
-            "name": "sort kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "sort, kvernet"
           },
           {
             "quantity": "0.25 ts",
@@ -5675,8 +5675,8 @@
           },
           {
             "quantity": "50 g",
-            "name": "smør i terninger",
-            "details": ""
+            "name": "smør",
+            "details": "i terninger"
           },
           {
             "quantity": "50 g",
@@ -5872,8 +5872,8 @@
         "ingredients": [
           {
             "quantity": "3 stk",
-            "name": "løk",
-            "details": "gul eller rød"
+            "name": "gul løk",
+            "details": "eller rød"
           },
           {
             "quantity": "2 ss",
@@ -6328,8 +6328,8 @@
           },
           {
             "quantity": "3 stk",
-            "name": "reddiker i tynne skiver",
-            "details": ""
+            "name": "reddiker",
+            "details": "i tynne skiver"
           },
           {
             "quantity": "0.5 ts",
@@ -6707,8 +6707,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "rista pinjekjerner",
-            "details": ""
+            "name": "pinjekjerner",
+            "details": "rista"
           },
           {
             "quantity": "100 g",
@@ -8155,8 +8155,8 @@
         "ingredients": [
           {
             "quantity": "1 stk",
-            "name": "romtemperert egg",
-            "details": ""
+            "name": "egg",
+            "details": "romtemperert"
           },
           {
             "quantity": "1 ts",
@@ -8403,8 +8403,8 @@
         "ingredients": [
           {
             "quantity": "250 g",
-            "name": "kaldt smør",
-            "details": ""
+            "name": "smør",
+            "details": "kaldt"
           },
           {
             "quantity": "250 g",
@@ -8909,8 +8909,8 @@
           },
           {
             "quantity": "2 klyper",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           },
           {
             "quantity": "2 ts",
@@ -8924,8 +8924,8 @@
           },
           {
             "quantity": "1 dl",
-            "name": "kald melk",
-            "details": ""
+            "name": "melk",
+            "details": "kald"
           },
           {
             "quantity": "1 ss",
@@ -10042,8 +10042,8 @@
           },
           {
             "quantity": "300 g",
-            "name": "kokt ris",
-            "details": "vekt ukokt"
+            "name": "ris",
+            "details": "kokt, vekt ukokt"
           }
         ]
       }
@@ -10318,8 +10318,8 @@
         "ingredients": [
           {
             "quantity": "200 g",
-            "name": "romtemperert smør",
-            "details": ""
+            "name": "smør",
+            "details": "romtemperert"
           },
           {
             "quantity": "500 g",
@@ -10504,8 +10504,8 @@
           },
           {
             "quantity": "1 ts",
-            "name": "knust korianderfrø",
-            "details": ""
+            "name": "korianderfrø",
+            "details": "knust"
           },
           {
             "quantity": "1 ts",
@@ -10514,8 +10514,8 @@
           },
           {
             "quantity": "0.5 ts",
-            "name": "sort kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "sort, kvernet"
           },
           {
             "quantity": "0.5 ts",
@@ -11086,8 +11086,8 @@
           },
           {
             "quantity": "1 klype",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           }
         ]
       },
@@ -11151,8 +11151,8 @@
           },
           {
             "quantity": "0.5 ts",
-            "name": "kvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "kvernet"
           }
         ]
       },
@@ -11201,8 +11201,8 @@
           },
           {
             "quantity": "100 g",
-            "name": "revet parmesan",
-            "details": ""
+            "name": "parmesan",
+            "details": "revet"
           },
           {
             "quantity": "2 dl",
@@ -11351,8 +11351,8 @@
         "ingredients": [
           {
             "quantity": "100 g",
-            "name": "romtemperert smør",
-            "details": ""
+            "name": "smør",
+            "details": "romtemperert"
           },
           {
             "quantity": "100 g",
@@ -11829,8 +11829,8 @@
           },
           {
             "quantity": "1 ts",
-            "name": "revet limeskall",
-            "details": ""
+            "name": "limeskall",
+            "details": "revet"
           }
         ]
       }
@@ -12514,8 +12514,8 @@
           },
           {
             "quantity": "1 stk",
-            "name": "finsnittet rød chili",
-            "details": ""
+            "name": "rød chili",
+            "details": "finsnittet"
           },
           {
             "quantity": "1 bunt",
@@ -12658,8 +12658,8 @@
           },
           {
             "quantity": "3 ss",
-            "name": "finhakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "finhakket"
           },
           {
             "quantity": "2 stk",
@@ -12678,8 +12678,8 @@
           },
           {
             "quantity": "80 g",
-            "name": "revet parmesan",
-            "details": ""
+            "name": "parmesan",
+            "details": "revet"
           },
           {
             "quantity": "0.5 stk",
@@ -12688,13 +12688,13 @@
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket persille",
-            "details": "eller kjørvel"
+            "name": "persille",
+            "details": "finhakket, eller kjørvel"
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket gressløk",
-            "details": ""
+            "name": "gressløk",
+            "details": "finhakket"
           },
           {
             "quantity": "smak til",
@@ -12708,8 +12708,8 @@
           },
           {
             "quantity": "1 dryss",
-            "name": "knust svart kardemomme",
-            "details": "et dryss, kan sløyfes"
+            "name": "svart kardemomme",
+            "details": "knust, et dryss, kan sløyfes"
           }
         ]
       }
@@ -12800,8 +12800,8 @@
         "ingredients": [
           {
             "quantity": "160 g",
-            "name": "kaldt meierismør",
-            "details": ""
+            "name": "meierismør",
+            "details": "kaldt"
           },
           {
             "quantity": "1 klype",
@@ -13615,8 +13615,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "rista pinjekjerner",
-            "details": ""
+            "name": "pinjekjerner",
+            "details": "rista"
           },
           {
             "quantity": "1 dl",
@@ -13625,8 +13625,8 @@
           },
           {
             "quantity": "60 g",
-            "name": "romtemperert meierismør",
-            "details": ""
+            "name": "meierismør",
+            "details": "romtemperert"
           }
         ]
       },
@@ -13923,23 +13923,23 @@
           },
           {
             "quantity": "2 ss",
-            "name": "finhakket kapers",
-            "details": ""
+            "name": "kapers",
+            "details": "finhakket"
           },
           {
             "quantity": "2 ss",
-            "name": "finhakket fersk bladpersille",
-            "details": ""
+            "name": "fersk bladpersille",
+            "details": "finhakket"
           },
           {
             "quantity": "4 ss",
-            "name": "hakket sylteagurk",
-            "details": ""
+            "name": "sylteagurk",
+            "details": "hakket"
           },
           {
             "quantity": "2 stk",
-            "name": "finhakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "finhakket"
           },
           {
             "quantity": "0.5 ts",
@@ -13957,8 +13957,8 @@
         "ingredients": [
           {
             "quantity": "10 stk",
-            "name": "finhakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "finhakket"
           },
           {
             "quantity": "4 dl",
@@ -14150,8 +14150,8 @@
         "ingredients": [
           {
             "quantity": "120 g",
-            "name": "kaldt smør",
-            "details": ""
+            "name": "smør",
+            "details": "kaldt"
           },
           {
             "quantity": "100 g",
@@ -14185,8 +14185,8 @@
           },
           {
             "quantity": "1 stk",
-            "name": "revet sitronskall",
-            "details": ""
+            "name": "sitronskall",
+            "details": "revet"
           },
           {
             "quantity": "6 stk",
@@ -15116,8 +15116,8 @@
           },
           {
             "quantity": "0.5 ts",
-            "name": "grovkvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "grovkvernet"
           },
           {
             "quantity": "1.5 dl",
@@ -15131,8 +15131,8 @@
           },
           {
             "quantity": "1 ss",
-            "name": "hakket bladpersille",
-            "details": ""
+            "name": "bladpersille",
+            "details": "hakket"
           }
         ]
       },
@@ -15696,8 +15696,8 @@
           },
           {
             "quantity": "2 håndfuller",
-            "name": "revet Jarlsberg",
-            "details": ""
+            "name": "Jarlsberg",
+            "details": "revet"
           },
           {
             "quantity": "4 ss",
@@ -16046,8 +16046,8 @@
           },
           {
             "quantity": "50 g",
-            "name": "smør i terninger",
-            "details": ""
+            "name": "smør",
+            "details": "i terninger"
           },
           {
             "quantity": "1.5 dl",
@@ -16223,8 +16223,8 @@
           },
           {
             "quantity": "0.5 ts",
-            "name": "grovkvernet pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "grovkvernet"
           }
         ]
       },
@@ -16667,8 +16667,8 @@
           },
           {
             "quantity": "smak til",
-            "name": "grovkornet svart pepper",
-            "details": ""
+            "name": "pepper",
+            "details": "grovkornet svart"
           }
         ]
       },
@@ -17127,38 +17127,38 @@
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket sjalottløk",
-            "details": ""
+            "name": "sjalottløk",
+            "details": "finhakket"
           },
           {
             "quantity": "1 ss",
-            "name": "finsnittet gressløk",
-            "details": ""
+            "name": "gressløk",
+            "details": "finsnittet"
           },
           {
             "quantity": "2 ss",
-            "name": "finhakket kruspersille",
-            "details": ""
+            "name": "kruspersille",
+            "details": "finhakket"
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket estragon",
-            "details": ""
+            "name": "estragon",
+            "details": "finhakket"
           },
           {
             "quantity": "2 ss",
-            "name": "hakket kapers",
-            "details": ""
+            "name": "kapers",
+            "details": "hakket"
           },
           {
             "quantity": "2 ss",
-            "name": "hakket sylta agurk",
-            "details": ""
+            "name": "sylta agurk",
+            "details": "hakket"
           },
           {
             "quantity": "1 ss",
-            "name": "finhakket ansjonsfilet",
-            "details": ""
+            "name": "ansjonsfilet",
+            "details": "finhakket"
           }
         ]
       },
@@ -17167,8 +17167,8 @@
         "ingredients": [
           {
             "quantity": "1 stk",
-            "name": "finhakket rødløk",
-            "details": ""
+            "name": "rødløk",
+            "details": "finhakket"
           },
           {
             "quantity": "0.5 dl",
@@ -17273,8 +17273,8 @@
           },
           {
             "quantity": "6 dl",
-            "name": "kokt vann",
-            "details": ""
+            "name": "vann",
+            "details": "kokt"
           },
           {
             "quantity": "3 stk",
@@ -17410,8 +17410,8 @@
           },
           {
             "quantity": "4 dl",
-            "name": "kaldt vann",
-            "details": ""
+            "name": "vann",
+            "details": "kaldt"
           },
           {
             "quantity": "1 klype",
@@ -17788,8 +17788,8 @@
           },
           {
             "quantity": "1-2 ss",
-            "name": "kaldt vann",
-            "details": "litt"
+            "name": "vann",
+            "details": "kaldt, litt"
           }
         ]
       },
