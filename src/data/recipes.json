@@ -363,9 +363,9 @@
             "details": ""
           },
           {
-            "quantity": "4 -5 rause ss",
+            "quantity": "4-5 ss",
             "name": "peanøttsmør",
-            "details": "høyt innhold av peanøtter"
+            "details": "rause, høyt innhold av peanøtter"
           },
           {
             "quantity": "1 stk",
@@ -902,7 +902,7 @@
             "details": ""
           },
           {
-            "quantity": "4 -5 dl",
+            "quantity": "4-5 dl",
             "name": "oksekraft",
             "details": "evt. buljong"
           },
@@ -1105,7 +1105,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "1 -2 stk",
+            "quantity": "1-2 stk",
             "name": "saltet svineknoke",
             "details": ""
           },
@@ -1663,7 +1663,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "limesaft",
             "details": ""
           },
@@ -2259,7 +2259,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "3 -4 stk",
+            "quantity": "3-4 stk",
             "name": "andebryst",
             "details": ""
           },
@@ -2664,7 +2664,7 @@
             "details": ""
           },
           {
-            "quantity": "4 -5 stk",
+            "quantity": "4-5 stk",
             "name": "poteter",
             "details": ""
           },
@@ -2765,7 +2765,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "600 -800 g",
+            "quantity": "600-800 g",
             "name": "torsk eller skrei",
             "details": ""
           },
@@ -3009,12 +3009,12 @@
         "title": "Pastinakkpuré",
         "ingredients": [
           {
-            "quantity": "4 -5 stk",
+            "quantity": "4-5 stk",
             "name": "pastinakk",
             "details": ""
           },
           {
-            "quantity": "1 -2 stk",
+            "quantity": "1-2 stk",
             "name": "poteter",
             "details": ""
           },
@@ -3193,7 +3193,7 @@
         "title": "Topping",
         "ingredients": [
           {
-            "quantity": "2 -3 ss",
+            "quantity": "2-3 ss",
             "name": "tomatsaus",
             "details": ""
           },
@@ -3213,7 +3213,7 @@
             "details": "vi bruker Selbu blå, eller Kraftkar ved gode tider"
           },
           {
-            "quantity": "2 -3 ss",
+            "quantity": "2-3 ss",
             "name": "granateple",
             "details": ""
           }
@@ -3835,12 +3835,12 @@
             "details": ""
           },
           {
-            "quantity": "1 liten",
-            "name": "persillerot",
+            "quantity": "1 stk",
+            "name": "liten persillerot",
             "details": ""
           },
           {
-            "quantity": "1 kvart",
+            "quantity": "0.25 stk",
             "name": "kålrabi",
             "details": ""
           },
@@ -3855,7 +3855,7 @@
             "details": ""
           },
           {
-            "quantity": "10",
+            "quantity": "10 stk",
             "name": "pepperkorn",
             "details": ""
           },
@@ -3977,7 +3977,7 @@
             "details": ""
           },
           {
-            "quantity": "6 -10 stk",
+            "quantity": "6-10 stk",
             "name": "røde chilier",
             "details": ""
           },
@@ -4394,14 +4394,14 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "600 -800 g",
+            "quantity": "600-800 g",
             "name": "skrei eller torsk",
             "details": ""
           },
           {
-            "quantity": "1 seng",
+            "quantity": "500-1000 g",
             "name": "grovt havsalt",
-            "details": "sånn stor pose"
+            "details": "nok til en seng under fisken, avhengig av hvor stor fisken er, sånn stor pose"
           },
           {
             "quantity": "6 stk",
@@ -4419,7 +4419,7 @@
         "title": "Appelsinkokte gulrøtter",
         "ingredients": [
           {
-            "quantity": "4 -6 stk",
+            "quantity": "4-6 stk",
             "name": "gulrøtter",
             "details": ""
           },
@@ -4459,7 +4459,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "sitronsaft",
             "details": ""
           },
@@ -4843,8 +4843,8 @@
             "details": ""
           },
           {
-            "quantity": "1 liten",
-            "name": "rødløk",
+            "quantity": "1 stk",
+            "name": "liten rødløk",
             "details": ""
           },
           {
@@ -5133,7 +5133,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 stilker",
+            "quantity": "2-3 stilker",
             "name": "timian",
             "details": ""
           },
@@ -5489,7 +5489,7 @@
             "details": ""
           },
           {
-            "quantity": "3 -4 stk",
+            "quantity": "3-4 stk",
             "name": "vårløk",
             "details": ""
           }
@@ -5922,7 +5922,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "600 -800 g",
+            "quantity": "600-800 g",
             "name": "hel ørretside med skinn",
             "details": ""
           },
@@ -5942,9 +5942,9 @@
             "details": ""
           },
           {
-            "quantity": "1 godt lag",
+            "quantity": "500-1000 g",
             "name": "grovt salt",
-            "details": "som du tror du skal strø med, billig"
+            "details": "et godt lag, avhengig av hvor stor fisken er, som du tror du skal strø med, billig"
           }
         ]
       },
@@ -5952,7 +5952,7 @@
         "title": "Potetsalat",
         "ingredients": [
           {
-            "quantity": "6 -8 stk",
+            "quantity": "6-8 stk",
             "name": "poteter",
             "details": ""
           },
@@ -5967,7 +5967,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 ss",
+            "quantity": "2-3 ss",
             "name": "dijonsennep",
             "details": ""
           },
@@ -5982,7 +5982,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ts",
+            "quantity": "1-2 ts",
             "name": "sukker eller honning",
             "details": ""
           },
@@ -6165,8 +6165,8 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "1 hel",
-            "name": "kylling",
+            "quantity": "1 stk",
+            "name": "hel kylling",
             "details": ""
           },
           {
@@ -6175,8 +6175,8 @@
             "details": ""
           },
           {
-            "quantity": "1 hel",
-            "name": "hvitløk",
+            "quantity": "1 stk",
+            "name": "hel hvitløk",
             "details": ""
           }
         ]
@@ -6210,7 +6210,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 stk",
+            "quantity": "2-3 stk",
             "name": "sjalottløk",
             "details": ""
           },
@@ -6459,7 +6459,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "600 -800 g",
+            "quantity": "600-800 g",
             "name": "reker og krepsehaler",
             "details": ""
           },
@@ -6494,7 +6494,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 fedd",
+            "quantity": "1-2 fedd",
             "name": "fersk hvitløk",
             "details": ""
           },
@@ -6659,7 +6659,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 ts",
+            "quantity": "2-3 ts",
             "name": "salt",
             "details": ""
           }
@@ -6772,12 +6772,12 @@
         "title": "Mozzarellasalat",
         "ingredients": [
           {
-            "quantity": "3 -4 stk",
+            "quantity": "3-4 stk",
             "name": "nektariner eller plommer",
             "details": ""
           },
           {
-            "quantity": "1 -2 stk",
+            "quantity": "1-2 stk",
             "name": "mozzarella",
             "details": ""
           },
@@ -7473,22 +7473,22 @@
             "details": ""
           },
           {
-            "quantity": "4 -5 never",
+            "quantity": "4-5 never",
             "name": "spinat",
             "details": ""
           },
           {
-            "quantity": "2 -4 never",
+            "quantity": "2-4 never",
             "name": "basilikum",
             "details": ""
           },
           {
-            "quantity": "1 -2 pakke",
+            "quantity": "1-2 pakker",
             "name": "fenalår eller annen salt skinke",
             "details": ""
           },
           {
-            "quantity": "1 -2 stk",
+            "quantity": "1-2 stk",
             "name": "mozzarella",
             "details": ""
           },
@@ -7503,7 +7503,7 @@
         "title": "Garnityr - dessert",
         "ingredients": [
           {
-            "quantity": "4 -6 never",
+            "quantity": "4-6 never",
             "name": "rips",
             "details": ""
           },
@@ -8194,12 +8194,12 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "2 -3 stk",
+            "quantity": "2-3 stk",
             "name": "beter",
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "olivenolje",
             "details": ""
           },
@@ -8209,22 +8209,22 @@
             "details": ""
           },
           {
-            "quantity": "3 -4 håndfuller",
+            "quantity": "3-4 håndfuller",
             "name": "pekan",
             "details": "eller valnøtter"
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "honning",
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "smør",
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "sitron",
             "details": ""
           },
@@ -8239,7 +8239,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "balsamicoeddik",
             "details": ""
           },
@@ -8359,7 +8359,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 stk",
+            "quantity": "2-3 stk",
             "name": "epler",
             "details": ""
           },
@@ -8535,7 +8535,7 @@
             "details": ""
           },
           {
-            "quantity": "4 -5 stk",
+            "quantity": "4-5 stk",
             "name": "sjalottløk",
             "details": ""
           },
@@ -8570,7 +8570,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "ripsgelè",
             "details": ""
           },
@@ -9108,7 +9108,7 @@
             "details": ""
           },
           {
-            "quantity": "1 pk",
+            "quantity": "1 pakke",
             "name": "fersk gjær",
             "details": ""
           },
@@ -9153,7 +9153,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 dl",
+            "quantity": "1-2 dl",
             "name": "rosiner",
             "details": ""
           }
@@ -9292,7 +9292,7 @@
             "details": ""
           },
           {
-            "quantity": "3 -4 ss",
+            "quantity": "3-4 ss",
             "name": "finkornet sukker (eventuelt morte litt sukker)",
             "details": "pynt"
           }
@@ -10471,7 +10471,7 @@
             "details": ""
           },
           {
-            "quantity": "10 -15 blader",
+            "quantity": "10-15 blader",
             "name": "frisk mynte",
             "details": ""
           },
@@ -10952,7 +10952,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "nøytral olje",
             "details": ""
           }
@@ -10982,7 +10982,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "lime",
             "details": ""
           },
@@ -11017,7 +11017,7 @@
         "title": "Perfekt sidesalat",
         "ingredients": [
           {
-            "quantity": "2 -3 poser",
+            "quantity": "2-3 poser",
             "name": "babyleaf",
             "details": "salat"
           },
@@ -11521,8 +11521,8 @@
             "details": ""
           },
           {
-            "quantity": "1 liten",
-            "name": "rødløk",
+            "quantity": "1 stk",
+            "name": "liten rødløk",
             "details": ""
           },
           {
@@ -11715,7 +11715,7 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 ss",
+            "quantity": "2-3 ss",
             "name": "sukker",
             "details": ""
           },
@@ -12534,7 +12534,7 @@
             "details": ""
           },
           {
-            "quantity": "300 -400 g",
+            "quantity": "300-400 g",
             "name": "nyplukket steinsopp",
             "details": "eller 50g tørket"
           }
@@ -13150,12 +13150,12 @@
             "details": ""
           },
           {
-            "quantity": "2 -3 ss",
+            "quantity": "2-3 ss",
             "name": "<a href='/oppskrift/tacokrydder'>hjemmelaget tacokrydder</a>",
             "details": ""
           },
           {
-            "quantity": "1 -2 ss",
+            "quantity": "1-2 ss",
             "name": "<a href='/oppskrift/sriracha'>sriracha</a>",
             "details": "kan også kjøpes i vanlige butikker"
           },
@@ -14253,7 +14253,7 @@
             "details": ""
           },
           {
-            "quantity": "10 -15 blader",
+            "quantity": "10-15 blader",
             "name": "frisk mynte",
             "details": ""
           },
@@ -14283,7 +14283,7 @@
         "title": "Ris",
         "ingredients": [
           {
-            "quantity": "200 -300 g",
+            "quantity": "200-300 g",
             "name": "basmatiris",
             "details": ""
           },
@@ -14298,9 +14298,9 @@
             "details": ""
           },
           {
-            "quantity": "1 liten bunt",
+            "quantity": "1 bunt",
             "name": "bladpersille",
-            "details": ""
+            "details": "liten bunt"
           },
           {
             "quantity": "1 bunt",
@@ -14612,17 +14612,17 @@
         "title": "Rabarbramimosa",
         "ingredients": [
           {
-            "quantity": "4 -5 cl",
+            "quantity": "4-5 cl",
             "name": "<a href='/oppskrift/rabarbrasirup'>rabarbrasirup</a>",
             "details": ""
           },
           {
-            "quantity": "1.5 -2 dl",
+            "quantity": "1.5-2 dl",
             "name": "sitronbrus uten sukker",
             "details": ""
           },
           {
-            "quantity": "1.5 -2 dl",
+            "quantity": "1.5-2 dl",
             "name": "cremant",
             "details": ""
           },
@@ -14842,7 +14842,7 @@
             "details": ""
           },
           {
-            "quantity": "100 gr",
+            "quantity": "100 g",
             "name": "parmesan",
             "details": ""
           },
@@ -15109,7 +15109,7 @@
             "details": ""
           },
           {
-            "quantity": "2 hele",
+            "quantity": "2 stk",
             "name": "egg",
             "details": ""
           },
@@ -15290,9 +15290,9 @@
             "details": ""
           },
           {
-            "quantity": "ca. 3 dl (ett egg-majones)",
+            "quantity": "ca. 3 dl",
             "name": "<a href='/oppskrift/majones'>majones</a>",
-            "details": ""
+            "details": "ett egg-majones"
           },
           {
             "quantity": "smak til",
@@ -15305,8 +15305,8 @@
         "title": "Sylta rødbet",
         "ingredients": [
           {
-            "quantity": "1 stor",
-            "name": "rødbet",
+            "quantity": "1 stk",
+            "name": "stor rødbet",
             "details": ""
           },
           {
@@ -16024,8 +16024,8 @@
             "details": ""
           },
           {
-            "quantity": "1 hel",
-            "name": "hvitløk",
+            "quantity": "1 stk",
+            "name": "hel hvitløk",
             "details": ""
           },
           {
@@ -16159,7 +16159,7 @@
             "details": ""
           },
           {
-            "quantity": "1 -3 dl",
+            "quantity": "1-3 dl",
             "name": "sukker",
             "details": ""
           },
@@ -16214,8 +16214,8 @@
             "details": ""
           },
           {
-            "quantity": "neve frisk",
-            "name": "rosmarin",
+            "quantity": "1 neve",
+            "name": "frisk rosmarin",
             "details": ""
           }
         ]
@@ -16462,7 +16462,7 @@
             "details": "knust"
           },
           {
-            "quantity": "3 -4 ss",
+            "quantity": "3-4 ss",
             "name": "frisk rosmarin",
             "details": ""
           },
@@ -17127,7 +17127,7 @@
             "details": ""
           },
           {
-            "quantity": "600 ml",
+            "quantity": "6 dl",
             "name": "kokt vann",
             "details": ""
           },
@@ -17157,7 +17157,7 @@
             "details": "eller sukkerlake"
           },
           {
-            "quantity": "1 -2 dråper",
+            "quantity": "1-2 dråper",
             "name": "<a href='https://www.vinmonopolet.no/Land/Trinidad-og-Tobago/Angostura-Aromatic-Bitters/p/19604'>Angostura bitters</a>",
             "details": ""
           },
@@ -17652,14 +17652,14 @@
         "title": "Fyll",
         "ingredients": [
           {
-            "quantity": "ca 100 g",
+            "quantity": "ca. 100 g",
             "name": "spinat",
             "details": ""
           },
           {
-            "quantity": "1 liten neve",
+            "quantity": "1 neve",
             "name": "bladpersille",
-            "details": ""
+            "details": "liten neve"
           },
           {
             "quantity": "250 g",
@@ -17667,9 +17667,9 @@
             "details": ""
           },
           {
-            "quantity": "1 liten bunt",
+            "quantity": "1 bunt",
             "name": "timian",
-            "details": ""
+            "details": "liten bunt"
           },
           {
             "quantity": "1 fedd",
@@ -17944,9 +17944,9 @@
             "details": "usaltet, lett ristet"
           },
           {
-            "quantity": "1",
-            "name": "stor neve basilikumblader",
-            "details": "friske"
+            "quantity": "1 neve",
+            "name": "basilikumblader",
+            "details": "stor neve, friske"
           },
           {
             "quantity": "smak til",
@@ -18057,7 +18057,7 @@
             "details": ""
           },
           {
-            "quantity": "4",
+            "quantity": "4 stk",
             "name": "egg",
             "details": "ett og ett"
           },
@@ -18102,7 +18102,7 @@
             "details": ""
           },
           {
-            "quantity": "1 pk",
+            "quantity": "1 pakke",
             "name": "melis",
             "details": ""
           }
