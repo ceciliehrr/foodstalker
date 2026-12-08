@@ -4620,7 +4620,7 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "2 personer",
+            "quantity": "200 g",
             "name": "pasta",
             "details": "tagliatelle"
           },
@@ -5494,26 +5494,18 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stormkjøkken med kjele"
       },
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "Stormkjøkken med kjele",
-            "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "Ei sleiv",
-            "details": "å røre med"
-          },
-          {
-            "quantity": "",
-            "name": "Tallerken og bestikk",
-            "details": ""
-          }
-        ]
+        "name": "ei sleiv",
+        "details": "å røre med"
+      },
+      {
+        "name": "tallerken og bestikk"
       }
     ],
     "steps": [
@@ -7260,36 +7252,27 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stormkjøkken med 2 kjeler",
+        "details": "1 lokk"
       },
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "Stormkjøkken med 2 kjeler",
-            "details": "1 lokk"
-          },
-          {
-            "quantity": "",
-            "name": "Ei sleiv",
-            "details": "å røre med"
-          },
-          {
-            "quantity": "to",
-            "name": "Boller",
-            "details": "å mellomlagre stekte ingredienser"
-          },
-          {
-            "quantity": "",
-            "name": "Dype tallerken",
-            "details": "bestikk skje og gaffel, teskje"
-          },
-          {
-            "quantity": "",
-            "name": "Noe å sile av nudelvannet med",
-            "details": ""
-          }
-        ]
+        "name": "ei sleiv",
+        "details": "å røre med"
+      },
+      {
+        "name": "2 boller",
+        "details": "å mellomlagre stekte ingredienser"
+      },
+      {
+        "name": "dype tallerken",
+        "details": "bestikk skje og gaffel, teskje"
+      },
+      {
+        "name": "noe å sile av nudelvannet med"
       }
     ],
     "steps": [
@@ -7513,31 +7496,21 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stormkjøkken med stekepanne"
       },
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "Stormkjøkken med stekepanne",
-            "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "Stekespade",
-            "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "Tallerken",
-            "details": "bestikk"
-          },
-          {
-            "quantity": "",
-            "name": "Kniv og skjærebrett",
-            "details": ""
-          }
-        ]
+        "name": "stekespade"
+      },
+      {
+        "name": "tallerken",
+        "details": "bestikk"
+      },
+      {
+        "name": "kniv og skjærebrett"
       }
     ],
     "steps": [
@@ -9470,13 +9443,13 @@
             "quantity": "100 g",
             "name": "mandler",
             "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "plastfolie og bakepapir",
-            "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "plastfolie og bakepapir"
       }
     ],
     "steps": [
@@ -9641,26 +9614,20 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stormkjøkken med kjele og stekepanne",
+        "details": "om du vil varme nanbrød"
       },
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "Stormkjøkken med kjele og stekepanne",
-            "details": "om du vil varme nanbrød"
-          },
-          {
-            "quantity": "",
-            "name": "Ei sleiv",
-            "details": "å røre med"
-          },
-          {
-            "quantity": "",
-            "name": "Tallerken",
-            "details": "bestikk og en kniv"
-          }
-        ]
+        "name": "ei sleiv",
+        "details": "å røre med"
+      },
+      {
+        "name": "tallerken",
+        "details": "bestikk og en kniv"
       }
     ],
     "steps": [
@@ -10491,26 +10458,17 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stormkjøkken med panne"
       },
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "Stormkjøkken med panne",
-            "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "Stekespade",
-            "details": ""
-          },
-          {
-            "quantity": "",
-            "name": "Tallerkener og bestikk",
-            "details": ""
-          }
-        ]
+        "name": "stekespade"
+      },
+      {
+        "name": "tallerkener og bestikk"
       }
     ],
     "steps": [
@@ -13762,11 +13720,6 @@
             "quantity": "",
             "name": "olje og smør",
             "details": "steking"
-          },
-          {
-            "quantity": "",
-            "name": "hyssing godkjent for matlaging",
-            "details": ""
           }
         ]
       },
@@ -13874,6 +13827,11 @@
             "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "hyssing godkjent for matlaging"
       }
     ],
     "steps": [
@@ -15122,13 +15080,13 @@
             "quantity": "1 ts",
             "name": "salt",
             "details": ""
-          },
-          {
-            "quantity": "Utstyr:",
-            "name": "pastamaskin",
-            "details": ""
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "pastamaskin"
       }
     ],
     "steps": [
@@ -16227,13 +16185,14 @@
             "quantity": "",
             "name": "<a href='/oppskrift/medisterfest'>medisterkaker</a>",
             "details": "<a href='/oppskrift/medisterfest'>medisterpølser</a>, <a href='/oppskrift/syltet-rødløk'>sylta rødløk</a>"
-          },
-          {
-            "quantity": "utstyr",
-            "name": "stekeform som er ca like stor som ribba",
-            "details": "steketermometer"
           }
         ]
+      }
+    ],
+    "equipment": [
+      {
+        "name": "stekeform som er ca like stor som ribba",
+        "details": "steketermometer"
       }
     ],
     "steps": [
@@ -16577,16 +16536,11 @@
             "details": "eller annen type eddik"
           }
         ]
-      },
+      }
+    ],
+    "equipment": [
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "tråd/hyssing som kan brukes i mat",
-            "details": ""
-          }
-        ]
+        "name": "tråd/hyssing som kan brukes i mat"
       }
     ],
     "steps": [
@@ -16750,16 +16704,12 @@
             "details": ""
           }
         ]
-      },
+      }
+    ],
+    "equipment": [
       {
-        "title": "Utstyr",
-        "ingredients": [
-          {
-            "quantity": "",
-            "name": "sil",
-            "details": "skallskreller (god potetskreller), glassflasker"
-          }
-        ]
+        "name": "sil",
+        "details": "skallskreller (god potetskreller), glassflasker"
       }
     ],
     "steps": [

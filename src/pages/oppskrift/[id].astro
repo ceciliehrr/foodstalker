@@ -7,6 +7,7 @@ import { Image, getImage, inferRemoteSize } from "astro:assets";
 import Description from "../../components/Description.astro";
 import StepByStep from "../../components/StepByStep.astro";
 import Divider from "../../components/Divider.astro";
+import Equipment from "../../components/Equipment.astro";
 import Tips from "../../components/Tips.astro";
 import VinTips from "src/components/VinTips.astro";
 import CookingMode from "src/components/CookingMode.vue";
@@ -161,6 +162,7 @@ const schema = {
           portions={post.portions}
           client:idle
         />
+        <Equipment equipment={post.equipment} />
         <Tips tips={post.tips} chef={post.chef} tipsurl={post.tipsurl} />
         {
           post.vintipsnavn && (

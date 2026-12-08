@@ -1,0 +1,51 @@
+---
+// Utstyr som trengs til oppskriften (stormkjøkken, pastamaskin, hyssing …).
+// Ligger i eget felt `equipment` i recipes.json, så det ikke skaleres med porsjonene
+// eller havner i en handleliste.
+export interface Props {
+  equipment?: { name: string; details?: string }[];
+}
+const { equipment = [] } = Astro.props;
+---
+
+{
+  equipment.length > 0 && (
+    <div class="fs-equipment">
+      <h2 class="fs-equipment__title">Utstyr</h2>
+      <ul class="fs-equipment__list">
+        {equipment.map((item) => (
+          <li>
+            {item.name}
+            {item.details && <span class="fs-equipment__details"> ({item.details})</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+<style lang="scss" scoped>
+  @use "../styles/mixins/" as *;
+
+  .fs-equipment {
+    margin-top: 1.5rem;
+
+    &__title {
+      @include get-text("fs-h5");
+      margin-bottom: 0.5rem;
+    }
+
+    &__list {
+      padding-left: 1.5rem;
+
+      li {
+        list-style: disc;
+        margin-bottom: 0.4rem;
+
+        &::first-letter {
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+</style>

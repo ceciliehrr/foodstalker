@@ -34,6 +34,7 @@ ikke les hele filen på én gang.
   "steps": [
     { "title": "Valgfri overskrift på steget", "description": "Imperativ, andre person: 'Kutt løken...'" }
   ],
+  "equipment": [ { "name": "pastamaskin", "details": "" } ],  // valgfritt: utstyr, ikke ingrediens
   "images": [ /* se eget avsnitt under */ ],
   "keywords": ["3-6", "søkeord", "på", "norsk"]
 }
