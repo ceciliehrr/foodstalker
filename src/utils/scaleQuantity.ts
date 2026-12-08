@@ -1,3 +1,11 @@
+// Viser mengden uten å runde bort det som står i oppskriften: 0.75 dl skal
+// vises som 0.75, ikke 0.8. Små mengder får to desimaler, store færre, og
+// overflødige nuller fjernes (2.50 → 2.5, 3.00 → 3).
+function formatAmount(value: number): string {
+  const decimals = value >= 100 ? 0 : value >= 10 ? 1 : 2;
+  return String(Number(value.toFixed(decimals)));
+}
+
 // Skalerer en mengde (f.eks. "2 dl", "1/2-1 ts", "4-5 stk") fra
 // oppskriftens standardporsjoner til valgt antall porsjoner.
 export function scaleQuantity(
@@ -32,15 +40,9 @@ export function scaleQuantity(
       (secondNumericValue / basePortions) * portion;
 
     // Format both values as decimals for consistency in ranges
-    const formattedFirst =
-      adjustedFirst % 1 === 0
-        ? adjustedFirst.toFixed(0)
-        : adjustedFirst.toFixed(1);
+    const formattedFirst = formatAmount(adjustedFirst);
 
-    const formattedSecond =
-      adjustedSecond % 1 === 0
-        ? adjustedSecond.toFixed(0)
-        : adjustedSecond.toFixed(1);
+    const formattedSecond = formatAmount(adjustedSecond);
 
     return `${formattedFirst}-${formattedSecond} ${unit}`;
   }
@@ -61,10 +63,7 @@ export function scaleQuantity(
     const adjustedValue = (decimalValue / basePortions) * portion;
 
     // Always format as decimal for consistency
-    const formattedValue =
-      adjustedValue % 1 === 0
-        ? adjustedValue.toFixed(0)
-        : adjustedValue.toFixed(1);
+    const formattedValue = formatAmount(adjustedValue);
     return `${formattedValue} ${unit}`;
   }
 
@@ -102,10 +101,7 @@ export function scaleQuantity(
         }
 
         const adjustedValue = (numericValue / basePortions) * portion;
-        const formattedValue =
-          adjustedValue % 1 === 0
-            ? adjustedValue.toFixed(0)
-            : adjustedValue.toFixed(1);
+        const formattedValue = formatAmount(adjustedValue);
 
         return formattedValue;
       });
@@ -126,10 +122,7 @@ export function scaleQuantity(
       // Adjust the numeric value based on the selected portion
       const adjustedValue = (numericValue / basePortions) * portion;
 
-      const formattedValue =
-        adjustedValue % 1 === 0
-          ? adjustedValue.toFixed(0)
-          : adjustedValue.toFixed(1);
+      const formattedValue = formatAmount(adjustedValue);
 
       // You may want to format the quantity here if needed
       return formattedValue + " " + unit;
