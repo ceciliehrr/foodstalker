@@ -8,6 +8,8 @@ import Grid from "../components/Grid.vue";
 import Divider from "../components/Divider.astro";
 import IntroBanner from "../components/IntroBanner.astro";
 import QuickLinks from "../components/QuickLinks.astro";
+import Snow from "../components/Snow.astro";
+import { activeTheme } from "../config/themes.js";
 
 import getRecipes from "../data/recipes.json";
 import TopList from "../components/TopList.astro";
@@ -19,6 +21,8 @@ const sortedRecipes = recipes
 ---
 
 <Layout title="Foodstalker">
+  {/* Julesnø bare mens jul er aktivt sesongtema (themes.js) */}
+  {activeTheme === "jul" && <Snow />}
   <IntroBanner />
   <SearchBar client:idle />
   <QuickLinks />

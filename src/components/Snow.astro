@@ -1,0 +1,90 @@
+---
+// Julesnø: animerte snøfnugg over forsiden. Ren CSS (ingen JavaScript i nettleseren),
+// klikk går rett gjennom, og den skrus av for dem som har bedt om mindre bevegelse.
+// Posisjoner og tider lages ved bygg, så de varierer mellom fnuggene.
+export interface Props {
+  count?: number;
+}
+const { count = 40 } = Astro.props;
+
+// Fast «tilfeldighet» så bygget blir likt hver gang
+let seed = 7;
+const rand = () => {
+  seed = (seed * 9301 + 49297) % 233280;
+  return seed / 233280;
+};
+
+const flakes = Array.from({ length: count }, () => ({
+  left: (rand() * 100).toFixed(2),
+  size: (0.6 + rand() * 1.1).toFixed(2),
+  duration: (9 + rand() * 12).toFixed(1),
+  delay: (-rand() * 20).toFixed(1),
+  sway: (15 + rand() * 35).toFixed(0),
+  opacity: (0.45 + rand() * 0.5).toFixed(2),
+}));
+---
+
+<div class="fs-snow" aria-hidden="true">
+  {
+    flakes.map((f) => (
+      <span
+        class="fs-snow__flake"
+        style={`--left:${f.left}%;--size:${f.size}rem;--duration:${f.duration}s;--delay:${f.delay}s;--sway:${f.sway}px;--opacity:${f.opacity}`}
+      >
+        <span class="fs-snow__inner">&#x2744;&#xFE0E;</span>
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .fs-snow {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* Ytre span faller (translateY), indre svaier – bare transform, så det er billig å animere */
+  .fs-snow__flake {
+    position: absolute;
+    top: 0;
+    left: var(--left);
+    font-size: var(--size);
+    line-height: 1;
+    opacity: var(--opacity);
+    transform: translateY(-3rem);
+    animation: fs-snow-fall var(--duration) linear var(--delay) infinite;
+    will-change: transform;
+  }
+
+  .fs-snow__inner {
+    display: inline-block;
+    /* Lys blågrå, så fnuggene synes mot den lyse vanilje-bakgrunnen */
+    color: #9fbccb;
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.8);
+    animation: fs-snow-sway calc(var(--duration) / 3) ease-in-out var(--delay) infinite alternate;
+  }
+
+  @keyframes fs-snow-fall {
+    to {
+      transform: translateY(105vh);
+    }
+  }
+
+  @keyframes fs-snow-sway {
+    from {
+      transform: translateX(calc(var(--sway) * -1)) rotate(0deg);
+    }
+    to {
+      transform: translateX(var(--sway)) rotate(180deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fs-snow {
+      display: none;
+    }
+  }
+</style>
