@@ -1,0 +1,103 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Divider from "../../components/Divider.astro";
+import { techniques } from "../../config/techniques.js";
+import { getRecipesForTechnique } from "../../utils/recipeLinks.js";
+
+const items = techniques.map((t) => ({
+  ...t,
+  count: getRecipesForTechnique(t).length,
+}));
+---
+
+<Layout
+  title="Teknikker"
+  description="Hvorfor rister vi nøtter, lar kjøttet hvile og starter kraften i kaldt vann? Teknikkene som går igjen i oppskriftene våre – forklart slik en kokk tenker."
+>
+  <Divider text="Teknikker" />
+  <p class="fs-techniques__intro">
+    Noen grep går igjen i oppskrift etter oppskrift. Her forklarer vi ikke bare
+    hvordan, men hvorfor – for når du skjønner hvorfor, trenger du ikke
+    oppskriften like mye.
+  </p>
+  <ul class="fs-techniques">
+    {
+      items.map((t) => (
+        <li>
+          <a class="fs-techniques__card" href={`/teknikker/${t.slug}`}>
+            <span class="fs-techniques__emoji" aria-hidden="true">
+              {t.emoji}
+            </span>
+            <span class="fs-techniques__title">{t.title}</span>
+            <span class="fs-techniques__short">{t.short}</span>
+            <span class="fs-techniques__count">
+              Brukes i {t.count} oppskrifter
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="fs-techniques__more">
+    Se også <a href="/grunnoppskrifter">grunnoppskriftene</a> – kraft, sauser og
+    krydder vi bruker om igjen.
+  </p>
+</Layout>
+
+<style lang="scss">
+  @use "../../styles/mixins/" as *;
+
+  .fs-techniques {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 2rem;
+    max-width: 60rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1rem;
+
+    &__intro,
+    &__more {
+      text-align: center;
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+    }
+
+    &__card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      height: 100%;
+      padding: 1.25rem;
+      border-radius: 16px;
+      background: var(--fs-white, #fff);
+      color: inherit;
+      text-decoration: none;
+      transition: background 150ms ease;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--fs-lime-light);
+      }
+    }
+
+    &__emoji {
+      font-size: 2rem;
+    }
+
+    &__title {
+      @include get-text("fs-h5");
+    }
+
+    &__short {
+      @include get-text("fs-body2");
+    }
+
+    &__count {
+      @include get-text("fs-caption");
+      margin-top: auto;
+      padding-top: 0.5rem;
+      opacity: 0.75;
+    }
+  }
+</style>

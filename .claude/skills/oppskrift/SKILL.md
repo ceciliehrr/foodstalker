@@ -193,3 +193,13 @@ out = pattern.sub(compact_keywords, out)
 ```
 
 Enkeltoppskrift-endringer (én ny oppskrift, én rettelse) er enklere å gjøre direkte med `Edit`-verktøyet.
+
+## Teknikker og grunnoppskrifter
+
+- Stegene lenker automatisk til `/teknikker/<slug>` første gang en teknikk nevnes (mønstrene står
+  i `src/config/techniques.js`). Får en ny oppskrift en feil lenke (f.eks. «jevne biter»), juster
+  `match`-mønsteret der — ikke skriv om steget.
+- Er den nye oppskriften en byggekloss (kraft, saus, krydderblanding, sirup, deig) som andre
+  oppskrifter kan lenke til: spør brukeren om den skal inn i `src/config/baseRecipes.js`.
+- «Brukes i» regnes ut fra `/oppskrift/<id>`-lenker i andre oppskrifter. Lenk derfor til
+  grunnoppskrifter i tips/steg der de brukes.

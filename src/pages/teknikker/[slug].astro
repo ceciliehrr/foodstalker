@@ -1,0 +1,146 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Divider from "../../components/Divider.astro";
+import RecipeMiniList from "../../components/RecipeMiniList.astro";
+import { techniques } from "../../config/techniques.js";
+import { getRecipesForTechnique } from "../../utils/recipeLinks.js";
+
+export function getStaticPaths() {
+  return techniques.map((technique) => ({
+    params: { slug: technique.slug },
+    props: { technique },
+  }));
+}
+
+const { technique } = Astro.props;
+const recipes = getRecipesForTechnique(technique);
+---
+
+<Layout title={`${technique.title} – teknikk`} description={technique.short}>
+  <article class="fs-technique">
+    <a class="fs-technique__back" href="/teknikker">← Alle teknikker</a>
+    <header class="fs-technique__header">
+      <h1>{technique.title} <span aria-hidden="true">{technique.emoji}</span></h1>
+      <p class="fs-technique__short">{technique.short}</p>
+    </header>
+
+    <section>
+      <h2>Hvorfor?</h2>
+      {
+        technique.why.map((p) =>
+          typeof p === "string" ? (
+            <p>{p}</p>
+          ) : (
+            <>
+              <h3>{p.heading}</h3>
+              <p>{p.text}</p>
+            </>
+          )
+        )
+      }
+    </section>
+
+    <section>
+      <h2>Slik gjør du det</h2>
+      <ul>{technique.how.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    {
+      technique.mistakes?.length > 0 && (
+        <section>
+          <h2>Vanlige feil</h2>
+          <ul>
+            {technique.mistakes.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
+
+  {
+    recipes.length > 0 && (
+      <section class="fs-technique__recipes">
+        <Divider text={`Brukes i ${recipes.length} oppskrifter`} />
+        <RecipeMiniList recipes={recipes} />
+      </section>
+    )
+  }
+</Layout>
+
+<style lang="scss">
+  // Samme typografi som oppskriftssidene (src/pages/oppskrift/[id].astro,
+  // Description.astro og StepByStep.astro).
+  @use "../../styles/mixins/breakpoints" as *;
+  @use "../../styles/mixins/" as *;
+
+  // Samme venstrekant som oppskriftene; tekstkolonnen omtrent like bred som
+  // bilde-/stegkolonnen der.
+  .fs-technique {
+    margin: 16px 0;
+
+    &__back {
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    &__header {
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      @include get-text("fs-oppskrift-title--mobile");
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--fs-brokkoli);
+      text-wrap: balance;
+
+      @include bp("tablet-up") {
+        @include get-text("fs-oppskrift-title");
+        font-weight: 600;
+      }
+    }
+
+    &__short {
+      @include get-text("fs-oppskrift-ingress");
+      max-width: 36rem;
+    }
+
+    h2 {
+      @include get-text("fs-h5");
+      margin-top: 2rem;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      @include get-text("fs-subtitle1");
+      margin-top: 1rem;
+
+      @include bp("tablet-up") {
+        margin-top: 2rem;
+      }
+    }
+
+    p,
+    ul {
+      max-width: 36rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+    }
+
+    li {
+      @include get-text("fs-oppskrift-steps");
+      list-style: disc;
+      margin-left: 24px;
+      padding: 8px 32px 8px 0;
+    }
+
+    &__recipes {
+      max-width: 60rem;
+      margin: 3rem auto;
+    }
+  }
+</style>

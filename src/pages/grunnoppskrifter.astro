@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Divider from "../components/Divider.astro";
+import RecipeMiniList from "../components/RecipeMiniList.astro";
+import { baseRecipeGroups } from "../config/baseRecipes.js";
+import { getRecipe, getUsedIn } from "../utils/recipeLinks.js";
+
+const groups = baseRecipeGroups.map((group) => ({
+  ...group,
+  recipes: group.ids.map(getRecipe).filter(Boolean),
+}));
+
+const usedInNote = (recipe) => {
+  const n = getUsedIn(recipe.id).length;
+  return n > 0 ? `Brukes i ${n} ${n === 1 ? "oppskrift" : "oppskrifter"}` : undefined;
+};
+---
+
+<Layout
+  title="Grunnoppskrifter"
+  description="Kraft, sauser, krydderblandinger og deiger vi lager fra bunnen og bruker om igjen i mange oppskrifter."
+>
+  <Divider text="Grunnoppskrifter" />
+  <p class="fs-base__intro">
+    Byggeklossene. Lager du disse fra bunnen, smaker alt du bruker dem i mer.
+    Mange kan lages i store porsjoner og fryses eller stå på glass.
+  </p>
+
+  {
+    groups.map((group) => (
+      <section class="fs-base__group">
+        <h2 class="fs-base__title">
+          <span aria-hidden="true">{group.emoji}</span> {group.title}
+        </h2>
+        <p class="fs-base__why">{group.why}</p>
+        <RecipeMiniList recipes={group.recipes} note={usedInNote} />
+      </section>
+    ))
+  }
+
+  <p class="fs-base__intro">
+    Lurer du på hvorfor vi gjør som vi gjør? Se <a href="/teknikker">teknikkene</a>.
+  </p>
+</Layout>
+
+<style lang="scss">
+  @use "../styles/mixins/" as *;
+
+  .fs-base {
+    &__intro {
+      text-align: center;
+      max-width: 36rem;
+      margin: 0 auto 2rem;
+    }
+
+    &__group {
+      max-width: 60rem;
+      margin: 0 auto 2.5rem;
+    }
+
+    &__title {
+      @include get-text("fs-h5");
+    }
+
+    &__why {
+      @include get-text("fs-body2");
+      margin: 0.25rem 0 1rem;
+      max-width: 40rem;
+    }
+  }
+</style>

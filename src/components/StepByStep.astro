@@ -40,6 +40,13 @@ const { steps } = Astro.props;
     &__description {
       @include get-text("fs-oppskrift-steps");
       padding: 16px 32px 16px 0;
+
+      // Automatisk lenke til teknikksiden (se utils/recipeLinks.js)
+      :global(.fs-technique-link) {
+        color: inherit;
+        text-decoration: underline dotted;
+        text-underline-offset: 3px;
+      }
     }
   }
 </style>

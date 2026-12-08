@@ -1,0 +1,91 @@
+---
+// Kompakt liste med oppskrifter (lite bilde + tittel). Brukes på teknikksider,
+// grunnoppskrifter og «Brukes i» på oppskriftssider.
+import { Image } from "astro:assets";
+
+export interface Props {
+  recipes: any[];
+  note?: (recipe: any) => string | undefined;
+}
+const { recipes, note } = Astro.props;
+---
+
+<ul class="fs-minilist">
+  {
+    recipes.map((recipe) => (
+      <li>
+        <a class="fs-minilist__item" href={`/oppskrift/${recipe.id}`}>
+          <Image
+            class="fs-minilist__image"
+            src={recipe.imageurl}
+            alt=""
+            width={48}
+            height={48}
+            densities={[1, 2]}
+            fit="cover"
+            format="webp"
+            quality={80}
+            loading="lazy"
+          />
+          <span class="fs-minilist__text">
+            <span class="fs-minilist__title">{recipe.title}</span>
+            {note?.(recipe) && <span class="fs-minilist__note">{note(recipe)}</span>}
+          </span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use "../styles/mixins/" as *;
+
+  .fs-minilist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.75rem;
+
+    &__item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem;
+      border-radius: 12px;
+      text-decoration: none;
+      color: inherit;
+      background: var(--fs-white, #fff);
+      transition: background 150ms ease;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--fs-lime-light);
+      }
+    }
+
+    &__image {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    &__text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    &__title {
+      @include get-text("fs-subtitle2");
+    }
+
+    &__note {
+      @include get-text("fs-caption");
+      opacity: 0.75;
+    }
+  }
+</style>
