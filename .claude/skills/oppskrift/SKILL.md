@@ -85,6 +85,11 @@ per regel med lesbar før→etter-liste som brukeren ser gjennom, og et sjekkskr
 ingen ord forsvinner (bare flyttes). Validering ved bygg starter som advarsel, blir streng når
 alt er ryddet.
 
+**Validering:** `npm run validate` (kjører også automatisk i `prebuild`) sjekker reglene over i
+`scripts/validate-ingredients.js`. Kjør den etter at du har lagt inn eller endret en oppskrift,
+og rett advarslene før du sier at du er ferdig. Nye enheter legges til i `UNITS` der og i
+enhetslista over.
+
 ## Bilder: fast orientation-mønster (viktig!)
 
 `ImageGallery.vue` bruker CSS multi-column masonry. **Nesten alle** oppskrifter (108 av 110, sjekket

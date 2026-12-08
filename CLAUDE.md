@@ -10,6 +10,7 @@ npm run dev:with-data    # Dev server with fresh data fetched from Notion
 npm run fetch-data       # Fetch Notion restaurant data only (outputs src/data/notion_restaurants.json)
 npm run build            # Fetch Notion data + build static site
 npm run preview          # Preview the production build
+npm run validate         # Check ingredient data rules (also runs in prebuild, warnings only)
 ```
 
 All scripts wrap commands through `scripts/with-nvm.sh` to enforce the Node version in `.nvmrc`.

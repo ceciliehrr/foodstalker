@@ -2315,8 +2315,8 @@
         "ingredients": [
           {
             "quantity": "6 dl",
-            "name": "okse- eller <a href='/oppskrift/kyllingkraft'>kyllingkraft</a>",
-            "details": ""
+            "name": "oksekraft",
+            "details": "eller <a href='/oppskrift/kyllingkraft'>kyllingkraft</a>"
           },
           {
             "quantity": "4 ss",
@@ -2519,8 +2519,8 @@
           },
           {
             "quantity": "200 g",
-            "name": "knuste <a href='/oppskrift/pepperkaker'>pepperkaker</a>",
-            "details": ""
+            "name": "<a href='/oppskrift/pepperkaker'>pepperkaker</a>",
+            "details": "knuste"
           }
         ]
       },
@@ -6521,8 +6521,13 @@
         "title": "",
         "ingredients": [
           {
-            "quantity": "600-800 g",
-            "name": "reker og krepsehaler",
+            "quantity": "300-400 g",
+            "name": "reker",
+            "details": ""
+          },
+          {
+            "quantity": "300-400 g",
+            "name": "krepsehaler",
             "details": ""
           },
           {
@@ -9690,8 +9695,8 @@
           },
           {
             "quantity": "1 l",
-            "name": "<a href='/oppskrift/kyllingkraft'>kyllingkraft</a> eller <a href='/oppskrift/grønnsakskraft'>grønnsakskraft</a>",
-            "details": ""
+            "name": "<a href='/oppskrift/kyllingkraft'>kyllingkraft</a>",
+            "details": "eller <a href='/oppskrift/grønnsakskraft'>grønnsakskraft</a>"
           },
           {
             "quantity": "2 dl",
@@ -16333,8 +16338,8 @@
           },
           {
             "quantity": "4 ss",
-            "name": "stekefett fra medisterkaker/pølser",
-            "details": ""
+            "name": "stekefett",
+            "details": "fra medisterkaker eller pølser"
           },
           {
             "quantity": "1 ss",
