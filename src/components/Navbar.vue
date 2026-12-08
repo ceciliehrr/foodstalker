@@ -45,8 +45,6 @@
                     <a href="/om-oss">Om oss</a>
                   </li>
                   <li><a href="/menyer">Menyer</a></li>
-                  <li><a href="/teknikker">Teknikker</a></li>
-                  <li><a href="/grunnoppskrifter">Grunnoppskrifter</a></li>
                 </ul>
                 <!-- Add more dropdown items if needed -->
               </div>
@@ -112,18 +110,6 @@
                 <li>
                   <a href="/menyer"
                     ><i class="arrow right arrow--margin-right"></i>Menyer</a
-                  >
-                </li>
-
-                <li>
-                  <a href="/teknikker"
-                    ><i class="arrow right arrow--margin-right"></i>Teknikker</a
-                  >
-                </li>
-
-                <li>
-                  <a href="/grunnoppskrifter"
-                    ><i class="arrow right arrow--margin-right"></i>Grunnoppskrifter</a
                   >
                 </li>
               </ul>

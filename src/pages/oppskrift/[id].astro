@@ -6,8 +6,6 @@ import getRecipes from "../../data/recipes.json";
 import { Image, getImage, inferRemoteSize } from "astro:assets";
 import Description from "../../components/Description.astro";
 import StepByStep from "../../components/StepByStep.astro";
-import UsedIn from "../../components/UsedIn.astro";
-import { linkTechniquesInSteps } from "../../utils/recipeLinks.js";
 import Divider from "../../components/Divider.astro";
 import Tips from "../../components/Tips.astro";
 import VinTips from "src/components/VinTips.astro";
@@ -153,7 +151,7 @@ const schema = {
       <div class="recipe-steps">
         <h2>Oppskriften</h2>
 
-        <StepByStep steps={linkTechniquesInSteps(post.steps)} />
+        <StepByStep steps={post.steps} />
       </div>
 
       <div class="recipe-ingredients">
@@ -175,7 +173,6 @@ const schema = {
       </div>
     </div>
 
-    <UsedIn recipeId={post.id} />
     <ImageGallery images={images} />
     <LeftoversRecommendations currentRecipe={post} client:idle />
   </div>
