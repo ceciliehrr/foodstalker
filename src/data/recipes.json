@@ -69,7 +69,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og kvernet pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "kvernet pepper",
             "details": ""
           },
           {
@@ -324,8 +329,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "revet eller finhakket ingefær",
-            "details": ""
+            "name": "ingefær",
+            "details": "revet eller finhakket"
           },
           {
             "quantity": "3 ss",
@@ -993,7 +998,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -1146,7 +1156,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "Salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -1267,7 +1282,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og kvernet pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "kvernet pepper",
             "details": ""
           },
           {
@@ -1981,7 +2001,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og kvernet pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "kvernet pepper",
             "details": ""
           },
           {
@@ -2121,8 +2146,8 @@
           },
           {
             "quantity": "1 dl",
-            "name": "urter (for eksempel rosmarin)",
-            "details": "hvis vi har til overs"
+            "name": "urter",
+            "details": "for eksempel rosmarin, hvis vi har til overs"
           },
           {
             "quantity": "1-2 ss",
@@ -2270,7 +2295,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og kvernet pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "kvernet pepper",
             "details": ""
           },
           {
@@ -2350,8 +2380,8 @@
           },
           {
             "quantity": "1-2 ss",
-            "name": "olje/smør/andefett",
-            "details": "steking"
+            "name": "olje",
+            "details": "eller smør/andefett, steking"
           }
         ]
       }
@@ -2650,8 +2680,8 @@
           },
           {
             "quantity": "1.5 l",
-            "name": "okse- eller grønnsakskraft",
-            "details": ""
+            "name": "oksekraft",
+            "details": "eller grønnsakskraft"
           },
           {
             "quantity": "1 stk",
@@ -2675,7 +2705,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -2761,8 +2796,8 @@
         "ingredients": [
           {
             "quantity": "600-800 g",
-            "name": "torsk eller skrei",
-            "details": ""
+            "name": "torsk",
+            "details": "eller skrei"
           },
           {
             "quantity": "1 bunt",
@@ -2970,8 +3005,8 @@
           },
           {
             "quantity": "2.5 dl",
-            "name": "oksekraft eller kalvekraft",
-            "details": ""
+            "name": "oksekraft",
+            "details": "eller kalvekraft"
           },
           {
             "quantity": "2 stk",
@@ -2990,12 +3025,22 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
             "details": ""
           },
           {
-            "quantity": "1-2 ss",
-            "name": "olje og smør",
+            "quantity": "smak til",
+            "name": "pepper",
+            "details": ""
+          },
+          {
+            "quantity": "1 ss",
+            "name": "olje",
+            "details": "steking"
+          },
+          {
+            "quantity": "1 ss",
+            "name": "smør",
             "details": "steking"
           }
         ]
@@ -3683,8 +3728,8 @@
           },
           {
             "quantity": "1 l",
-            "name": "kylling- eller grønnsakskraft",
-            "details": ""
+            "name": "kyllingkraft",
+            "details": "eller grønnsakskraft"
           },
           {
             "quantity": "1 klunk",
@@ -4390,8 +4435,8 @@
         "ingredients": [
           {
             "quantity": "600-800 g",
-            "name": "skrei eller torsk",
-            "details": ""
+            "name": "skrei",
+            "details": "eller torsk"
           },
           {
             "quantity": "500-1000 g",
@@ -4465,7 +4510,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -4784,7 +4834,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -5002,7 +5057,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -5965,12 +6025,17 @@
           },
           {
             "quantity": "1-2 ts",
-            "name": "sukker eller honning",
+            "name": "sukker",
+            "details": "eller honning"
+          },
+          {
+            "quantity": "smak til",
+            "name": "salt",
             "details": ""
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -6218,8 +6283,8 @@
         "ingredients": [
           {
             "quantity": "3 dl",
-            "name": "eplemost/god juice",
-            "details": ""
+            "name": "eplemost",
+            "details": "eller god juice"
           },
           {
             "quantity": "2 ts",
@@ -6233,7 +6298,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -6273,7 +6343,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -6303,7 +6378,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -6487,7 +6567,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -6755,8 +6840,8 @@
         "ingredients": [
           {
             "quantity": "3-4 stk",
-            "name": "nektariner eller plommer",
-            "details": ""
+            "name": "nektariner",
+            "details": "eller plommer"
           },
           {
             "quantity": "1-2 stk",
@@ -7089,7 +7174,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -7218,8 +7308,8 @@
           },
           {
             "quantity": "2.5 dl",
-            "name": "kyllingkraft eller grønnsakskraft",
-            "details": ""
+            "name": "kyllingkraft",
+            "details": "eller grønnsakskraft"
           },
           {
             "quantity": "1 ts",
@@ -7243,8 +7333,8 @@
           },
           {
             "quantity": "1 neve",
-            "name": "koriander eller thaibasilikum",
-            "details": ""
+            "name": "koriander",
+            "details": "eller thaibasilikum"
           },
           {
             "quantity": "240 g",
@@ -7467,8 +7557,8 @@
           },
           {
             "quantity": "1-2 pakker",
-            "name": "fenalår eller annen salt skinke",
-            "details": ""
+            "name": "fenalår",
+            "details": "eller annen salt skinke"
           },
           {
             "quantity": "1-2 stk",
@@ -8085,8 +8175,8 @@
           },
           {
             "quantity": "0.5 stk",
-            "name": "lime eller sitron",
-            "details": ""
+            "name": "lime",
+            "details": "eller sitron"
           },
           {
             "quantity": "smak til",
@@ -8564,7 +8654,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -8833,8 +8928,13 @@
             "details": ""
           },
           {
-            "quantity": "1-2 ss",
-            "name": "smør og olje",
+            "quantity": "1 ss",
+            "name": "smør",
+            "details": "steking"
+          },
+          {
+            "quantity": "1 ss",
+            "name": "olje",
             "details": "steking"
           }
         ]
@@ -9271,8 +9371,8 @@
           },
           {
             "quantity": "3-4 ss",
-            "name": "finkornet sukker (eventuelt morte litt sukker)",
-            "details": "pynt"
+            "name": "finkornet sukker",
+            "details": "eventuelt morte litt sukker, pynt"
           }
         ]
       }
@@ -9575,8 +9675,8 @@
           },
           {
             "quantity": "2 ss",
-            "name": "smør og/eller olje",
-            "details": ""
+            "name": "smør",
+            "details": "og/eller olje"
           },
           {
             "quantity": "1 ss",
@@ -9605,7 +9705,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -9847,8 +9952,8 @@
         "ingredients": [
           {
             "quantity": "800 g",
-            "name": "skrei/torsk",
-            "details": ""
+            "name": "skrei",
+            "details": "eller torsk"
           },
           {
             "quantity": "1 stk",
@@ -9897,8 +10002,8 @@
         "ingredients": [
           {
             "quantity": "1 pakke",
-            "name": "brokkolini/stk brokkoli)",
-            "details": ""
+            "name": "brokkolini",
+            "details": "eller stk brokkoli"
           },
           {
             "quantity": "1 fedd",
@@ -10429,8 +10534,8 @@
           },
           {
             "quantity": "1-2 ss",
-            "name": "olje eller smør",
-            "details": "til steking"
+            "name": "olje",
+            "details": "eller smør, til steking"
           },
           {
             "quantity": "1 stk",
@@ -10464,7 +10569,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "med salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -10581,8 +10691,8 @@
         "ingredients": [
           {
             "quantity": "300 g",
-            "name": "kvernet kyllingfilet/lår uten skinn og ben",
-            "details": "eller kjøp kyllingkjøttdeig ved late dager"
+            "name": "kvernet kyllingfilet",
+            "details": "eller lår, uten skinn og ben, eller kjøp kyllingkjøttdeig ved late dager"
           },
           {
             "quantity": "1 stk",
@@ -10936,8 +11046,8 @@
           },
           {
             "quantity": "2 dl",
-            "name": "solsikkeolje eller annen nøytral olje",
-            "details": ""
+            "name": "solsikkeolje",
+            "details": "eller annen nøytral olje"
           },
           {
             "quantity": "1 ts",
@@ -10996,13 +11106,13 @@
           },
           {
             "quantity": "2 ss",
-            "name": "hvitvin-, rødvin- eller eplecider-eddik",
-            "details": ""
+            "name": "hvitvinseddik",
+            "details": "eller rødvin- eller eplecider-eddik"
           },
           {
             "quantity": "1 stk",
-            "name": "skallet og saften av økologisk sitron",
-            "details": ""
+            "name": "økologisk sitron",
+            "details": "skallet og saften"
           },
           {
             "quantity": "1 ts",
@@ -11036,7 +11146,12 @@
           },
           {
             "quantity": "0.5 ts",
-            "name": "salt og kvernet pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "0.5 ts",
+            "name": "kvernet pepper",
             "details": ""
           }
         ]
@@ -11096,7 +11211,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -11390,8 +11510,8 @@
         "ingredients": [
           {
             "quantity": "500 g",
-            "name": "laks eller ørretfilet med skinn",
-            "details": ""
+            "name": "laks",
+            "details": "eller ørretfilet, med skinn"
           },
           {
             "quantity": "15 g",
@@ -11465,8 +11585,8 @@
           },
           {
             "quantity": "1.5 dl",
-            "name": "solsikkeolje/rapsolje",
-            "details": ""
+            "name": "solsikkeolje",
+            "details": "eller rapsolje"
           },
           {
             "quantity": "1 neve",
@@ -11510,7 +11630,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -11530,7 +11655,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -11844,7 +11974,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "med salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -11941,7 +12076,12 @@
           },
           {
             "quantity": "1 klype",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "1 klype",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -12558,7 +12698,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -12887,12 +13032,17 @@
           },
           {
             "quantity": "1 l",
-            "name": "kylling/grønnsakskraft",
-            "details": ""
+            "name": "kyllingkraft",
+            "details": "eller grønnsakskraft"
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": "eller kayennepepper"
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": "eller kayennepepper"
           }
         ]
@@ -13104,8 +13254,8 @@
         "ingredients": [
           {
             "quantity": "6 dl",
-            "name": "sorte eller brune bønner",
-            "details": ""
+            "name": "sorte bønner",
+            "details": "eller brune bønner"
           },
           {
             "quantity": "1 stk",
@@ -13149,7 +13299,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           },
           {
@@ -13309,8 +13464,13 @@
             "details": "etter ønske"
           },
           {
-            "quantity": "2 dryss",
-            "name": "salt og sukker",
+            "quantity": "1 dryss",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "1 dryss",
+            "name": "sukker",
             "details": ""
           }
         ]
@@ -13500,8 +13660,8 @@
         "ingredients": [
           {
             "quantity": "2 skiver",
-            "name": "ribberull eller annet pålegg som passer",
-            "details": "tomat, mortadella osv."
+            "name": "ribberull",
+            "details": "eller annet pålegg som passer, tomat, mortadella osv."
           }
         ]
       }
@@ -13727,8 +13887,13 @@
             "details": ""
           },
           {
-            "quantity": "1-2 ss",
-            "name": "olje og smør",
+            "quantity": "1 ss",
+            "name": "olje",
+            "details": "steking"
+          },
+          {
+            "quantity": "1 ss",
+            "name": "smør",
             "details": "steking"
           }
         ]
@@ -14157,13 +14322,13 @@
         "ingredients": [
           {
             "quantity": "1.5 kg",
-            "name": "lammebog eller lammelår",
-            "details": ""
+            "name": "lammebog",
+            "details": "eller lammelår"
           },
           {
             "quantity": "4 dl",
-            "name": "eplejuice eller norsk eplesider",
-            "details": ""
+            "name": "eplejuice",
+            "details": "eller norsk eplesider"
           },
           {
             "quantity": "4 fedd",
@@ -14242,7 +14407,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -14676,8 +14846,8 @@
         "ingredients": [
           {
             "quantity": "4 cl",
-            "name": "gin eller bourbon",
-            "details": ""
+            "name": "gin",
+            "details": "eller bourbon"
           },
           {
             "quantity": "2 cl",
@@ -14767,13 +14937,13 @@
         "ingredients": [
           {
             "quantity": "1 stk",
-            "name": "sommerkål / nykål",
-            "details": ""
+            "name": "sommerkål",
+            "details": "eller nykål"
           },
           {
             "quantity": "2 håndfuller",
-            "name": "mandler eller pinjekjerner",
-            "details": ""
+            "name": "mandler",
+            "details": "eller pinjekjerner"
           },
           {
             "quantity": "150 g",
@@ -15309,12 +15479,17 @@
         "ingredients": [
           {
             "quantity": "4 håndfuller",
-            "name": "saltet potetgull eller ristet pinjekjerner",
+            "name": "saltet potetgull",
+            "details": "eller ristet pinjekjerner"
+          },
+          {
+            "quantity": "1 dryss",
+            "name": "spirer",
             "details": ""
           },
           {
             "quantity": "1 dryss",
-            "name": "spirer og gressløk",
+            "name": "gressløk",
             "details": ""
           },
           {
@@ -15486,8 +15661,8 @@
           },
           {
             "quantity": "4-6 skiver",
-            "name": "spekepølse eller spekeskinke",
-            "details": "nok skiver"
+            "name": "spekepølse",
+            "details": "eller spekeskinke, nok skiver"
           },
           {
             "quantity": "2 ss",
@@ -16058,8 +16233,8 @@
         "ingredients": [
           {
             "quantity": "1.5 kg",
-            "name": "morenepoteter eller småpoteter",
-            "details": ""
+            "name": "morenepoteter",
+            "details": "eller småpoteter"
           },
           {
             "quantity": "1 dryss",
@@ -16522,7 +16697,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -17361,8 +17541,8 @@
             "quantity": "300 g"
           },
           {
-            "name": "mandler, perlesukker eller daimsjokolade",
-            "details": "valgfri topping",
+            "name": "mandler",
+            "details": "eller perlesukker eller daimsjokolade, valgfri topping",
             "quantity": "1 dl"
           }
         ]
@@ -17810,7 +17990,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
@@ -17915,7 +18100,12 @@
           },
           {
             "quantity": "smak til",
-            "name": "salt og pepper",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
             "details": ""
           }
         ]
