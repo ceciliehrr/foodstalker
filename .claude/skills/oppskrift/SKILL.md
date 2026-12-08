@@ -42,12 +42,39 @@ ikke les hele filen på én gang.
 Ny oppskrift legges til **sist** i arrayet — index.astro sorterer selv på `date` ved rendering,
 rekkefølgen i filen spiller ingen rolle.
 
-`quantity`-feltet bør holdes rent numerisk/målbart (`"200 g"`, `"1"`, `"smak til"`) fremover —
-beskrivende ord som "neve", "liten", "stor" hører hjemme i `details` eller fremst i `name` i
-stedet (f.eks. `"stor neve basilikumblader"`), ikke i `quantity` selv. Brukeren har en
-datakvalitetsprosess nedstrøms som strippet et slikt ord fra `quantity`. Mange eldre oppskrifter
-har fortsatt beskrivende ord rått i `quantity` (f.eks. `"1 neve"`) — ikke masse-rett disse med
-mindre brukeren ber om det, dette gjelder kun nye/redigerte oppføringer.
+## Ingrediensregler (avtalt med brukeren des. 2026)
+
+Ingrediensdataene brukes til **porsjonsskalering** (må bli riktig) og senere en **handleliste**
+(da må samme vare hete det samme). Google/strukturerte data er ikke viktig.
+
+**`quantity` – bare tre varianter:**
+1. Tall + enhet: `"200 g"`, `"1.5 dl"`, `"2-3 ss"` (punktum som desimaltegn).
+2. `"ca."` + tall + enhet: `"ca. 600 g"` – skaleres, beholder «ca.».
+3. `"smak til"` – den eneste frasen for alt som ikke er målt (også stekefett og pynt).
+
+Tom `quantity` er ikke lov. Annen tekst («Husk:», «hakket», «bland inn», «nok») hører ikke hjemme
+i `quantity`.
+
+**Enheter – fast liste, kjøkkenmål er lov, med riktig entall/flertall:** g, kg, dl, l, cl, ss, ts,
+krm, stk, fedd, pakke, pose/poser, boks/bokser, og kjøkkenmål som neve/never, klype/klyper, dryss,
+skvis, klunk/klunker, kvast, bunt, skive/skiver, håndfull/håndfuller. Beskrivende ord som «liten»,
+«stor», «rause», «godt» er ikke enheter.
+
+**`name` – én vare per linje, samme vare heter det samme:**
+- Del opp «salt og pepper» → `salt` og `pepper`, begge `"smak til"`.
+- Valgfrie alternativer: første vare i `name`, resten i `details` (`smør` / `eller olje`).
+- Gul løk, rødløk, sjalottløk og hvitløk er egne varer. «løk» uten spesifikasjon = `gul løk`
+  (sjekk konteksten først).
+- Ord om **hva man kjøper** står i navnet: fersk, hel, malt, røkt, grov, tørr, flytende
+  (`fersk ingefær`, `hel pepper`). **Disse må aldri fjernes** – et skript i 2025 strippet dem og
+  ødela oppskrifter (fersk gjær ble «gjær»).
+- Ord om **hva man gjør hjemme** står i `details`: hakket, finhakket, kuttet, revet, kald,
+  romtemperert (`persille` / `hakket`).
+
+**Opprydding i eksisterende data:** aldri masseendring rett på `master`. Egen branch, små bolker
+per regel med lesbar før→etter-liste som brukeren ser gjennom, og et sjekkskript som bekrefter at
+ingen ord forsvinner (bare flyttes). Validering ved bygg starter som advarsel, blir streng når
+alt er ryddet.
 
 ## Bilder: fast orientation-mønster (viktig!)
 
