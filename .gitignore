@@ -29,3 +29,6 @@ localhost.pem
 localhost-key.pem
 
 src/pages/admin/*
+
+# Pinterest-bilder (npm run pins)
+pins/
