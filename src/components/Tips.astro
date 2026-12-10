@@ -1,16 +1,18 @@
 ---
+import { t, type Lang } from "../i18n";
 export interface Props {
   tips?: string;
   chef?: string;
   tipsurl?: string;
+  lang?: Lang;
 }
-const { tips, chef, tipsurl } = Astro.props;
+const { tips, chef, tipsurl, lang = "no" } = Astro.props;
 ---
 
 <div class="recipe-tips">
-  <h2 class="recipe-tips__title">Tips</h2>
+  <h2 class="recipe-tips__title">{t(lang, "recipe.tips")}</h2>
   <p set:html={tips} />
-  <p class="recipe-tips__stalking">Hvem har vi stalket?</p>
+  <p class="recipe-tips__stalking">{t(lang, "recipe.whoStalked")}</p>
   <a target="_blank" href={tipsurl}>{chef}</a>
 </div>
 

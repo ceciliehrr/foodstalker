@@ -55,8 +55,13 @@
   pointer-events: none;
   z-index: 2;
 
+  // Stor skjerm: språklenken ligger helt til høyre i menyen, så nissen
+  // sitter i luken mellom logoen og første menypunkt i stedet
   @media (min-width: 64rem) {
-    right: 2rem;
+    right: auto;
+    left: 48px;
+    transform: scale(0.85);
+    transform-origin: bottom center;
   }
 
   &__figure {

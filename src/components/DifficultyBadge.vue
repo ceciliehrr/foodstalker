@@ -2,9 +2,9 @@
   <Badge
     type="difficulty"
     :icon="getDifficultyIcon(difficulty.level)"
-    :text="getDifficultyDisplayName(difficulty.level)"
+    :text="label"
     :backgroundColor="difficultyColor"
-    :title="`Vanskelighetsgrad: ${difficulty.level} (${difficulty.score}/100)`"
+    :title="`${lang === 'en' ? 'Difficulty' : 'Vanskelighetsgrad'}: ${label} (${difficulty.score}/100)`"
   />
 </template>
 
@@ -12,20 +12,25 @@
 import { computed } from "vue";
 import {
   calculateDifficulty,
-  getDifficultyDisplayName,
   getDifficultyIcon,
   getDifficultyColor,
   type Recipe,
 } from "../utils/recipeDifficulty";
 import Badge from "./Badge.vue";
 
+import { t, type Lang } from "../i18n";
+
 interface Props {
   recipe: Recipe;
+  lang?: Lang;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { lang: "no" });
 
 const difficulty = computed(() => calculateDifficulty(props.recipe));
+const label = computed(() =>
+  t(props.lang, `difficulty.${difficulty.value.level}` as any)
+);
 const difficultyColor = computed(() =>
   getDifficultyColor(difficulty.value.level)
 );

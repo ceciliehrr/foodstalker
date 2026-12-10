@@ -1,7 +1,7 @@
 <template>
   <div>
     <button class="fs-btn fs-btn--kokkemodus" @click="openModal()">
-      👩🏼‍🍳 Kokkemodus
+      {{ tr("cooking.open") }}
     </button>
     <swipe-modal
       v-model="isModal"
@@ -22,11 +22,11 @@
       </div>
 
       <p v-if="wakeLockActive" class="wake-lock-note">
-        🔆 Skjermen holdes på mens kokkemodus er åpen
+        {{ tr("cooking.wakeLock") }}
       </p>
       <div class="tab-content" v-show="activeTab === 'ingredients'">
         <label class="fs-ingredients__portions" for="portion-cookingmode"
-          >Posjoner</label
+          >{{ tr("recipe.portions") }}</label
         >
         <div class="fs-ingredients__input-container">
           <button class="fs-ingredients__button" @click="decreaseServing">
@@ -43,7 +43,7 @@
             +
           </button>
         </div>
-        <UnitToggle v-if="showUnitToggle" />
+        <UnitToggle v-if="showUnitToggle" :lang="lang" />
         <div v-for="(group, index) in ingredients" :key="index">
           <div v-if="group.title">
             <h3 class="fs-ingredients__group-title">{{ group.title }}</h3>
@@ -137,7 +137,7 @@
       </div>
       <div class="reset">
         <button class="reset-button" @click="reset">
-          Nullstill avkrysninger og porsjoner
+          {{ tr("cooking.reset") }}
         </button>
       </div>
     </swipe-modal>
@@ -153,6 +153,8 @@ import {
   getIngredientDisplayName,
 } from "../utils/scaleQuantity";
 import { convertQuantity, isConvertible } from "../utils/unitConversion";
+import { localizeQuantity } from "../i18n/quantity";
+import { t } from "../i18n";
 import { useUnitMode } from "../utils/unitMode";
 import UnitToggle from "./UnitToggle.vue";
 
@@ -162,6 +164,14 @@ export default {
     UnitToggle,
   },
   props: {
+    lang: {
+      type: String,
+      default: "no",
+    },
+    lang: {
+      type: String,
+      default: "no",
+    },
     // Gram/desiliter-bryteren vises bare på bakst (synkronisert med siden)
     bakst: {
       type: Boolean,
@@ -190,8 +200,8 @@ export default {
       //showModal: false,
       activeTab: "ingredients",
       tabs: [
-        { id: "ingredients", label: "Ingredienser" },
-        { id: "steps", label: "Oppskrift" },
+        { id: "ingredients", label: t(this.lang, "cooking.tabIngredients") },
+        { id: "steps", label: t(this.lang, "cooking.tabSteps") },
       ],
       wakeLock: null,
       wakeLockActive: false,
@@ -211,7 +221,7 @@ export default {
       return (
         this.bakst &&
         this.ingredients.some((group) =>
-          (group.ingredients ?? []).some((i) => isConvertible(i.quantity, i.name))
+          (group.ingredients ?? []).some((i) => isConvertible(i.quantity, i.nameNo ?? i.name))
         )
       );
     },
@@ -287,12 +297,18 @@ export default {
     },
     displayQuantity(ingredient) {
       const scaled = this.calculateAdjustedQuantity(ingredient.quantity);
-      return convertQuantity(scaled, ingredient.name, this.unitMode);
+      return localizeQuantity(
+        convertQuantity(scaled, ingredient.nameNo ?? ingredient.name, this.unitMode),
+        this.lang
+      );
     },
     calculateAdjustedQuantity(originalQuantity) {
       return scaleQuantity(originalQuantity, this.portions, this.portion);
     },
     getIngredientDisplayName,
+    tr(key) {
+      return t(this.lang, key);
+    },
   },
 };
 </script>

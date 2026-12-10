@@ -1,0 +1,16 @@
+---
+import CategoryView from "../../../views/CategoryView.astro";
+import recipes from "../../../data/recipes.json";
+
+export function getStaticPaths() {
+  const categories = [...new Set(recipes.map((recipe) => recipe.category))];
+  return categories.map((category) => ({
+    params: { kategori: category },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+---
+
+<CategoryView category={category} lang="en" />

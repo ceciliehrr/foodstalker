@@ -4,35 +4,41 @@
 // Bevisst emoji i stedet for foto, så kortene ikke forveksles med oppskrifter.
 import Divider from "./Divider.astro";
 import { activeTheme, getTheme } from "../config/themes.js";
+import { t, type Lang } from "../i18n";
+const { lang = "no" } = Astro.props as { lang?: Lang };
 
 const theme = getTheme(activeTheme);
 
 const links = [
   theme && {
     href: `/${activeTheme}`,
-    label: theme.shortcut ?? theme.title,
+    // Temasidene finnes bare på norsk ennå, men kortet får engelsk navn
+    label:
+      lang === "en"
+        ? theme.shortcutEn ?? theme.titleEn ?? theme.shortcut ?? theme.title
+        : theme.shortcut ?? theme.title,
     emoji: theme.shortcutEmoji ?? "✨",
   },
   {
     href: "/spise-hvor",
-    label: "Restaurantkart",
+    label: t(lang, "nav.map"),
     emoji: "🗺️",
   },
   {
     href: "/menyer",
-    label: "Menyer",
+    label: t(lang, "nav.menus"),
     emoji: "📋",
   },
   {
     href: "/om-oss",
-    label: "Om oss",
+    label: t(lang, "nav.about"),
     emoji: "👋",
   },
 ].filter(Boolean);
 ---
 
-<Divider text="Utforsk mer" />
-<nav class="fs-quicklinks" aria-label="Utforsk mer">
+<Divider text={t(lang, "home.explore")} />
+<nav class="fs-quicklinks" aria-label={t(lang, "home.explore")}>
   <ul class="fs-quicklinks__list">
     {
       links.map((link) => (

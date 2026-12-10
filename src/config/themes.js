@@ -14,11 +14,13 @@ export const themes = {
   jul: {
     keyword: "jul",
     title: "Juleoppskrifter",
+    titleEn: "Christmas recipes",
     description:
       "Opplev den beste julematen med våre utvalgte juleoppskrifter. Fra tradisjonell ribbe til julebakst – alt du trenger for en perfekt jul.",
     emoji: juletreEmoji,
     // Snarveikortet på forsiden ("Utforsk mer")
     shortcut: "Juleoppskrifter",
+    shortcutEn: "Christmas recipes",
     shortcutEmoji: "🎄",
     dividerText: "God jul!",
     introText: "",
@@ -26,6 +28,7 @@ export const themes = {
   senior: {
     keyword: "senior",
     title: "Senior Oppskrifter",
+    titleEn: "Senior recipes",
     description:
       "Oppdag deilige og enkle oppskrifter for seniorer. Perfekte for alle som ønsker å lage sunne og smakfulle måltider.",
     emoji: partyPopperEmoji,
@@ -36,6 +39,7 @@ export const themes = {
   sitron: {
     keyword: "sitron",
     title: "Sitron oppskrifter",
+    titleEn: "Lemon recipes",
     description:
       "Amalfisitroner er i sesong og kan kjøpes i butikken i januar og februar, lag noe godt med sitroner",
     emoji: sitronEmoji,
@@ -46,6 +50,7 @@ export const themes = {
   grill: {
     keyword: ["grill", "grillmat"],
     title: "Grill Oppskrifter",
+    titleEn: "Grill recipes",
     description:
       "Grillsesongen er her! Oppdag våre beste grilloppskrifter for å imponere familie og venner med saftige og smakfulle retter.",
     emoji: tacoEmoji,
@@ -56,11 +61,13 @@ export const themes = {
   host: {
     keyword: "høst",
     title: "Høstoppskrifter",
+    titleEn: "Autumn recipes",
     description:
       "Høsten er her! Varmende supper, gryter og bakst med sesongens beste råvarer – sopp, epler, rotgrønnsaker og vilt.",
     emoji: hostEmoji,
     // Snarveikortet på forsiden ("Utforsk mer")
     shortcut: "Høstoppskrifter",
+    shortcutEn: "Autumn recipes",
     shortcutEmoji: "🍂",
     dividerText: "Høstoppskrifter",
     introText:

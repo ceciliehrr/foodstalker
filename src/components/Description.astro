@@ -2,6 +2,7 @@
 import Divider from "./Divider.astro";
 import DifficultyBadge from "./DifficultyBadge.vue";
 import Badge from "./Badge.vue";
+import { t, type Lang } from "../i18n";
 
 export interface Props {
   longDescription?: string;
@@ -9,14 +10,15 @@ export interface Props {
   time?: string | number;
   portions?: number;
   recipe?: any;
+  lang?: Lang;
 }
 
-const { description, longDescription, time, portions, recipe } = Astro.props;
+const { description, longDescription, time, portions, recipe, lang = "no" } = Astro.props;
 const paragraphs = longDescription?.split(/\r?\n\r?\n/).filter(Boolean) ?? [];
 
 // Format time for display
 function formatTime(time: string | number | undefined): string {
-  if (!time) return "Ukjent tid";
+  if (!time) return lang === "en" ? "Unknown time" : "Ukjent tid";
 
   // If it's already a number (minutes), format it
   if (typeof time === "number") {
@@ -26,9 +28,9 @@ function formatTime(time: string | number | undefined): string {
       const hours = Math.floor(time / 60);
       const minutes = time % 60;
       if (minutes === 0) {
-        return `${hours} ${hours === 1 ? "time" : "timer"}`;
+        return `${hours} ${t(lang, hours === 1 ? "time.hour" : "time.hours")}`;
       } else {
-        return `${hours} ${hours === 1 ? "time" : "timer"} ${minutes} min`;
+        return `${hours} ${t(lang, hours === 1 ? "time.hour" : "time.hours")} ${minutes} min`;
       }
     }
   }
@@ -40,8 +42,8 @@ function formatTime(time: string | number | undefined): string {
 
 <div class="fs-description">
   <div class="fs-description__meta">
-    {recipe && <DifficultyBadge recipe={recipe} client:idle />}
-    <Badge type="info" icon="🍽️" text={`${portions} posjoner`} client:idle />
+    {recipe && <DifficultyBadge recipe={recipe} lang={lang} client:idle />}
+    <Badge type="info" icon="🍽️" text={`${portions} ${lang === "en" && portions === 1 ? "serving" : t(lang, "recipe.portionsShort")}`} client:idle />
     <Badge type="info" icon="⏱️" text={formatTime(time)} client:idle />
   </div>
   <Divider grey />

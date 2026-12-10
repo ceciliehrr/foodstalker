@@ -1,9 +1,9 @@
 <template>
   <div class="fs-ingredients">
     <div class="fs-ingredients__container">
-      <h2 class="fs-ingredients__title">Ingredienser</h2>
+      <h2 class="fs-ingredients__title">{{ tr("recipe.ingredients") }}</h2>
 
-      <label class="fs-ingredients__portions" for="portion">Posjoner:</label>
+      <label class="fs-ingredients__portions" for="portion">{{ tr("recipe.portions") }}</label>
       <div class="fs-ingredients__input-container">
         <button class="fs-ingredients__button" @click="decreaseServing">
           -
@@ -20,7 +20,7 @@
           +
         </button>
       </div>
-      <UnitToggle v-if="showUnitToggle" />
+      <UnitToggle v-if="showUnitToggle" :lang="lang" />
     </div>
     <div v-for="(group, index) in ingredients" :key="index">
       <div v-if="group.title">
@@ -74,12 +74,18 @@ import {
   getIngredientDisplayName,
 } from "../utils/scaleQuantity";
 import { convertQuantity, isConvertible } from "../utils/unitConversion";
+import { localizeQuantity } from "../i18n/quantity";
+import { t } from "../i18n";
 import { useUnitMode } from "../utils/unitMode";
 import UnitToggle from "./UnitToggle.vue";
 
 export default {
   components: { UnitToggle },
   props: {
+    lang: {
+      type: String,
+      default: "no",
+    },
     // Gram/desiliter-bryteren vises bare på bakst
     bakst: {
       type: Boolean,
@@ -120,7 +126,7 @@ export default {
     hasConvertible() {
       return this.ingredients.some((group) =>
         (group.ingredients ?? []).some((i) =>
-          isConvertible(i.quantity, i.name)
+          isConvertible(i.quantity, i.nameNo ?? i.name)
         )
       );
     },
@@ -147,12 +153,18 @@ export default {
       const scaled = this.calculateAdjustedQuantity(ingredient.quantity);
       // Samme grunn som portion: vis oppskriftens enheter til vi er montert
       const mode = this.isMounted ? this.unitMode : "original";
-      return convertQuantity(scaled, ingredient.name, mode);
+      return localizeQuantity(
+        convertQuantity(scaled, ingredient.nameNo ?? ingredient.name, mode),
+        this.lang
+      );
     },
     calculateAdjustedQuantity(originalQuantity) {
       return scaleQuantity(originalQuantity, this.portions, this.portion);
     },
     getIngredientDisplayName,
+    tr(key) {
+      return t(this.lang, key);
+    },
   },
 };
 </script>

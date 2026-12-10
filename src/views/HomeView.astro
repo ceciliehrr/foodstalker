@@ -1,0 +1,52 @@
+---
+// Forsiden på norsk (/) og engelsk (/en/).
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/cards/Card.astro";
+import SearchBar from "../components/SearchBar.vue";
+import Grid from "../components/Grid.vue";
+import Divider from "../components/Divider.astro";
+import IntroBanner from "../components/IntroBanner.astro";
+import QuickLinks from "../components/QuickLinks.astro";
+import Snow from "../components/Snow.astro";
+import TopList from "../components/TopList.astro";
+import { activeTheme } from "../config/themes.js";
+import recipes from "../data/recipes.json";
+import { t, localize, type Lang } from "../i18n";
+import { getRecipeContent } from "../utils/recipeContent";
+
+const { lang } = Astro.props as { lang: Lang };
+
+const latest = recipes
+  .slice(0)
+  .sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf())
+  .slice(0, 20)
+  .map((recipe) => ({ recipe, content: getRecipeContent(recipe, lang) }));
+---
+
+<Layout title="Foodstalker" lang={lang}>
+  {/* Julesnø bare mens jul er aktivt sesongtema (themes.js) */}
+  {activeTheme === "jul" && <Snow />}
+  <IntroBanner lang={lang} />
+  {/* Søket leter i norsk tekst – på engelsk kommer det når oppskriftene er oversatt */}
+  {lang === "no" && <SearchBar client:idle />}
+  <QuickLinks lang={lang} />
+  <Divider text={t(lang, "home.top5")} />
+  <TopList recipes={recipes} lang={lang} />
+  <Divider text={t(lang, "home.latest")} />
+  <Grid>
+    {
+      latest.map(({ recipe, content }) => (
+        <Card
+          href={localize("/oppskrift/" + recipe.id, lang)}
+          title={content.title}
+          emoji={recipe.category}
+          image={recipe.imageurl}
+          description={content.description}
+          date={recipe.date}
+          recipe={recipe}
+          lang={lang}
+        />
+      ))
+    }
+  </Grid>
+</Layout>

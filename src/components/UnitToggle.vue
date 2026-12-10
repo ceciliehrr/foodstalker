@@ -1,9 +1,9 @@
 <template>
   <!-- Gram/desiliter-bryter. Brukes både på oppskriftssiden og i kokkemodus;
        valget deles via utils/unitMode.ts. -->
-  <div class="fs-units" role="radiogroup" aria-label="Vis mengder i">
+  <div class="fs-units" role="radiogroup" :aria-label="tr('units.label')">
     <button
-      v-for="option in unitOptions"
+      v-for="option in options"
       :key="option.value"
       type="button"
       role="radio"
@@ -18,11 +18,29 @@
 </template>
 
 <script lang="ts">
-import { unitOptions, useUnitMode } from "../utils/unitMode";
+import { useUnitMode } from "../utils/unitMode";
+import { t } from "../i18n";
 
 export default {
+  props: {
+    lang: { type: String, default: "no" },
+  },
   setup() {
-    return { ...useUnitMode(), unitOptions };
+    return useUnitMode();
+  },
+  computed: {
+    options() {
+      return [
+        { value: "original", label: this.tr("units.original"), fullLabel: this.tr("units.originalFull") },
+        { value: "gram", label: this.tr("units.gram"), fullLabel: this.tr("units.gram") },
+        { value: "dl", label: this.tr("units.volume"), fullLabel: this.tr("units.volumeFull") },
+      ];
+    },
+  },
+  methods: {
+    tr(key) {
+      return t(this.lang, key);
+    },
   },
 };
 </script>

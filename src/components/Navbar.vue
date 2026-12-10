@@ -1,7 +1,7 @@
 <template>
   <header :class="['navbar', { hidden: isHidden && !showMobileMenu }]">
     <div class="navbar-container">
-      <a href="/" class="logo" aria-label="Til startsiden">
+      <a :href="home" class="logo" :aria-label="tr('nav.home')">
         <img
           src="https://foodstalker.b-cdn.net/logo/lime-96x96.png"
           alt="Logo"
@@ -12,42 +12,37 @@
       </a>
       <nav class="nav-links">
         <ul>
-          <li>
-            <a href="/oppskrift/hverdag"><span>🥦</span> Hverdag</a>
-          </li>
-          <li>
-            <a href="/oppskrift/helg"><span>&#127790;</span> Helg</a>
-          </li>
-          <li>
-            <a href="/oppskrift/søtt"><span>&#127849;</span> Søtt</a>
-          </li>
-          <li>
-            <a href="/oppskrift/tilbehør"><span>&#127805;</span> Tilbehør</a>
-          </li>
-          <li>
-            <a href="/oppskrift/turmat"><span>&#128293;</span> Turmat</a>
-          </li>
-          <li>
-            <a href="/oppskrift/drikke"><span>🍹</span> Drikke</a>
-          </li>
-          <li>
-            <a href="/spise-hvor"><span>🍝</span> Restaurantkart</a>
+          <li v-for="link in mainLinks" :key="link.href">
+            <a :href="link.href"><span>{{ link.emoji }}</span> {{ link.label }}</a>
           </li>
           <li>
             <div class="dropdown" ref="dropdown" @click.stop="toggleDropdown">
               <button class="dropbtn">
-                &#128526; Bonus <i class="arrow down arrow--margin-left"></i>
+                &#128526; {{ tr("nav.bonus") }}
+                <i class="arrow down arrow--margin-left"></i>
               </button>
               <div class="dropdown-content" :class="{ open: isDropdownOpen }">
-                <!-- Add your dropdown content here -->
                 <ul>
-                  <li>
-                    <a href="/om-oss">Om oss</a>
+                  <li v-for="link in bonusLinks" :key="link.href">
+                    <a :href="link.href">{{ link.label }}</a>
                   </li>
-                  <li><a href="/menyer">Menyer</a></li>
                 </ul>
-                <!-- Add more dropdown items if needed -->
               </div>
+            </div>
+          </li>
+          <li>
+            <div class="lang-toggle" role="group" aria-label="Språk / Language">
+              <a
+                v-for="option in langOptions"
+                :key="option.lang"
+                :href="option.href"
+                :hreflang="option.lang"
+                :lang="option.lang"
+                :aria-current="option.lang === lang ? 'true' : null"
+                :aria-label="option.label"
+                :class="['lang-toggle__option', { active: option.lang === lang }]"
+                >{{ option.short }}</a
+              >
             </div>
           </li>
         </ul>
@@ -69,26 +64,8 @@
     </div>
     <nav class="mobile-menu" v-show="showMobileMenu">
       <ul>
-        <li>
-          <a href="/oppskrift/hverdag"><span>🥦</span> Hverdag</a>
-        </li>
-        <li>
-          <a href="/oppskrift/helg"><span>&#127790;</span> Helg</a>
-        </li>
-        <li>
-          <a href="/oppskrift/søtt"><span>&#127849;</span> Søtt</a>
-        </li>
-        <li>
-          <a href="/oppskrift/tilbehør"><span>&#127805;</span> Tilbehør</a>
-        </li>
-        <li>
-          <a href="/oppskrift/turmat"><span>&#128293;</span> Turmat</a>
-        </li>
-        <li>
-          <a href="/oppskrift/drikke"><span>🍹</span> Drikke</a>
-        </li>
-        <li>
-          <a href="/spise-hvor"><span>🍝</span> Restaurantkart</a>
+        <li v-for="link in mainLinks" :key="link.href">
+          <a :href="link.href"><span>{{ link.emoji }}</span> {{ link.label }}</a>
         </li>
         <li>
           <div
@@ -97,25 +74,34 @@
             @click.stop="toggleDropdown"
           >
             <button class="dropbtn">
-              &#128526; Bonus <i class="arrow down arrow--margin-left"></i>
+              &#128526; {{ tr("nav.bonus") }}
+              <i class="arrow down arrow--margin-left"></i>
             </button>
             <div class="dropdown-content" :class="{ open: isDropdownOpen }">
-              <!-- Add your dropdown content here -->
               <ul>
-                <li>
-                  <a href="/om-oss"
-                    ><i class="arrow right arrow--margin-right"></i>Om oss</a
-                  >
-                </li>
-
-                <li>
-                  <a href="/menyer"
-                    ><i class="arrow right arrow--margin-right"></i>Menyer</a
+                <li v-for="link in bonusLinks" :key="link.href">
+                  <a :href="link.href"
+                    ><i class="arrow right arrow--margin-right"></i
+                    >{{ link.label }}</a
                   >
                 </li>
               </ul>
-              <!-- Add more dropdown items if needed -->
             </div>
+          </div>
+        </li>
+        <li class="mobile-menu__lang">
+          <div class="lang-toggle" role="group" aria-label="Språk / Language">
+            <a
+              v-for="option in langOptions"
+              :key="option.lang"
+              :href="option.href"
+              :hreflang="option.lang"
+              :lang="option.lang"
+              :aria-current="option.lang === lang ? 'true' : null"
+              :aria-label="option.label"
+              :class="['lang-toggle__option', { active: option.lang === lang }]"
+              >{{ option.short }}</a
+            >
           </div>
         </li>
       </ul>
@@ -125,12 +111,65 @@
 
 <script>
 import Rampenisse from "./Rampenisse.vue";
+import { t, localize, translatePath } from "../i18n";
+
+// Sider som finnes på engelsk. Andre lenker går til norsk side, og
+// språkbryteren sender til engelsk forside når siden ikke er oversatt ennå.
+const hasEnglish = (path) => path === "/" || path.startsWith("/oppskrift/");
+
+const CATEGORIES = [
+  ["hverdag", "🥦"],
+  ["helg", "🌮"],
+  ["søtt", "🍩"],
+  ["tilbehør", "🌽"],
+  ["turmat", "🔥"],
+  ["drikke", "🍹"],
+];
 
 export default {
   components: { Rampenisse },
   props: {
+    lang: { type: String, default: "no" },
+    currentPath: { type: String, default: "/" },
     // Rampenissen som drysser snø – settes av Layout.astro i julen på forsiden
     showNisse: { type: Boolean, default: false },
+  },
+  computed: {
+    otherLang() {
+      return this.lang === "en" ? "no" : "en";
+    },
+    home() {
+      return localize("/", this.lang);
+    },
+    otherLangHref() {
+      const target = translatePath(this.currentPath, this.otherLang);
+      const base = translatePath(this.currentPath, "no");
+      return this.otherLang === "en" && !hasEnglish(base) ? "/en/" : target;
+    },
+    langOptions() {
+      const enHref =
+        this.lang === "en" ? translatePath(this.currentPath, "en") : this.otherLangHref;
+      return [
+        { lang: "no", short: "NO", label: "Norsk", href: translatePath(this.currentPath, "no") },
+        { lang: "en", short: "EN", label: "English", href: enHref },
+      ];
+    },
+    mainLinks() {
+      return [
+        ...CATEGORIES.map(([key, emoji]) => ({
+          href: this.link(`/oppskrift/${key}`),
+          emoji,
+          label: this.tr(`category.${key}`),
+        })),
+        { href: this.link("/spise-hvor"), emoji: "🍝", label: this.tr("nav.map") },
+      ];
+    },
+    bonusLinks() {
+      return [
+        { href: this.link("/om-oss"), label: this.tr("nav.about") },
+        { href: this.link("/menyer"), label: this.tr("nav.menus") },
+      ];
+    },
   },
   data() {
     return {
@@ -143,6 +182,12 @@ export default {
     };
   },
   methods: {
+    tr(key) {
+      return t(this.lang, key);
+    },
+    link(path) {
+      return this.lang === "en" && hasEnglish(path) ? localize(path, "en") : path;
+    },
     toggleMobileMenu() {
       this.showMobileMenu = !this.showMobileMenu;
       this.closeIcon = this.showMobileMenu ? "close" : "hamburger";
@@ -180,6 +225,9 @@ export default {
           this.isDropdownOpen = false;
         }
       } else if (this.showMobileMenu) {
+        // Klikk inne i selve menyen (f.eks. ved scrolling) skal ikke lukke den
+        const mobileMenu = this.$el.querySelector(".mobile-menu");
+        if (mobileMenu && mobileMenu.contains(event.target)) return;
         // If mobile menu is open but dropdown is closed, close mobile menu
         this.showMobileMenu = false;
         this.closeIcon = "hamburger";
@@ -238,6 +286,13 @@ export default {
       this.lastScrollPosition = currentScrollPosition;
     },
   },
+  watch: {
+    // Mens mobilmenyen er åpen skal menyen scrolle, ikke siden bak
+    showMobileMenu(open) {
+      document.documentElement.style.overflow = open ? "hidden" : "";
+      document.body.style.overflow = open ? "hidden" : "";
+    },
+  },
   mounted() {
     // Add multiple event listeners for better compatibility with Astro
     document.addEventListener("click", this.closeDropdownOnClickOutside);
@@ -249,6 +304,10 @@ export default {
     this.$nextTick(() => {
       this.addMobileMenuClickListeners();
     });
+  },
+  beforeUnmount() {
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
   },
   beforeDestroy() {
     document.removeEventListener("click", this.closeDropdownOnClickOutside);
@@ -272,6 +331,35 @@ export default {
   z-index: 1000;
   transform: translateY(0);
   transition: transform 0.3s ease-in-out;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--fs-lime-light);
+  margin-left: 1rem;
+
+  &__option,
+  .nav-links &__option,
+  .mobile-menu &__option {
+    margin: 0;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    color: var(--fs-brokkoli);
+    text-decoration: none;
+
+    &.active {
+      background: var(--fs-white, #fff);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  .mobile-menu & {
+    margin-left: 0;
+  }
 }
 
 .navbar.hidden {
@@ -343,6 +431,16 @@ export default {
     display: block;
     padding-top: 1rem;
     box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.25);
+    // Menyen kan være høyere enn skjermen: la den scrolle selv
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 1rem;
+  }
+
+  .mobile-menu__lang {
+    padding: 0.5rem;
   }
 
   .mobile-menu a {
@@ -425,6 +523,10 @@ export default {
     margin-left: 1rem;
     background-color: white;
     border: 1px solid black;
+    // Litt luft og skygge, så det synes at menyen ligger over innholdet –
+    // uten dette sluttet boksen akkurat der forsidebildet begynner
+    padding-bottom: 0.5rem;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
   }
 }
 

@@ -3,7 +3,9 @@ import SmallCards from "./cards/SmallCards.vue";
 import { getTopList } from "../api/api.js";
 
 const apiKey = import.meta.env.VITE_PLAUSIBLE_API_KEY;
-const { recipes } = Astro.props; // Recipes should be passed as props or fetched separately
+import { localize, type Lang } from "../i18n";
+import { getRecipeContent } from "../utils/recipeContent";
+const { recipes, lang = "no" } = Astro.props as { recipes: any[]; lang?: Lang };
 
 // Use the getTopList function to fetch data
 const sortedRecipes = await getTopList(apiKey, recipes);
@@ -21,10 +23,10 @@ if (sortedRecipes.length === 0) {
       {sortedRecipes.map((page) => (
         <li>
           <SmallCards
-            title={page.title}
+            title={getRecipeContent(page, lang).title}
             description={page.description}
             image={page.imageurl}
-            href={"/oppskrift/" + page.id}
+            href={localize("/oppskrift/" + page.id, lang)}
           />
         </li>
       ))}

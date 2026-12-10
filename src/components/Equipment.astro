@@ -2,16 +2,18 @@
 // Utstyr som trengs til oppskriften (stormkjøkken, pastamaskin, hyssing …).
 // Ligger i eget felt `equipment` i recipes.json, så det ikke skaleres med porsjonene
 // eller havner i en handleliste.
+import { t, type Lang } from "../i18n";
 export interface Props {
   equipment?: { name: string; details?: string }[];
+  lang?: Lang;
 }
-const { equipment = [] } = Astro.props;
+const { equipment = [], lang = "no" } = Astro.props;
 ---
 
 {
   equipment.length > 0 && (
     <div class="fs-equipment">
-      <h2 class="fs-equipment__title">Utstyr</h2>
+      <h2 class="fs-equipment__title">{t(lang, "recipe.equipment")}</h2>
       <ul class="fs-equipment__list">
         {equipment.map((item) => (
           <li>

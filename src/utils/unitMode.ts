@@ -9,13 +9,6 @@ const KEY = "fs-unit-mode";
 const unitMode = ref<UnitMode>("original");
 let restored = false;
 
-// `label` vises på knappen, `fullLabel` leses opp av skjermlesere
-export const unitOptions: { value: UnitMode; label: string; fullLabel: string }[] = [
-  { value: "original", label: "Oppskrift", fullLabel: "Som i oppskriften" },
-  { value: "gram", label: "Gram", fullLabel: "Gram" },
-  { value: "dl", label: "dl", fullLabel: "Desiliter" },
-];
-
 export function useUnitMode() {
   onMounted(() => {
     if (restored) return;

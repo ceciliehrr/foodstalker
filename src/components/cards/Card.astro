@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import DifficultyBadge from "../DifficultyBadge.vue";
 import { getCategoryEmoji } from "../../utils/categoryEmojis";
+import type { Lang } from "../../i18n";
 
 export interface Props {
   title: string;
@@ -11,8 +12,9 @@ export interface Props {
   description: string;
   date: string;
   recipe: any;
+  lang?: Lang;
 }
-const { href, title, emoji, image, description, date, recipe } = Astro.props;
+const { href, title, emoji, image, description, date, recipe, lang = "no" } = Astro.props;
 var months = [
   "Januar",
   "Februar",
@@ -27,10 +29,13 @@ var months = [
   "November",
   "Desember",
 ];
+var monthsEn = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 function convertDate(date_str) {
   const temp_date = date_str.split("-");
   return (
-    temp_date[2] + ". " + months[Number(temp_date[1]) - 1] + " " + temp_date[0]
+    lang === "en"
+      ? `${Number(temp_date[2])} ${monthsEn[Number(temp_date[1]) - 1]} ${temp_date[0]}`
+      : temp_date[2] + ". " + months[Number(temp_date[1]) - 1] + " " + temp_date[0]
   );
 }
 const convertedDate = convertDate(date);
@@ -63,7 +68,7 @@ const convertedDate = convertDate(date);
       </p>
     </div>
     <div class="fs-card__footer">
-      <DifficultyBadge recipe={recipe} client:idle />
+      <DifficultyBadge recipe={recipe} lang={lang} client:idle />
 
       <div class="fs-card__footer-circle">
         <span>{getCategoryEmoji(emoji)}</span>

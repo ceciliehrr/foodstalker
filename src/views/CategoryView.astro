@@ -1,0 +1,103 @@
+---
+import getRecipes from "../data/recipes.json";
+
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/cards/Card.astro";
+import SearchBar from "../components/SearchBar.vue";
+// emojis
+import hverdagEmoji from "../assets/broccoli.svg";
+import helgEmoji from "../assets/taco.svg";
+import turEmoji from "../assets/tur.svg";
+import tilbehorEmoji from "../assets/tilbehor.svg";
+import sottEmoji from "../assets/donut.svg";
+import tropicalDrink from "../assets/tropical-drink.svg";
+import Grid from "../components/Grid.vue";
+
+import Divider from "../components/Divider.astro";
+
+import { t, localize, type Lang } from "../i18n";
+import { getRecipeContent } from "../utils/recipeContent";
+
+// Kategoriside på norsk (/oppskrift/helg) og engelsk (/en/oppskrift/helg)
+const { category, lang } = Astro.props as { category: string; lang: Lang };
+const post = { category };
+
+const recipes = getRecipes;
+
+const sortedRecipes = recipes
+  .slice(0)
+  .sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf());
+
+const filteredRecipe = sortedRecipes.filter(function (recipes) {
+  return recipes.category === post.category;
+});
+
+function emoji_category(cat) {
+  switch (cat) {
+    case "hverdag":
+      return hverdagEmoji;
+    case "helg":
+      return helgEmoji;
+    case "søtt":
+      return sottEmoji;
+    case "tilbehør":
+      return tilbehorEmoji;
+    case "turmat":
+      return turEmoji;
+    case "drikke":
+      return tropicalDrink;
+    default:
+      return hverdagEmoji;
+  }
+}
+
+function capitalizeFirstLetter(string) {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}
+---
+
+<Layout title={t(lang, `category.${post.category}` as any)} lang={lang}>
+  <div class="fs-category__emoji">
+    <img src={emoji_category(post.category).src} alt="" aria-hidden="true" />
+  </div>
+
+  <Divider text={t(lang, `category.${post.category}` as any)} />
+  {lang === "no" && <SearchBar client:idle />}
+
+  <Grid>
+    {
+      filteredRecipe.map((data) => (
+        <Card
+          href={"/oppskrift/" + data.id}
+          title={data.title}
+          emoji={data.category}
+          image={data.imageurl}
+          description={data.description}
+          date={data.date}
+          recipe={data}
+        />
+      ))
+    }
+  </Grid>
+</Layout>
+
+<style lang="scss" scoped>
+  @use "sass:map";
+  @use "../styles/variables/" as *;
+  @use "../styles/mixins/breakpoints" as *;
+
+  .fs-category__emoji {
+    display: grid;
+    justify-content: center;
+
+    & img {
+      width: 4rem;
+      @include bp("tablet-up") {
+        width: 8rem;
+      }
+      @include bp("tablet-big-up") {
+        width: 12rem;
+      }
+    }
+  }
+</style>

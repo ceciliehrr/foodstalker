@@ -20,7 +20,13 @@
           Hansen Rørås.
         </p>
 
-        <p class="fs-footer-gdpr-text">
+        <p class="fs-footer-gdpr-text" v-if="lang === 'en'">
+          We stalk chefs, not you! This is a GDPR-friendly website – we store
+          nothing and sell nothing that can identify you. Read more about our
+          visitor statistics tool
+          <a class="fs-link" href="https://plausible.io/">Plausible here!</a>
+        </p>
+        <p class="fs-footer-gdpr-text" v-else>
           Vi stalker kokker, ikke deg! Dette er en GDPR-vennlig nettside, vi
           lagrer ingenting og selger ingenting som kan identifisere deg som
           person. Les mer om vårt verktøy for besøksstatistikk
@@ -28,7 +34,7 @@
         </p>
 
         <div class="fs-footer-social fs-footer-gdpr-text">
-          Vi er på instagram:
+          {{ lang === "en" ? "Find us on Instagram:" : "Vi er på instagram:" }}
           <a
             target="_blank"
             class="instagram"
@@ -52,6 +58,9 @@
 
 <script lang="ts">
 export default {
+  props: {
+    lang: { type: String, default: "no" },
+  },
   data() {
     return {
       copyrightYear: null,
