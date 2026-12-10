@@ -59,6 +59,28 @@ for (const recipe of recipes) {
   }
 }
 
+// Engelske oversettelser (recipes.en.json) må ha samme struktur som norsk,
+// ellers havner tekst på feil ingrediens eller steg.
+const enPath = path.join(root, "src/data/recipes.en.json");
+if (fs.existsSync(enPath)) {
+  const en = JSON.parse(fs.readFileSync(enPath, "utf8"));
+  const byId = new Map(recipes.map((r) => [r.id, r]));
+  for (const [id, tr] of Object.entries(en)) {
+    const r = byId.get(id);
+    const where = `${id} (engelsk)`;
+    if (!r) { problems.push([where, "finnes ikke i recipes.json"]); continue; }
+    const shape = (groups = []) => groups.map((g) => (g.ingredients ?? []).length).join(",");
+    if (tr.ingredients && shape(tr.ingredients) !== shape(r.ingredients))
+      problems.push([where, "ingrediensene har ikke samme grupper/antall som norsk"]);
+    if (tr.steps && tr.steps.length !== (r.steps ?? []).length)
+      problems.push([where, "antall steg er ikke likt norsk"]);
+    if (tr.images && tr.images.length !== (r.images ?? []).length)
+      problems.push([where, "antall bilder er ikke likt norsk"]);
+    if (tr.equipment && tr.equipment.length !== (r.equipment ?? []).length)
+      problems.push([where, "antall utstyr er ikke likt norsk"]);
+  }
+}
+
 if (problems.length === 0) {
   console.log("✓ Ingrediensene følger reglene.");
 } else {
