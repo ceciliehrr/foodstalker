@@ -4441,7 +4441,15 @@
           },
           {
             "name": "lime",
-            "details": "salt and pepper"
+            "details": ""
+          },
+          {
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "name": "pepper",
+            "details": ""
           }
         ]
       },
@@ -5644,7 +5652,7 @@
   },
   "jordbær-og-mascarpone": {
     "title": "Strawberries with Mascarpone Cream",
-    "alt": "strawberries",
+    "alt": "strawberries with mascarpone cream in a deep plate",
     "description": "Eating strawberries in summer is mandatory. Marinate them in lime and serve with sweet cheese!",
     "longDescription": "This is our twist on the Norwegian classic \"strawberries with cream and sugar\". Swap the cream for sweet cheese – mascarpone! You'll find it in the cheese section of most shops. Nothing says summer like this dessert! Happy summer!",
     "tips": "Are you the type to make spruce tip syrup? Swap the sweetener in the mascarpone for <a href='/en/oppskrift/granskuddsirup'>spruce tip syrup</a>! Start with about 2 tbsp of syrup and taste – it should be sweet enough.",
@@ -5699,22 +5707,22 @@
     ],
     "images": [
       {
-        "alt": ""
+        "alt": "mascarpone cream with lime zest in a glass bowl"
       },
       {
-        "alt": ""
+        "alt": "mascarpone cream being spooned onto strawberries in a deep plate"
       },
       {
-        "alt": ""
+        "alt": "strawberries with a quenelle of mascarpone cream and grated lime zest"
       },
       {
-        "alt": ""
+        "alt": "marinated strawberries in a glass bowl next to mascarpone cream"
       },
       {
-        "alt": ""
+        "alt": "deep plate of strawberries and mascarpone cream on a floral tablecloth"
       },
       {
-        "alt": ""
+        "alt": "marinated strawberries and mascarpone cream in separate glass bowls"
       }
     ],
     "keywords": [
@@ -5728,7 +5736,7 @@
   },
   "gravet-laks": {
     "title": "Gravlax with Fennel Salad",
-    "alt": "gravlax",
+    "alt": "gravlax on fennel salad with mustard sauce",
     "description": "The combo of gravlax, fennel salad, mustard sauce and horseradish cream is fantastic. Our favourite starter!",
     "longDescription": "This starter came about by combining things we thought would work together – and presto, it became a magical starter!",
     "tips": "Serve with <a href='https://meny.no/varer/bakeri/tort-brod/flatbrod/skjenning-7051290000020'>skjenning</a>, a typical flatbread from Trøndelag with a slightly sweet flavour.",
@@ -5938,22 +5946,22 @@
     ],
     "images": [
       {
-        "alt": ""
+        "alt": "gravlax being cut into thin slices"
       },
       {
-        "alt": ""
+        "alt": "gravlax on fennel salad with mustard sauce in a blue bowl"
       },
       {
-        "alt": ""
+        "alt": "close-up of gravlax with mustard seeds and dill on fennel salad"
       },
       {
-        "alt": ""
+        "alt": "egg yolk, egg and mustard in a bowl for the mustard sauce"
       },
       {
-        "alt": ""
+        "alt": "gravlax on fennel salad with mustard sauce"
       },
       {
-        "alt": ""
+        "alt": "fennel salad being mixed in a container"
       }
     ],
     "keywords": [
@@ -6490,7 +6498,7 @@
   },
   "larpgai": {
     "title": "Larp Gai – Thai Chicken Salad",
-    "alt": "",
+    "alt": "larp gai with chicken mince and vegetables on a yellow camping plate",
     "description": "Loads of great flavour in a quick and easy chicken salad. Hot, sweet and sour!",
     "longDescription": "Larp gai comes from north-eastern Thailand and makes a fresh, super quick dinner on a hot summer's day. With a bit of prep, you can easily take it on a hike and make it on a camping stove.",
     "tips": "",
@@ -6807,7 +6815,7 @@
         "alt": "meat frying on the camping stove"
       },
       {
-        "alt": "duck"
+        "alt": "mallard on the forest floor"
       },
       {
         "alt": "kebab in bread"
@@ -10837,7 +10845,7 @@
         "alt": "Chicken pieces frying on a camping stove"
       },
       {
-        "alt": "A begging duck"
+        "alt": "a begging mallard by the water"
       },
       {
         "alt": "Cajun chicken in a camping bowl topped with spring onions"
@@ -11080,7 +11088,7 @@
     "alt": "Pork neck on a tortilla with mango and tomato salsa on a plate",
     "description": "Slow-roasted pork neck in taco seasoning with homemade tortillas.",
     "longDescription": "Shockingly, Cecilie isn't that keen on taco Friday (a weekly Norwegian institution)! So how do you make tacos for the taco-fussy? You experiment. It's impossible not to like taco Friday, right??\r\n\r\n\r\n\r\n After quite a bit of taco Friday research, we've concluded that tacos aren't good enough unless they include, at the very least, slow-roasted meat with our special taco seasoning, homemade tortillas and salsa – with mango.\r\n\r\n\r\n\r\n You can serve this with anything you love on tacos. In autumn we raid <a href='https://www.instagram.com/brukshagen_pa_landet/'>Linda</a>'s jalapeños, which we pickle in jars and serve with the tacos.\r\n\r\n If you'd like a <a href='/en/oppskrift/vegetartaco'>vegetarian version, we've got a recipe for that too.</a>",
-    "tips": "Make your own taco seasoning – you'll find the <a href='/en/oppskrift/tacokrydder'>homemade taco seasoning recipe here.</a> If you don't have or can't find all the ingredients, you can leave some out – it's guaranteed to be better than the taco mix from the shop. You can also Google taco seasoning or ask us if we have any in stock.\r\n\r\n\r\n\r\nThis recipe is built on experience we've gathered – and a lot of that experience comes from watching TV, and Ole Martin Alfsen. Other toppings you might like: crumbled feta, sweetcorn, sriracha and so on.",
+    "tips": "Make your own taco seasoning – you'll find the <a href='/en/oppskrift/tacokrydder'>homemade taco seasoning recipe here.</a> If you don't have or can't find all the ingredients, you can leave some out – it's guaranteed to be better than the taco mix from the shop. You can also Google taco seasoning or ask us if we have any in stock.\r\n\r\n\r\n\r\nThis recipe is built on experience we've gathered – and a lot of that experience comes from watching TV, and Ole Martin Alfsen.\r\n\r\nOther toppings you might like: crumbled feta, sweetcorn, sriracha and so on.",
     "ingredients": [
       {
         "title": "",
@@ -11276,8 +11284,7 @@
       "pork",
       "mango",
       "salsa",
-      "tomato",
-      "pescetarian"
+      "tomato"
     ]
   },
   "sitronpasta-med-scampi": {

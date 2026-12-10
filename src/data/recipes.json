@@ -3180,7 +3180,7 @@
     "category": "helg",
     "bakst": true,
     "description": "Pizza med fermentert pizzadeig. Toppet med salsicciapølse og granateple.",
-    "longDescription": "Fermentert? Ja, fermentering skjer når man lar deigen ligge over natta i kjøleskapet. Gjæren koser seg med sukker og så blir det sur stemning eller noe, Google it! Det er digg! \r\n\r\n Oppskriften blir 6 pizzabunner. qqqqqBruk [hjemmelaget tomatsaus](/oppskrift/tomatsaus)\r\n\r\n Vi har her prøvd oss på Hellstrøms metode med maltekstrakt og derfor vil pizzabunnen se litt tynnere ut. Vi velger å dele Lise Finckenhagen sin metode som er hakket enklere, vi har ikke bestemt oss for hvem som er best.\r\n\r\n\r\n\r\n Topping varierer vi etter humøret(til kjøleskapet). Men noen ganger er det greit å prøve noe man ikke har til overs. Min yndlingstopping er Pizza Parma som bare inneholder tomatsaus og mozzarella under steking, og toppes med rista pinjekjerner, revet parmesan, ruccola og spekeskinke og et dryss god balsamicoeddik. \r\n\r\n Her deler vi Lise Finckenhagens tips!",
+    "longDescription": "Fermentert? Ja, fermentering skjer når man lar deigen ligge over natta i kjøleskapet. Gjæren koser seg med sukker og så blir det sur stemning eller noe, Google it! Det er digg! \r\n\r\n Oppskriften blir 6 pizzabunner. Bruk <a href='/oppskrift/tomatsaus'>hjemmelaget tomatsaus</a>.\r\n\r\n Vi har her prøvd oss på Hellstrøms metode med maltekstrakt og derfor vil pizzabunnen se litt tynnere ut. Vi velger å dele Lise Finckenhagen sin metode som er hakket enklere, vi har ikke bestemt oss for hvem som er best.\r\n\r\n\r\n\r\n Topping varierer vi etter humøret(til kjøleskapet). Men noen ganger er det greit å prøve noe man ikke har til overs. Min yndlingstopping er Pizza Parma som bare inneholder tomatsaus og mozzarella under steking, og toppes med rista pinjekjerner, revet parmesan, ruccola og spekeskinke og et dryss god balsamicoeddik. \r\n\r\n Her deler vi Lise Finckenhagens tips!",
     "time": 720,
     "portions": 6,
     "tips": "Denne oppskriften er funnet i Lises Gatekjøkken-boka.",
@@ -4789,7 +4789,7 @@
     "longDescription": "Cecilie er ikke så glad i tacofredag, sjokkerende! Så hvordan lager man taco til den tacokresne? Jo man eksperimenterer. Det er ikke mulig å ikke like tacofredag, vel?? \r\n\r\n\r\n\r\n Etter en del tacofredag-forskning har vi konkludert med at taco ikke er godt nok før den inkluderer minimum langtidsstekt kjøtt med vår tacokrydder spessial, hjemmelaga tortillalefser og salsa, med mango.\r\n\r\n\r\n\r\n Denne oppskriften kan serveres med alt digg du kan tenke deg til taco. Om høsten går vi på Jalapeño-slang hos <a href='https://www.instagram.com/brukshagen_pa_landet/'>Linda</a> som vi sylter på glass og serverer til tacoen.\r\n\r\n Ønsker du en <a href='/oppskrift/vegetartaco'>vegetarversjon har vi oppskrift for det også her.</a>",
     "time": 420,
     "portions": 4,
-    "tips": "Lag egen tacokrydder. Du finner oppskrift på <a href='/oppskrift/tacokrydder'>hjemmelaget tacokrydder her.</a> Om du ikke har/finner alle ingredienser som skal til for å lage vårt tacokrydder er det mulig å sløyfe dem, det er garantert bedre enn tacoblandingen fra butikken. Du kan også Google tacokrydder eller spørre oss om vi har noe på lager.\r\n\r\n\r\n\r\nDenne oppskriften er laga på erfaringer vi har opparbeida oss. Vi kan også nevne at erfaringen handler mye om TV-titting,  og Ole Martin Alfsen. annen tilbehør du liker. For eksempel smuldret ren fetaost. Mais. Sriracha. o.s.v",
+    "tips": "Lag egen tacokrydder. Du finner oppskrift på <a href='/oppskrift/tacokrydder'>hjemmelaget tacokrydder her.</a> Om du ikke har/finner alle ingredienser som skal til for å lage vårt tacokrydder er det mulig å sløyfe dem, det er garantert bedre enn tacoblandingen fra butikken. Du kan også Google tacokrydder eller spørre oss om vi har noe på lager.\r\n\r\n\r\n\r\nDenne oppskriften er laga på erfaringer vi har opparbeida oss. Vi kan også nevne at erfaringen handler mye om TV-titting,  og Ole Martin Alfsen.\r\n\r\nAnnet tilbehør du kan like: smuldret fetaost, mais, sriracha osv.",
     "chef": "Cecilie og Pete og Ole Martin Alfsen",
     "tipsurl": "",
     "ingredients": [
@@ -4833,7 +4833,7 @@
           },
           {
             "quantity": "smak til",
-            "name": "med lime",
+            "name": "lime",
             "details": ""
           },
           {
@@ -5016,15 +5016,7 @@
         "alt": "tortillalefser i klede"
       }
     ],
-    "keywords": [
-      "taco",
-      "meksikansk",
-      "svin",
-      "mango",
-      "salsa",
-      "tomat",
-      "pescetar"
-    ]
+    "keywords": ["taco", "meksikansk", "svin", "mango", "salsa", "tomat"]
   },
   {
     "id": "parmesankrem",
@@ -5627,7 +5619,7 @@
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2021/cajun-chicken/IMG_0999.jpg",
-        "alt": "Tiggende and"
+        "alt": "tiggende stokkand ved vannet"
       },
       {
         "orientation": "landscape",
@@ -10672,7 +10664,7 @@
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2022/kebab/DSC03911-2.jpg",
-        "alt": "and"
+        "alt": "stokkand på skogbunnen"
       },
       {
         "orientation": "landscape",
@@ -10690,7 +10682,7 @@
   {
     "id": "larpgai",
     "imageurl": "https://foodstalker.b-cdn.net/2022/larpgai/DSC04629-2.jpg",
-    "alt": "",
+    "alt": "larp gai med kyllingkjøttdeig og grønnsaker på gul turtallerken",
     "title": "Larp Gai - kyllingsalat",
     "date": "2022-06-09",
     "category": "hverdag",
@@ -11509,7 +11501,7 @@
   {
     "id": "gravet-laks",
     "imageurl": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08361.jpg",
-    "alt": "gravet-laks",
+    "alt": "gravet laks på fennikelsalat med sennepssaus",
     "title": "Gravet laks med fennikelsalat",
     "date": "2023-01-14",
     "category": "helg",
@@ -11758,32 +11750,32 @@
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08274.jpg",
-        "alt": ""
+        "alt": "gravet laks skjæres i tynne skiver"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08361.jpg",
-        "alt": ""
+        "alt": "gravet laks på fennikelsalat med sennepssaus i blå skål"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08384.jpg",
-        "alt": ""
+        "alt": "nærbilde av gravet laks med sennepsfrø og dill på fennikelsalat"
       },
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08245.jpg",
-        "alt": ""
+        "alt": "eggeplomme, egg og sennep i en bolle til sennepssausen"
       },
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08385-2.jpg",
-        "alt": ""
+        "alt": "gravet laks på fennikelsalat med sennepssaus"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/gravet-laks/DSC08238.jpg",
-        "alt": ""
+        "alt": "fennikelsalat blandes i en boks"
       }
     ],
     "keywords": [
@@ -11803,7 +11795,7 @@
   {
     "id": "jordbær-og-mascarpone",
     "imageurl": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00304.jpg",
-    "alt": "jordbær",
+    "alt": "jordbær med mascarponekrem i dyp tallerken",
     "title": "Jordbær med mascarponekrem",
     "date": "2023-07-29",
     "category": "søtt",
@@ -11875,32 +11867,32 @@
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00266.jpg",
-        "alt": ""
+        "alt": "mascarponekrem med limeskall i en glassbolle"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00298.jpg",
-        "alt": ""
+        "alt": "mascarponekrem legges med skje på jordbær i en dyp tallerken"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00347.jpg",
-        "alt": ""
+        "alt": "jordbær med en quenelle mascarponekrem og revet limeskall"
       },
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00281.jpg",
-        "alt": ""
+        "alt": "marinerte jordbær i glassbolle ved siden av mascarponekrem"
       },
       {
         "orientation": "landscape",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00311-2.jpg",
-        "alt": ""
+        "alt": "dyp tallerken med jordbær og mascarponekrem på blomstret duk"
       },
       {
         "orientation": "portrait",
         "url": "https://foodstalker.b-cdn.net/2023/jordb%C3%A6r-og-mascarpone/DSC00276.jpg",
-        "alt": ""
+        "alt": "marinerte jordbær og mascarponekrem i hver sin glassbolle"
       }
     ],
     "keywords": [
@@ -13180,8 +13172,18 @@
           },
           {
             "quantity": "smak til",
-            "name": "med lime",
-            "details": "salt og pepper"
+            "name": "lime",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "salt",
+            "details": ""
+          },
+          {
+            "quantity": "smak til",
+            "name": "pepper",
+            "details": ""
           }
         ]
       },
