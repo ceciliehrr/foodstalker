@@ -33,6 +33,17 @@
           <a class="fs-link" href="https://plausible.io/">Plausible her!</a>
         </p>
 
+        <p class="fs-footer-gdpr-text">
+          {{ lang === "en" ? "Like what we do?" : "Liker du det vi gjør?" }}
+          <a
+            class="fs-link"
+            href="https://buymeacoffee.com/foodstalker"
+            target="_blank"
+            rel="noopener"
+            >{{ lang === "en" ? "Buy us a coffee ☕" : "Spander en kaffe ☕" }}</a
+          >
+        </p>
+
         <div class="fs-footer-social fs-footer-gdpr-text">
           {{ lang === "en" ? "Find us on Instagram:" : "Vi er på instagram:" }}
           <a

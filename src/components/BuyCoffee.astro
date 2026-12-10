@@ -1,0 +1,49 @@
+---
+// «Spander en kaffe» – frivillig støtte via Buy Me a Coffee, i stedet for annonser
+import { t, type Lang } from "../i18n";
+export interface Props {
+  lang?: Lang;
+}
+const { lang = "no" } = Astro.props;
+export const COFFEE_URL = "https://buymeacoffee.com/foodstalker";
+---
+
+<div class="buy-coffee">
+  <h2 class="buy-coffee__title">☕ {t(lang, "coffee.title")}</h2>
+  <p>{t(lang, "coffee.text")}</p>
+  <a
+    class="fs-btn fs-btn--primary buy-coffee__button"
+    href={COFFEE_URL}
+    target="_blank"
+    rel="noopener"
+  >
+    {t(lang, "coffee.button")}
+  </a>
+</div>
+
+<style lang="scss" scoped>
+  @use "../styles/mixins/" as *;
+  .buy-coffee {
+    background-color: white;
+    border: 1px solid var(--fs-gray-400);
+    margin-top: 16px;
+    padding: 1rem;
+
+    &__title {
+      color: var(--fs-berries-400);
+      @include get-text("fs-h5");
+      margin-bottom: 6px;
+      font-weight: 600;
+
+      @include bp("tablet-up") {
+        @include get-text("fs-h4");
+        font-weight: 600;
+      }
+    }
+
+    &__button {
+      margin-top: 12px;
+      text-decoration: none;
+    }
+  }
+</style>

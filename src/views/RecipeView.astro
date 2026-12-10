@@ -8,6 +8,7 @@ import Description from "../components/Description.astro";
 import StepByStep from "../components/StepByStep.astro";
 import Divider from "../components/Divider.astro";
 import Equipment from "../components/Equipment.astro";
+import BuyCoffee from "../components/BuyCoffee.astro";
 import Tips from "../components/Tips.astro";
 import VinTips from "src/components/VinTips.astro";
 import CookingMode from "src/components/CookingMode.vue";
@@ -199,6 +200,7 @@ const schema = {
         />
         <Equipment equipment={post.equipment} lang={lang} />
         <Tips tips={post.tips} chef={post.chef} tipsurl={post.tipsurl} lang={lang} />
+        <BuyCoffee lang={lang} />
         {
           post.vintipsnavn && (
             <VinTips
