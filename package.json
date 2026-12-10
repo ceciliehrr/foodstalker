@@ -27,6 +27,7 @@
     "preview": "bash scripts/with-nvm.sh astro preview",
     "fetch-data": "bash scripts/with-nvm.sh node scripts/fetch-notion-data.js",
     "pins": "bash scripts/with-nvm.sh node scripts/make-pins.mjs",
+    "pins:schedule": "bash scripts/with-nvm.sh node scripts/make-pin-schedule.mjs",
     "proxy": "mkcert -install && mkcert localhost && local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem"
   },
   "devDependencies": {
