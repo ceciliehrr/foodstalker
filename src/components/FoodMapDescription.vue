@@ -4,7 +4,7 @@
       <button
         class="fs-small-cards__close"
         @click="$emit('close')"
-        aria-label="Lukk"
+        :aria-label="lang === 'en' ? 'Close' : 'Lukk'"
       >
         ×
       </button>
@@ -15,7 +15,7 @@
       <div class="fs-small-cards__text">
         <h2>{{ title }}</h2>
         <p v-if="dateVisited" class="fs-small-cards__date">
-          Besøkt: {{ dateVisited }}
+          {{ lang === "en" ? "Visited" : "Besøkt" }}: {{ dateVisited }}
         </p>
 
         <p
@@ -28,7 +28,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="fs-small-cards__link"
-          >Besøk nettside</a
+          >{{ lang === "en" ? "Visit website" : "Besøk nettside" }}</a
         >
       </div>
     </div>
@@ -38,6 +38,7 @@
 <script>
 export default {
   props: {
+    lang: { type: String, default: "no" },
     title: String,
     description: String,
     category: String,

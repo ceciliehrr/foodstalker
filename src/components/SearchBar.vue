@@ -1,10 +1,10 @@
 <template>
   <div class="fs-search-bar">
-    <h2 class="">Søk i oppskrifter</h2>
+    <h2 class="">{{ l("Søk i oppskrifter", "Search recipes") }}</h2>
 
     <!-- Search input - always visible -->
     <div class="fs-search-bar__container">
-      <label for="search" class="sr-only">Søk</label>
+      <label for="search" class="sr-only">{{ l("Søk", "Search") }}</label>
       <div class="fs-search-bar__search-bar">
         <div class="fs-search-bar__icon">
           <svg
@@ -25,7 +25,7 @@
           id="search"
           v-model="search"
           class="fs-search-bar__input"
-          placeholder="Søk etter no digg.."
+          :placeholder="l('Søk etter no digg..', 'Search for something tasty..')"
           required
           @input="onSearchInput"
           @focus="showSuggestions = true"
@@ -67,7 +67,7 @@
     <!-- Henrik easter egg button -->
     <div v-if="showHenrikEasterEgg" class="fs-search-bar__henrik-button">
       <button @click="openHenrikModal" class="fs-btn fs-btn--primary">
-        👨‍🍳👩‍🍳 Bestill 2 kokker
+        👨‍🍳👩‍🍳 {{ l("Bestill 2 kokker", "Order 2 chefs") }}
       </button>
     </div>
 
@@ -80,8 +80,8 @@
           searchMode === 'ingredient' ? 'fs-btn--secondary' : 'fs-btn--ghost',
         ]"
       >
-        <span v-if="searchMode === 'quick'">🥬 Hva har du i kjøleskapet?</span>
-        <span v-else>✕ Lukk ingredienssøk</span>
+        <span v-if="searchMode === 'quick'">🥬 {{ l("Hva har du i kjøleskapet?", "What's in your fridge?") }}</span>
+        <span v-else>✕ {{ l("Lukk ingredienssøk", "Close ingredient search") }}</span>
       </button>
     </div>
 
@@ -91,8 +91,8 @@
       class="fs-search-bar__ingredient-finder"
     >
       <div class="fs-search-bar__ingredient-header">
-        <h3>🥬 Hva har du i kjøleskapet? 🐔</h3>
-        <p>Legg til ingredienser du har, så finner vi oppskrifter for deg</p>
+        <h3>🥬 {{ l("Hva har du i kjøleskapet?", "What's in your fridge?") }} 🐔</h3>
+        <p>{{ l("Legg til ingredienser du har, så finner vi oppskrifter for deg", "Add the ingredients you have, and we'll find recipes for you") }}</p>
       </div>
 
       <!-- Ingredient input -->
@@ -103,7 +103,7 @@
           @input="showIngredientSuggestions = true"
           @blur="hideSuggestionsDelayed()"
           type="text"
-          placeholder="Skriv ingrediens og trykk Enter..."
+          :placeholder="l('Skriv ingrediens og trykk Enter...', 'Type an ingredient and press Enter...')"
           class="fs-search-bar__ingredient-text-input"
           autocomplete="off"
         />
@@ -124,7 +124,7 @@
 
       <!-- Toro message -->
       <div v-if="showToroMessage" class="fs-search-bar__toro-message">
-        <p>Vi driver ikke med Toro</p>
+        <p>{{ l("Vi driver ikke med Toro", "We don't do packet mixes") }}</p>
         <span style="font-size: 50px">🚫</span>
       </div>
 
@@ -133,7 +133,7 @@
         v-if="selectedIngredients.length > 0"
         class="fs-search-bar__ingredient-tabs"
       >
-        <h4>Ingredienser du har:</h4>
+        <h4>{{ l("Ingredienser du har:", "Ingredients you have:") }}</h4>
         <div class="fs-search-bar__ingredient-tab-list">
           <Badge
             v-for="ingredient in selectedIngredients"
@@ -152,7 +152,7 @@
         class="fs-search-bar__no-ingredient-results"
       >
         <p>
-          Beklager, vi har ikke laget nok oppskrifter. (vært for lite på hytta)
+          {{ l("Beklager, vi har ikke laget nok oppskrifter. (vært for lite på hytta)", "Sorry, we haven't made enough recipes yet. (not enough time at the cabin)") }}
         </p>
         <span style="font-size: 50px">🏡</span>
       </div>
@@ -174,6 +174,7 @@
         :search-results="currentSearchResults"
         v-model:selected-difficulties="selectedDifficulties"
         v-model:selected-categories="selectedCategories"
+        :lang="lang"
         @update:selected-difficulties="updateSelectedDifficulties"
         @update:selected-categories="updateSelectedCategories"
       />
@@ -185,30 +186,31 @@
         :search-results="currentSearchResults"
         v-model:selected-difficulties="selectedDifficulties"
         v-model:selected-categories="selectedCategories"
+        :lang="lang"
         :total-results="totalResults"
         @apply="handleApply"
       />
 
       <!-- Search Results -->
       <div class="fs-search-bar__results">
-        <Loader v-if="isLoading" text="Laster oppskrifter..." />
+        <Loader v-if="isLoading" :text="l('Laster oppskrifter...', 'Loading recipes...')" />
         <template v-else>
           <p class="fs-search-bar__searchtxt" v-if="sortedItems.length >= 2">
-            Du fant {{ sortedItems.length }} oppskrifter
+            {{ l("Du fant", "You found") }} {{ sortedItems.length }} {{ l("oppskrifter", "recipes") }}
           </p>
           <p
             class="fs-search-bar__searchtxt"
             v-else-if="sortedItems.length === 1"
           >
-            Du fant {{ sortedItems.length }} oppskrift
+            {{ l("Du fant", "You found") }} {{ sortedItems.length }} {{ l("oppskrift", "recipe") }}
           </p>
           <div class="fs-search-bar__searchtxt" v-else>
             <p>
               <span v-if="search"
-                >Ingen oppskrifter funnet for "{{ search }}"</span
+                >{{ l("Ingen oppskrifter funnet for", "No recipes found for") }} "{{ search }}"</span
               >
               <span v-else
-                >Ingen oppskrifter funnet med de valgte filtrene</span
+                >{{ l("Ingen oppskrifter funnet med de valgte filtrene", "No recipes found with the selected filters") }}</span
               >
               <span style="font-size: 50px">🙈</span>
             </p>
@@ -219,12 +221,12 @@
                   selectedDifficulties.length > 0)
               "
             >
-              Prøv å fjerne noen filtre, eller søk på noe annet
+              {{ l("Prøv å fjerne noen filtre, eller søk på noe annet", "Try removing some filters, or search for something else") }}
             </p>
             <p v-else-if="search">
-              Prøv et kortere søkeord eller sjekk stavemåten
+              {{ l("Prøv et kortere søkeord eller sjekk stavemåten", "Try a shorter search term or check the spelling") }}
             </p>
-            <p v-else>Prøv å fjerne noen filtre</p>
+            <p v-else>{{ l("Prøv å fjerne noen filtre", "Try removing some filters") }}</p>
           </div>
 
           <Grid v-if="sortedItems.length > 0" :single-column="true">
@@ -233,7 +235,7 @@
                 :title="recipe.title"
                 :description="recipe.description"
                 :image="recipe.imageurl"
-                :href="'/oppskrift/' + recipe.id"
+                :href="(lang === 'en' ? '/en' : '') + '/oppskrift/' + recipe.id"
                 :difficulty="calculateDifficulty(recipe)"
                 :category="recipe.category"
               />
@@ -251,11 +253,11 @@
     >
       <div class="henrik-modal" @click.stop>
         <div class="henrik-modal__header">
-          <h3>To kokker kommer om:</h3>
+          <h3>{{ l("To kokker kommer om:", "Two chefs arriving in:") }}</h3>
           <button
             @click="closeHenrikModal"
             class="henrik-modal__close"
-            aria-label="Lukk modal"
+            :aria-label="l('Lukk modal', 'Close modal')"
           >
             ×
           </button>
@@ -263,7 +265,7 @@
         <div class="henrik-modal__content">
           <div class="henrik-timer">
             <span class="henrik-timer__time">{{ formatHenrikTime() }}</span>
-            <span class="henrik-timer__label">minutter</span>
+            <span class="henrik-timer__label">{{ l("minutter", "minutes") }}</span>
           </div>
         </div>
       </div>
@@ -273,6 +275,8 @@
 
 <script lang="ts">
 import getRecipes from "../data/recipes.json";
+import { mergeTranslation } from "../utils/recipeMerge";
+import { loadTranslations } from "../utils/loadTranslations";
 import SmallCards from "./cards/SmallCards.vue";
 import Grid from "./Grid.vue";
 import FilterBox from "./FilterBox.vue";
@@ -297,10 +301,13 @@ export default {
   },
   props: {
     category: String,
+    lang: { type: String, default: "no" },
   },
   data() {
     return {
       search: "",
+      // På engelsk byttes dette til oversatt tekst når oversettelsene er lastet
+      // (se mounted). Originalen ligger da i `original`.
       recipes: getRecipes,
       showRecipes: 20,
       showSuggestions: false,
@@ -335,8 +342,12 @@ export default {
     NO_MATCH: 0,
   },
 
-  mounted() {
+  async mounted() {
     // Initialize search index
+    if (this.lang === "en") {
+      const translations = await loadTranslations();
+      this.recipes = getRecipes.map((r) => mergeTranslation(r, translations[r.id], "en"));
+    }
     this.searchIndex = new RecipeSearchIndex(this.recipes);
     // Set loading to false after search index is ready
     this.$nextTick(() => {
@@ -588,6 +599,9 @@ export default {
   },
 
   methods: {
+    l(no, en) {
+      return this.lang === "en" ? en : no;
+    },
     // Helper method to check if ingredients match and return score
     ingredientsMatch(
       ingredientName: string,

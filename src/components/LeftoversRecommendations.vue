@@ -1,13 +1,13 @@
 <template>
   <div v-if="recommendations.length > 0" class="leftovers-recommendations">
-    <h2>🥡 Fra rest til fest!</h2>
+    <h2>🥡 {{ lang === "en" ? "From leftovers to feast!" : "Fra rest til fest!" }}</h2>
     <ul class="leftovers-list">
       <li v-for="recipe in recommendations" :key="recipe.id">
         <SmallCards
-          :title="recipe.title"
+          :title="titleFor(recipe)"
           :description="getMatchingIngredientsText(recipe)"
           :image="recipe.imageurl"
-          :href="`/oppskrift/${recipe.id}`"
+          :href="`${lang === 'en' ? '/en' : ''}/oppskrift/${recipe.id}`"
           :difficulty="getDifficultyInfo(recipe)"
           :category="recipe.category"
           :disable-truncation="true"
@@ -32,10 +32,17 @@ export default {
     SmallCards,
   },
   props: {
+    // Alltid den norske oppskriften – matchingen skjer på norske ingrediensnavn
     currentRecipe: {
       type: Object,
       required: true,
     },
+    lang: { type: String, default: "no" },
+    // Bare på engelske sider (fra RecipeView): id → engelsk tittel, og norsk
+    // normalisert ingrediensnavn → engelsk navn for denne oppskriften. Sendes
+    // inn i stedet for hele oversettelsesfila, så nettleseren slipper å laste den.
+    enTitles: { type: Object, default: () => ({}) },
+    enIngredientNames: { type: Object, default: () => ({}) },
   },
   data() {
     return {
@@ -82,6 +89,9 @@ export default {
     },
   },
   methods: {
+    titleFor(recipe: any) {
+      return this.lang === "en" ? this.enTitles[recipe.id] ?? recipe.title : recipe.title;
+    },
     isLeftoverIngredient(ingredientName: string) {
       // Common pantry items that shouldn't count as "rester" - only truly basic staples
       const pantryItems = [
@@ -251,6 +261,12 @@ export default {
       const matchingIngredients = this.getMatchingIngredients(recipe);
       if (matchingIngredients.length === 0) return "";
 
+      if (this.lang === "en") {
+        const list = matchingIngredients
+          .map((name: string) => this.enIngredientNames[name] ?? name)
+          .join(", ");
+        return `Uses up the leftovers: ${list}`;
+      }
       const ingredientList = matchingIngredients.join(", ");
       return `Bruker restene: ${ingredientList}`;
     },

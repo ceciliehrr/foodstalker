@@ -181,7 +181,10 @@ function getTechniqueScore(techniqueAnalysis: any): number {
  * Calculate difficulty score based on time, portions, steps, and cooking techniques
  * Returns a score from 0-100 where higher = more difficult
  */
-export function calculateDifficulty(recipe: Recipe): RecipeDifficulty {
+export function calculateDifficulty(input: Recipe): RecipeDifficulty {
+  // Oversatte oppskrifter (recipeContent.ts) har den norske originalen i
+  // `original` – teknikkene gjenkjennes på norske ord, så bruk den.
+  const recipe: Recipe = (input as any).original ?? input;
   // Count ingredients
   const ingredientsCount = countIngredients(recipe.ingredients);
 

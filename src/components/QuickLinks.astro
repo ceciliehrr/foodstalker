@@ -4,14 +4,14 @@
 // Bevisst emoji i stedet for foto, så kortene ikke forveksles med oppskrifter.
 import Divider from "./Divider.astro";
 import { activeTheme, getTheme } from "../config/themes.js";
-import { t, type Lang } from "../i18n";
+import { t, localize, type Lang } from "../i18n";
 const { lang = "no" } = Astro.props as { lang?: Lang };
 
 const theme = getTheme(activeTheme);
 
 const links = [
   theme && {
-    href: `/${activeTheme}`,
+    href: localize(`/${activeTheme}`, lang),
     // Temasidene finnes bare på norsk ennå, men kortet får engelsk navn
     label:
       lang === "en"
@@ -20,17 +20,17 @@ const links = [
     emoji: theme.shortcutEmoji ?? "✨",
   },
   {
-    href: "/spise-hvor",
+    href: localize("/spise-hvor", lang),
     label: t(lang, "nav.map"),
     emoji: "🗺️",
   },
   {
-    href: "/menyer",
+    href: localize("/menyer", lang),
     label: t(lang, "nav.menus"),
     emoji: "📋",
   },
   {
-    href: "/om-oss",
+    href: localize("/om-oss", lang),
     label: t(lang, "nav.about"),
     emoji: "👋",
   },

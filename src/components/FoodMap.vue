@@ -2,9 +2,9 @@
   <!-- Hero Section -->
   <div class="restaurant-hero">
     <div class="hero-content">
-      <h1 class="hero-title">Hvor vil du spise?</h1>
+      <h1 class="hero-title">{{ l("Hvor vil du spise?", "Where do you want to eat?") }}</h1>
       <p class="hero-subtitle">
-        Foodstalkers anbefalte spisesteder i {{ selectedCity }}
+        {{ l("Foodstalkers anbefalte spisesteder i", "Foodstalker's recommended places to eat in") }} {{ selectedCity }}
       </p>
     </div>
   </div>
@@ -14,7 +14,7 @@
     <div class="controls-row">
       <!-- City Filter -->
       <div class="filter-group">
-        <label class="filter-label">By</label>
+        <label class="filter-label">{{ l("By", "City") }}</label>
         <select v-model="selectedCity" class="filter-select">
           <option v-for="city in uniqueCities" :key="city" :value="city">
             {{ city }}
@@ -24,9 +24,9 @@
 
       <!-- Category Filter -->
       <div class="filter-group">
-        <label class="filter-label">Kategori</label>
+        <label class="filter-label">{{ l("Kategori", "Category") }}</label>
         <select v-model="selectedCategory" class="filter-select">
-          <option value="">Alle kategorier</option>
+          <option value="">{{ l("Alle kategorier", "All categories") }}</option>
           <option value="Restaurant">🍴 Restaurant</option>
           <option value="Casual">🍟 Casual</option>
           <option value="Drinks">🥂 Drinks</option>
@@ -36,12 +36,12 @@
 
       <!-- Search -->
       <div class="filter-group search-group">
-        <label class="filter-label">Søk</label>
+        <label class="filter-label">{{ l("Søk", "Search") }}</label>
         <div class="search-input-container">
           <input
             v-model="searchQuery"
             type="text"
-            placeholder="Søk etter restaurant..."
+            :placeholder="l('Søk etter restaurant...', 'Search for a restaurant...')"
             class="search-input"
           />
           <button
@@ -49,7 +49,7 @@
             @click="clearSearch"
             class="search-clear-btn"
             type="button"
-            aria-label="Tøm søk"
+            :aria-label="l('Tøm søk', 'Clear search')"
           >
             ✕
           </button>
@@ -72,7 +72,7 @@
             d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V4z"
           />
         </svg>
-        <span>Filtrer</span>
+        <span>{{ l("Filtrer", "Filter") }}</span>
         <span v-if="selectedTags.length > 0" class="filter-badge">{{
           selectedTags.length
         }}</span>
@@ -82,7 +82,7 @@
     <!-- Filter Panel -->
     <div v-if="showFilterPanel" class="filter-panel">
       <div class="filter-box">
-        <h3 class="filter-box__title">Filtrer restauranter</h3>
+        <h3 class="filter-box__title">{{ l("Filtrer restauranter", "Filter restaurants") }}</h3>
 
         <!-- Tags Filter -->
         <div v-if="availableTags.length > 0" class="filter-box__section">
@@ -112,7 +112,7 @@
               class="filter-box__show-more-btn"
             >
               {{
-                showAllTags ? "Vis færre" : `Vis alle (${availableTags.length})`
+                showAllTags ? l("Vis færre", "Show fewer") : `${l("Vis alle", "Show all")} (${availableTags.length})`
               }}
             </button>
           </div>
@@ -121,7 +121,7 @@
         <!-- Clear All Button -->
         <div v-if="selectedTags.length > 0" class="filter-box__actions">
           <button @click="clearAllTags" class="filter-box__clear-btn">
-            Fjern alle filtre
+            {{ l("Fjern alle filtre", "Clear all filters") }}
           </button>
         </div>
       </div>
@@ -135,14 +135,14 @@
           @click="toggleTheMap(true)"
         >
           <span class="view-icon">📋</span>
-          Liste
+          {{ l("Liste", "List") }}
         </button>
         <button
           :class="['view-btn', { active: !isActive }]"
           @click="toggleTheMap(false)"
         >
           <span class="view-icon">🗺️</span>
-          Kart
+          {{ l("Kart", "Map") }}
         </button>
       </div>
     </div>
@@ -197,17 +197,18 @@
       :description="selectedMarker.description"
       :webPage="selectedMarker.webPage"
       :dateVisited="selectedMarker.dateVisited"
+      :lang="lang"
       @close="clearSelectedMarker"
     />
   </div>
 
   <!-- List View -->
   <div :class="['restaurant-list', { hidden: !isActive }]">
-    <Loader v-if="isLoading" text="Laster restauranter..." />
+    <Loader v-if="isLoading" :text="l('Laster restauranter...', 'Loading restaurants...')" />
     <div v-else-if="filteredMarkers.length === 0" class="no-results">
       <div class="no-results-content">
-        <h3>Ingen restauranter funnet</h3>
-        <p>Prøv å endre søkekriteriene dine</p>
+        <h3>{{ l("Ingen restauranter funnet", "No restaurants found") }}</h3>
+        <p>{{ l("Prøv å endre søkekriteriene dine", "Try changing your search") }}</p>
       </div>
     </div>
     <div v-else class="restaurant-grid">
@@ -241,7 +242,7 @@
               @click="toggleDescription(restaurant.id)"
               class="read-more-btn"
             >
-              {{ expandedCards[restaurant.id] ? "Les mindre" : "Les mer..." }}
+              {{ expandedCards[restaurant.id] ? l("Les mindre", "Read less") : l("Les mer...", "Read more...") }}
             </button>
           </div>
           <div class="restaurant-card__meta">
@@ -256,7 +257,7 @@
               class="restaurant-card__link"
               @click.stop
             >
-              Besøk nettside
+              {{ l("Besøk nettside", "Visit website") }}
             </a>
           </div>
         </div>
@@ -274,6 +275,9 @@ import ToggleButton from "./ToggleButton.vue";
 import Loader from "./Loader.vue";
 
 export default {
+  props: {
+    lang: { type: String, default: "no" },
+  },
   components: {
     LMap,
     LTileLayer,
@@ -365,6 +369,10 @@ export default {
     };
   },
   methods: {
+    // Tekst på riktig språk (restaurantinnholdet fra Notion er på norsk)
+    l(no, en) {
+      return this.lang === "en" ? en : no;
+    },
     toggleTheMap(isActive) {
       this.isActive = isActive;
       if (!isActive) {
@@ -532,7 +540,7 @@ export default {
     formatDate(dateString) {
       if (!dateString) return "";
       const date = new Date(dateString);
-      return date.toLocaleDateString("nb-NO", {
+      return date.toLocaleDateString(this.lang === "en" ? "en-GB" : "nb-NO", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -684,7 +692,7 @@ export default {
       return filtered.sort((a, b) => a.title.localeCompare(b.title));
     },
     toggleName() {
-      return this.isActive ? "Vis som kart" : "Vis som liste";
+      return this.isActive ? this.l("Vis som kart", "Show as map") : this.l("Vis som liste", "Show as list");
     },
 
     availableTags() {

@@ -1,0 +1,161 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { Image } from "astro:assets";
+---
+
+<Layout title="About us" lang="en">
+  <div class="fs-about">
+    <div class="fs-about__banner">
+      <h1 class="fs-about__title fs-h1">About us</h1>
+      <Image
+        class="fs-about__image fade-in"
+        src="https://foodstalker.b-cdn.net/about/pete-cec-1.jpeg"
+        alt=""
+        width={400}
+        height={400}
+        fit="cover"
+        sizes="(max-width: 400px) 100vw, 400px"
+        format="webp"
+      />
+    </div>
+    <p class="fs-about__text" data-aos="fade-in">
+      <span class="fs-about__ingress">Norway, Oslo</span> – Majorstua, to be precise
+      – is where the food stalkers Cecilie and Petter live. Yes, his real name is Petter.
+      In March 2020 we moved from Kongsberg to Oslo, looking forward to everything
+      Oslo had to offer on the restaurant front. But we all know what happened in
+      March 2020. Lockdown and closed taps. With home offices and far too much time
+      to ourselves in the flat, we started combining a few hobbies.
+    </p>
+    <p class="fs-about__text">
+      We often get asked for recipes for things we've made, so we decided to make a
+      lightweight website to collect them. The site isn't just for sharing – it's
+      also a place for us to keep track of our favourite recipes, whether they're
+      from different chefs or our own creations. And once you start building a
+      website and learning something new (Vue.js, for the particularly interested),
+      and throw a pandemic into the mix, things quickly snowball. So who are we?
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__ingress">Head food stalker and social media minister</span>
+      Cecilie is from Kongsberg, is an archivist/information scientist and works as a
+      developer. Cecilie is in charge of developing the website, <a
+        href="https://www.instagram.com/foodstalker.no/"
+        target="_blank">Instagram</a
+      >, <a href="https://ceciliefoto.no/" target="_blank">photography</a> and all the
+      dialect spellings.
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"> What do you listen to while cooking?</span>
+      – Petter whistling or singing. But if we put the Bose on, it's Norwegian music.
+      Everything from Odd Nordstoga to Musti.
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question">
+        What do you make when you're home alone?</span
+      >
+      – A pimped Grandiosa pepperoni (the classic Norwegian frozen pizza)! Or potatoes
+      and eggs...
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"> What's your guilty pleasure?</span> – Kebab from
+      Dronningens kebab
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"> What do you never eat?</span> – Coffee desserts.
+      Don't like coffee...
+    </p>
+    <div class="fs-about__image-wrapper">
+      <Image
+        class="fade-in"
+        src="https://foodstalker.b-cdn.net/about/cec-'.jpeg"
+        alt="Cecilie"
+        width={400}
+        height={400}
+        fit="cover"
+      />
+      <Image
+        class="fade-in"
+        src="https://foodstalker.b-cdn.net/about/pete-1.jpeg"
+        alt="Petter"
+        width={400}
+        height={400}
+        fit="cover"
+      />
+    </div>
+    <p class="fs-about__text">
+      <span class="fs-about__ingress">Sous food stalker Petter</span> is from Konnerud,
+      is a historian and works as an archives adviser. But in private he's actually
+      pretty exciting.
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"> What do you listen to while cooking?</span>
+      – Cecilie
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"
+        >What do you make when you're home alone?</span
+      > – Sausages, ideally from Annis pølsemakeri.
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question"> What's your guilty pleasure?</span> – Bridge mix
+      (Norwegian pick-and-mix sweets)
+    </p>
+    <p class="fs-about__text">
+      <span class="fs-about__question">What do you never eat?</span> – Mackerel in
+      tomato sauce.
+    </p>
+
+    <style lang="scss" scoped>
+      .fs-about {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        &__banner {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+        &__title {
+          font-size: 4rem;
+          margin-top: 2rem;
+          margin-bottom: 2rem;
+          line-height: 3rem;
+        }
+        &__text {
+          margin-top: 2rem;
+          max-width: 800px;
+        }
+        &__question {
+          font-weight: 600;
+          width: 100%;
+          display: block;
+        }
+        &__ingress {
+          font-size: 2rem;
+          font-weight: 600;
+          line-height: 1;
+        }
+        &__image-wrapper {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+
+          width: 100%;
+          img {
+            margin: 2rem;
+            max-width: 400px;
+            height: auto;
+            width: 100%;
+          }
+        }
+      }
+      h1 {
+        text-align: center;
+        font-size: 65px;
+      }
+    </style>
+  </div>
+</Layout>

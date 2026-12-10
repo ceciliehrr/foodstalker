@@ -62,7 +62,7 @@ function capitalizeFirstLetter(string) {
   </div>
 
   <Divider text={t(lang, `category.${post.category}` as any)} />
-  {lang === "no" && <SearchBar client:idle />}
+  <SearchBar client:idle lang={lang} />
 
   <Grid>
     {

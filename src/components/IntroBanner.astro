@@ -1,14 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import sitron from "../assets/sitron2.jpg";
-import { t, type Lang } from "../i18n";
+import { t, localize, type Lang } from "../i18n";
 const { lang = "no" } = Astro.props as { lang?: Lang };
 ---
 
 <div class="fs-banner fade-in">
   <div class="fs-banner__text">
     <h1 class="bannerTitle">
-      F O O D S T <a href="/jul" class="fs-banner__christmastreeLink" aria-label={lang === "en" ? "Christmas recipes" : "Juleoppskrifter"}>🎄</a> L K
+      F O O D S T <a href={localize("/jul", lang)} class="fs-banner__christmastreeLink" aria-label={lang === "en" ? "Christmas recipes" : "Juleoppskrifter"}>🎄</a> L K
       E R
     </h1>
     <p>{t(lang, "home.tagline")}</p>

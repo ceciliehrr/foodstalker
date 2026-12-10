@@ -1,0 +1,13 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import FoodMap from "../../components/FoodMap.vue";
+---
+
+<Layout
+  title="Where do you want to eat?"
+  image="https://foodstalker.b-cdn.net/map.png"
+  description="Foodstalker's recommended places to eat in Oslo"
+  lang="en"
+>
+  <FoodMap client:load lang="en" />
+</Layout>

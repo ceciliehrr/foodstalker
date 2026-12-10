@@ -7,7 +7,7 @@
           d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V4z"
         />
       </svg>
-      <span>Filtrer</span>
+      <span>{{ lang === "en" ? "Filter" : "Filtrer" }}</span>
       <span v-if="hasActiveFilters" class="filter-bottomsheet__badge">{{
         activeFilterCount
       }}</span>
@@ -23,7 +23,7 @@
       <div class="filter-bottomsheet__content">
         <!-- Header -->
         <div class="filter-bottomsheet__header">
-          <h3 class="filter-bottomsheet__title">Filtrer resultater</h3>
+          <h3 class="filter-bottomsheet__title">{{ lang === "en" ? "Filter results" : "Filtrer resultater" }}</h3>
         </div>
 
         <!-- Filter Content -->
@@ -33,7 +33,7 @@
             v-if="availableDifficulties.length > 0"
             class="filter-bottomsheet__section"
           >
-            <h4 class="filter-bottomsheet__section-title">Vanskelighetsgrad</h4>
+            <h4 class="filter-bottomsheet__section-title">{{ lang === "en" ? "Difficulty" : "Vanskelighetsgrad" }}</h4>
             <div class="filter-bottomsheet__options">
               <label
                 v-for="difficulty in availableDifficulties"
@@ -67,7 +67,7 @@
             v-if="availableCategories.length > 0"
             class="filter-bottomsheet__section"
           >
-            <h4 class="filter-bottomsheet__section-title">Kategori</h4>
+            <h4 class="filter-bottomsheet__section-title">{{ lang === "en" ? "Category" : "Kategori" }}</h4>
             <div class="filter-bottomsheet__options">
               <label
                 v-for="category in availableCategories"
@@ -83,7 +83,7 @@
                 />
                 <span class="filter-bottomsheet__option-content">
                   <span class="filter-bottomsheet__option-text">{{
-                    category.name
+                    t(lang, `category.${category.name}`)
                   }}</span>
                   <span class="filter-bottomsheet__option-count"
                     >({{ category.count }})</span
@@ -98,10 +98,10 @@
         <div class="filter-bottomsheet__footer">
           <div class="filter-bottomsheet__footer-content">
             <button @click="clearAllFilters" class="fs-btn fs-btn--secondary">
-              Fjern filter
+              {{ lang === "en" ? "Clear filter" : "Fjern filter" }}
             </button>
             <button @click="applyFilters" class="filter-bottomsheet__apply-btn">
-              Se resultater ({{ totalResults }})
+              {{ lang === "en" ? "See results" : "Se resultater" }} ({{ totalResults }})
             </button>
           </div>
         </div>
@@ -118,6 +118,7 @@ import {
   getDifficultyDisplayName,
   getDifficultyIcon,
 } from "../utils/recipeDifficulty";
+import { t } from "../i18n";
 
 interface Props {
   recipes: any[];
@@ -125,6 +126,7 @@ interface Props {
   selectedDifficulties: string[];
   selectedCategories: string[];
   totalResults: number;
+  lang?: "no" | "en";
 }
 
 interface Emits {
@@ -133,7 +135,7 @@ interface Emits {
   (e: "apply"): void;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { lang: "no" });
 const emit = defineEmits<Emits>();
 
 const isOpen = ref(false);
@@ -162,7 +164,7 @@ const availableDifficulties = computed(() => {
   return Array.from(difficulties.entries()).map(([level, count]) => ({
     level,
     count,
-    label: getDifficultyDisplayName(level),
+    label: t(props.lang as any, `difficulty.${level}` as any),
     icon: getDifficultyIcon(level),
   }));
 });

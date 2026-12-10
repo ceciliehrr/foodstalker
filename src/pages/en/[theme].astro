@@ -1,0 +1,12 @@
+---
+import ThemeView from "../../views/ThemeView.astro";
+import { getAllThemeSlugs } from "../../config/themes.js";
+
+export function getStaticPaths() {
+  return getAllThemeSlugs().map((slug) => ({ params: { theme: slug } }));
+}
+
+const { theme } = Astro.params;
+---
+
+<ThemeView theme={theme} lang="en" />

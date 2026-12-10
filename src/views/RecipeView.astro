@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import ImageGallery from "../components/ImageGallery.vue";
 import Ingredients from "../components/Ingredients.vue";
-import getRecipes from "../data/recipes.json";
+import allRecipes from "../data/recipes.json";
 import { Image, getImage, inferRemoteSize } from "astro:assets";
 import Description from "../components/Description.astro";
 import StepByStep from "../components/StepByStep.astro";
@@ -25,6 +25,32 @@ export interface Props {
 }
 const { recipe, lang } = Astro.props;
 const post = getRecipeContent(recipe, lang);
+
+// Til «Fra rest til fest» på engelsk: bare titler og ingrediensnavn, ikke hele
+// oversettelsesfila (se LeftoversRecommendations.vue)
+// Samme normalisering som normalizeIngredientName i LeftoversRecommendations.vue
+const normalize = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/<[^>]*>/g, "")
+    .replace(/^(fersk|tørr|hel|hakket|fin|grov|flytende|røkt|kald|varm|stor|liten)\s+/i, "")
+    .replace(/,\s*(.*)$/, "")
+    .trim();
+const enTitles =
+  lang === "en"
+    ? Object.fromEntries(allRecipes.map((r: any) => [r.id, getRecipeContent(r, "en").title]))
+    : {};
+const enIngredientNames =
+  lang === "en"
+    ? Object.fromEntries(
+        post.ingredients.flatMap((g: any) =>
+          (g.ingredients ?? []).map((i: any) => [
+            normalize(i.nameNo ?? i.name),
+            String(i.name).replace(/<[^>]*>/g, "").toLowerCase(),
+          ])
+        )
+      )
+    : {};
 
 const mainImage = post.imageurl;
 
@@ -185,8 +211,13 @@ const schema = {
     </div>
 
     <ImageGallery images={images} />
-    {/* «Fra rest til fest» matcher på norske ingrediensnavn – kommer på engelsk senere */}
-    {lang === "no" && <LeftoversRecommendations currentRecipe={recipe} client:idle />}
+    <LeftoversRecommendations
+      currentRecipe={recipe}
+      lang={lang}
+      enTitles={enTitles}
+      enIngredientNames={enIngredientNames}
+      client:idle
+    />
   </div>
 </Layout>
 <style lang="scss" scoped>

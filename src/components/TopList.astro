@@ -24,7 +24,7 @@ if (sortedRecipes.length === 0) {
         <li>
           <SmallCards
             title={getRecipeContent(page, lang).title}
-            description={page.description}
+            description={getRecipeContent(page, lang).description}
             image={page.imageurl}
             href={localize("/oppskrift/" + page.id, lang)}
           />
@@ -32,6 +32,6 @@ if (sortedRecipes.length === 0) {
       ))}
     </ul>
   ) : (
-    <p>Ingen topp 5 i dag</p>
+    <p>{lang === "en" ? "No top 5 today" : "Ingen topp 5 i dag"}</p>
   )
 }

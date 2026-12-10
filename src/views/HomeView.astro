@@ -27,8 +27,7 @@ const latest = recipes
   {/* Julesnø bare mens jul er aktivt sesongtema (themes.js) */}
   {activeTheme === "jul" && <Snow />}
   <IntroBanner lang={lang} />
-  {/* Søket leter i norsk tekst – på engelsk kommer det når oppskriftene er oversatt */}
-  {lang === "no" && <SearchBar client:idle />}
+  <SearchBar client:idle lang={lang} />
   <QuickLinks lang={lang} />
   <Divider text={t(lang, "home.top5")} />
   <TopList recipes={recipes} lang={lang} />

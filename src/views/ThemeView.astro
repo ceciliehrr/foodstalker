@@ -1,0 +1,119 @@
+---
+import getRecipes from "../data/recipes.json";
+import Layout from "../layouts/Layout.astro";
+import Card from "../components/cards/Card.astro";
+import Grid from "../components/Grid.vue";
+import Divider from "../components/Divider.astro";
+import { getTheme } from "../config/themes.js";
+
+import { localize, type Lang } from "../i18n";
+import { getRecipeContent } from "../utils/recipeContent";
+
+// Temasider på norsk (/jul) og engelsk (/en/jul)
+const { theme, lang = "no" } = Astro.props as { theme: string; lang?: Lang };
+const themeConfig = getTheme(theme);
+const en = lang === "en";
+
+
+const recipes = getRecipes;
+const themeKeywords = Array.isArray(themeConfig.keyword)
+  ? themeConfig.keyword
+  : [themeConfig.keyword];
+const filteredRecipes = recipes.filter((recipe) =>
+  themeKeywords.some((kw) => recipe.keywords.includes(kw))
+);
+
+function capitalizeFirstLetter(string) {
+  return string.charAt(0).toUpperCase() + string.slice(1);
+}
+---
+
+<Layout
+  title={en ? themeConfig.titleEn ?? themeConfig.title : themeConfig.title}
+  description={en ? themeConfig.descriptionEn ?? themeConfig.description : themeConfig.description}
+  lang={lang}
+>
+  <div class="fs-category__emoji">
+    <img
+      src={themeConfig.emoji.src}
+      alt={`${themeConfig.keyword} emoji`}
+      aria-hidden="true"
+    />
+  </div>
+
+  {
+    themeConfig.dividerText && (
+      <Divider
+        text={capitalizeFirstLetter(
+          en ? themeConfig.dividerTextEn ?? themeConfig.dividerText : themeConfig.dividerText
+        )}
+      />
+    )
+  }
+
+  {
+    (en ? themeConfig.introTextEn : themeConfig.introText) && (
+      <p>{en ? themeConfig.introTextEn : themeConfig.introText}</p>
+    )
+  }
+
+  <Divider />
+  <Grid>
+    {
+      filteredRecipes.map((data) => (
+        <Card
+          href={localize("/oppskrift/" + data.id, lang)}
+          title={getRecipeContent(data, lang).title}
+          emoji={data.category}
+          image={data.imageurl}
+          description={getRecipeContent(data, lang).description}
+          date={data.date}
+          recipe={data}
+          lang={lang}
+        />
+      ))
+    }
+  </Grid>
+</Layout>
+
+<style lang="scss" scoped>
+  @use "sass:map";
+  @use "../styles/variables/" as *;
+  @use "../styles/mixins/breakpoints" as *;
+
+  .fs-category__emoji {
+    display: grid;
+    justify-content: center;
+
+    color: var(--fs-black);
+    animation: sway 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; /* Myk bevegelse */
+
+    /* Jevnere keyframes for swaying */
+    @keyframes sway {
+      0% {
+        transform: rotate(0deg);
+      }
+      25% {
+        transform: rotate(7deg);
+      }
+      50% {
+        transform: rotate(0deg);
+      }
+      75% {
+        transform: rotate(-7deg);
+      }
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+    & img {
+      width: 4rem;
+      @include bp("tablet-up") {
+        width: 8rem;
+      }
+      @include bp("tablet-big-up") {
+        width: 12rem;
+      }
+    }
+  }
+</style>

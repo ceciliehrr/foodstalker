@@ -113,9 +113,9 @@
 import Rampenisse from "./Rampenisse.vue";
 import { t, localize, translatePath } from "../i18n";
 
-// Sider som finnes på engelsk. Andre lenker går til norsk side, og
-// språkbryteren sender til engelsk forside når siden ikke er oversatt ennå.
-const hasEnglish = (path) => path === "/" || path.startsWith("/oppskrift/");
+// Alle sider finnes nå på engelsk (/en/...). Beholdt som én funksjon i tilfelle
+// det kommer sider som bare finnes på norsk.
+const hasEnglish = () => true;
 
 const CATEGORIES = [
   ["hverdag", "🥦"],

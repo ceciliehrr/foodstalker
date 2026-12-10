@@ -1,10 +1,10 @@
 <template>
   <div class="filter-box" v-if="showFilters">
-    <h3 class="filter-box__title">Filtrer resultater</h3>
+    <h3 class="filter-box__title">{{ lang === "en" ? "Filter results" : "Filtrer resultater" }}</h3>
 
     <!-- Difficulty Filter -->
     <div v-if="availableDifficulties.length > 0" class="filter-box__section">
-      <h4 class="filter-box__section-title">Vanskelighetsgrad</h4>
+      <h4 class="filter-box__section-title">{{ lang === "en" ? "Difficulty" : "Vanskelighetsgrad" }}</h4>
       <div class="filter-box__checkboxes">
         <label
           v-for="difficulty in availableDifficulties"
@@ -29,7 +29,7 @@
 
     <!-- Category Filter -->
     <div v-if="availableCategories.length > 0" class="filter-box__section">
-      <h4 class="filter-box__section-title">Kategori</h4>
+      <h4 class="filter-box__section-title">{{ lang === "en" ? "Category" : "Kategori" }}</h4>
       <div class="filter-box__checkboxes">
         <label
           v-for="category in availableCategories"
@@ -44,7 +44,7 @@
             class="filter-box__checkbox-input"
           />
           <span class="filter-box__checkbox-label">
-            {{ category.name }} ({{ category.count }})
+            {{ t(lang, `category.${category.name}`) }} ({{ category.count }})
           </span>
         </label>
       </div>
@@ -56,7 +56,7 @@
         @click="clearAllFilters"
         class="fs-btn fs-btn--secondary fs-btn--full"
       >
-        Fjern filter
+        {{ lang === "en" ? "Clear filter" : "Fjern filter" }}
       </button>
     </div>
   </div>
@@ -69,12 +69,14 @@ import {
   getDifficultyDisplayName,
   getDifficultyIcon,
 } from "../utils/recipeDifficulty";
+import { t } from "../i18n";
 
 interface Props {
   recipes: any[];
   searchResults?: any[];
   selectedDifficulties: string[];
   selectedCategories: string[];
+  lang?: "no" | "en";
 }
 
 interface Emits {
@@ -82,7 +84,7 @@ interface Emits {
   (e: "update:selectedCategories", value: string[]): void;
 }
 
-const props = defineProps<Props>();
+const props = withDefaults(defineProps<Props>(), { lang: "no" });
 const emit = defineEmits<Emits>();
 
 // Show filters when there are search results or active filters
@@ -109,7 +111,7 @@ const availableDifficulties = computed(() => {
   return Array.from(difficulties.entries()).map(([level, count]) => ({
     level,
     count,
-    label: getDifficultyDisplayName(level),
+    label: t(props.lang as any, `difficulty.${level}` as any),
     icon: getDifficultyIcon(level),
   }));
 });
