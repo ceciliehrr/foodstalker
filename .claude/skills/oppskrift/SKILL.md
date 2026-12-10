@@ -19,6 +19,7 @@ ikke les hele filen på én gang.
   "title": "Tittel med stor forbokstav",
   "date": "YYYY-MM-DD",
   "category": "hverdag | helg | søtt | turmat | drikke | tilbehør",
+  "bakst": true,  // valgfritt: kaker, brød, paier, deig – gir gram/desiliter-bryter
   "description": "Én kort setning, samme tone som Tips-teksten.",
   "longDescription": "2-4 setninger, gjerne en liten historie om hvor oppskriften kommer fra.",
   "time": 30,
@@ -84,6 +85,14 @@ flytting ut av ingredienslisten) skal alltid listes eksplisitt for brukeren.
 per regel med lesbar før→etter-liste som brukeren ser gjennom, og et sjekkskript som bekrefter at
 ingen ord forsvinner (bare flyttes). Validering ved bygg starter som advarsel, blir streng når
 alt er ryddet.
+
+**`bakst`:** Bryteren vises bare på oppskrifter med `"bakst": true`. Ved ny oppskrift: **foreslå**
+om den er bakst (kaker, brød, paier, deig) **og spør brukeren** – sett det aldri selv.
+Smør (smør/meierismør/margarin) står alltid i gram, også i desiliter-visningen.
+
+**Gram/desiliter-bryteren** (`src/utils/unitConversion.ts`) regner om g/kg ↔ dl/l for varer som
+står i `GRAMS_PER_DL`. Bruker en ny oppskrift en vanlig vare i g/dl som mangler der (f.eks. en ny
+meltype), legg den til med gram per dl. Ss/ts regnes aldri om.
 
 **Validering:** `npm run validate` (kjører også automatisk i `prebuild`) sjekker reglene over i
 `scripts/validate-ingredients.js`. Kjør den etter at du har lagt inn eller endret en oppskrift,

@@ -132,6 +132,7 @@ const schema = {
       <div class="recipe-modal">
         <CookingMode
           recipeId={post.id}
+          bakst={post.bakst ?? false}
           steps={post.steps}
           ingredients={post.ingredients}
           portions={post.portions}
@@ -158,6 +159,7 @@ const schema = {
       <div class="recipe-ingredients">
         <Ingredients
           recipeId={post.id}
+          bakst={post.bakst ?? false}
           ingredients={post.ingredients}
           portions={post.portions}
           client:idle
