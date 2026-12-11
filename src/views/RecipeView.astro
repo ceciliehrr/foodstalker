@@ -16,8 +16,10 @@ import DifficultyBadge from "../components/DifficultyBadge.vue";
 import LeftoversRecommendations from "../components/LeftoversRecommendations.vue";
 
 import type { Lang } from "../i18n";
-import { t } from "../i18n";
+import { t, localize } from "../i18n";
 import { getRecipeContent } from "../utils/recipeContent";
+import { leftoverSuggestions } from "../utils/leftovers";
+import { calculateDifficulty, getDifficultyIcon } from "../utils/recipeDifficulty";
 
 // Felles oppskriftsside for norsk (/oppskrift/x) og engelsk (/en/oppskrift/x)
 export interface Props {
@@ -27,31 +29,26 @@ export interface Props {
 const { recipe, lang } = Astro.props;
 const post = getRecipeContent(recipe, lang);
 
-// Til «Fra rest til fest» på engelsk: bare titler og ingrediensnavn, ikke hele
-// oversettelsesfila (se LeftoversRecommendations.vue)
-// Samme normalisering som normalizeIngredientName i LeftoversRecommendations.vue
-const normalize = (name: string) =>
-  name
-    .toLowerCase()
-    .replace(/<[^>]*>/g, "")
-    .replace(/^(fersk|tørr|hel|hakket|fin|grov|flytende|røkt|kald|varm|stor|liten)\s+/i, "")
-    .replace(/,\s*(.*)$/, "")
-    .trim();
-const enTitles =
-  lang === "en"
-    ? Object.fromEntries(allRecipes.map((r: any) => [r.id, getRecipeContent(r, "en").title]))
-    : {};
-const enIngredientNames =
-  lang === "en"
-    ? Object.fromEntries(
-        post.ingredients.flatMap((g: any) =>
-          (g.ingredients ?? []).map((i: any) => [
-            normalize(i.nameNo ?? i.name),
-            String(i.name).replace(/<[^>]*>/g, "").toLowerCase(),
-          ])
-        )
-      )
-    : {};
+// «Fra rest til fest»: forslag regnes ut ved bygging (src/utils/leftovers.ts)
+const cleanName = (name: string) =>
+  String(name).replace(/<[^>]*>/g, "").replace(/\([^)]*\)/g, "").replace(/,.*$/, "").trim().toLowerCase();
+const leftovers = leftoverSuggestions(recipe, allRecipes as any[]).map(({ recipe: r, matches }) => {
+  const content = getRecipeContent(r, lang);
+  const level = calculateDifficulty(r).level;
+  // Ingrediensnavnet slik det står i den foreslåtte oppskriften, på riktig språk
+  const names = matches.map((m) =>
+    lang === "en" ? cleanName(content.ingredients[m.group]?.ingredients[m.item]?.name ?? m.name) : m.name
+  );
+  return {
+    id: r.id,
+    title: content.title,
+    image: r.imageurl,
+    href: localize(`/oppskrift/${r.id}`, lang),
+    category: r.category,
+    difficulty: { level, icon: getDifficultyIcon(level), label: t(lang, `difficulty.${level}` as any) },
+    text: `${lang === "en" ? "Uses up the leftovers" : "Bruker restene"}: ${[...new Set(names)].join(", ")}`,
+  };
+});
 
 const mainImage = post.imageurl;
 
@@ -217,13 +214,7 @@ const schema = {
     </div>
 
     <ImageGallery images={images} />
-    <LeftoversRecommendations
-      currentRecipe={recipe}
-      lang={lang}
-      enTitles={enTitles}
-      enIngredientNames={enIngredientNames}
-      client:idle
-    />
+    <LeftoversRecommendations items={leftovers} lang={lang} />
   </div>
 </Layout>
 <style lang="scss" scoped>
