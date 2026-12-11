@@ -153,7 +153,9 @@ async function main() {
       BOARDS[lang][next.category],
       "",
       `${body}\n\n${CTA[lang]}`,
-      `${SITE}${lang === "en" ? "/en" : ""}/oppskrift/${encodeURIComponent(next.id)}`,
+      // UTM-merking: Plausible viser da hvilken pin besøket kom fra
+      `${SITE}${lang === "en" ? "/en" : ""}/oppskrift/${encodeURIComponent(next.id)}` +
+        `?utm_source=pinterest&utm_medium=pin&utm_campaign=${start}&utm_content=${lang}-${encodeURIComponent(next.id)}`,
       time.toISOString().slice(0, 19),
       (post.keywords ?? next.keywords ?? []).join(", "),
     ]);

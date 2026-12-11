@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Foodstalker-dashboard</title>
+<style>
+  :root {
+    --surface-0: #f4f3ef;
+    --surface-1: #fcfcfb;
+    --border: #e3e2dc;
+    --grid: #ebeae5;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #77766f;
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --brand: #b04c6a;
+    --good: #0b7a0b;
+    --bad: #c03030;
+    --tooltip-bg: #0b0b0b;
+    --tooltip-text: #fcfcfb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --surface-0: #111110;
+      --surface-1: #1a1a19;
+      --border: #2e2e2b;
+      --grid: #2a2a27;
+      --text-primary: #f0efec;
+      --text-secondary: #c3c2b7;
+      --text-muted: #9a998f;
+      --series-1: #3987e5;
+      --series-2: #d95926;
+      --brand: #e08aa4;
+      --good: #4cc24c;
+      --bad: #ef7d7d;
+      --tooltip-bg: #f0efec;
+      --tooltip-text: #1a1a19;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--surface-0);
+    color: var(--text-primary);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  header {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    padding: 16px 24px; background: var(--surface-1); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  header h1 span { color: var(--brand); }
+  .periods { display: flex; gap: 4px; }
+  .periods button, .btn {
+    font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface-1); color: var(--text-primary); cursor: pointer;
+  }
+  .periods button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+  .meta { color: var(--text-muted); font-size: 12px; margin-left: auto; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 60px; display: grid; gap: 16px; grid-template-columns: repeat(12, 1fr); align-items: start; }
+  .card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+  .card h2 { margin: 0 0 2px; font-size: 15px; }
+  .card .sub { margin: 0 0 12px; color: var(--text-muted); font-size: 12px; }
+  .span-12 { grid-column: span 12; } .span-8 { grid-column: span 8; } .span-6 { grid-column: span 6; } .span-4 { grid-column: span 4; }
+  @media (max-width: 900px) { .span-8, .span-6, .span-4 { grid-column: span 12; } }
+  .tiles { grid-column: span 12; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  .tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .tile .label { color: var(--text-secondary); font-size: 12px; }
+  .tile .value { font-size: 28px; font-weight: 650; letter-spacing: -0.02em; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .delta { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .up { color: var(--good); } .down { color: var(--bad); } .flat { color: var(--text-muted); }
+  .notice { grid-column: span 12; background: var(--surface-1); border: 1px dashed var(--brand); border-radius: 12px; padding: 12px 16px; }
+  .notice h2 { font-size: 14px; margin: 0 0 6px; }
+  .notice ol { margin: 4px 0 0 18px; padding: 0; }
+  .notice a, .card .sub a { color: var(--series-1); }
+  .insights { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .insights li { padding: 8px 10px; border-radius: 8px; background: var(--surface-0); }
+  /* charts */
+  .chart { position: relative; }
+  .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis text { fill: var(--text-muted); font-size: 11px; }
+  .gridline { stroke: var(--grid); stroke-width: 1; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 8px; color: var(--text-secondary); font-size: 12px; }
+  .legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .tooltip {
+    position: absolute; pointer-events: none; background: var(--tooltip-bg); color: var(--tooltip-text);
+    padding: 8px 10px; border-radius: 8px; font-size: 12px; white-space: nowrap; transform: translate(-50%, -110%);
+    opacity: 0; transition: opacity .1s; z-index: 3;
+  }
+  .tooltip strong { font-variant-numeric: tabular-nums; }
+  .tooltip .row { display: flex; gap: 8px; align-items: center; }
+  .tooltip .sw { width: 10px; height: 3px; border-radius: 2px; }
+  /* bars */
+  .bars { display: grid; gap: 6px; }
+  .bar { display: grid; grid-template-columns: minmax(90px, 38%) 1fr auto; gap: 10px; align-items: center; }
+  .bar .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+  .bar .name a { color: inherit; }
+  .bar .track { height: 14px; position: relative; }
+  .bar .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--series-1); min-width: 2px; }
+  .bar .num { font-variant-numeric: tabular-nums; text-align: right; min-width: 70px; }
+  .bar .num small { display: block; font-size: 11px; }
+  .bar.highlight .name { color: var(--text-primary); font-weight: 600; }
+  /* table */
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 7px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+  th:first-child, td:first-child, th.l, td.l { text-align: left; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12px; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface-1); }
+  th[aria-sort]::after { content: " ↓"; } th[aria-sort="ascending"]::after { content: " ↑"; }
+  td a { color: var(--text-primary); text-decoration: none; }
+  td a:hover { text-decoration: underline; }
+  .tag { display: inline-block; padding: 1px 7px; border-radius: 99px; background: var(--surface-0); color: var(--text-secondary); font-size: 11px; }
+  .toolbar { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .toolbar input, .toolbar select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary); }
+  .muted { color: var(--text-muted); }
+  .pins { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+  .pins li { display: flex; gap: 10px; align-items: baseline; }
+  .pins time { color: var(--text-muted); font-variant-numeric: tabular-nums; min-width: 92px; font-size: 12px; }
+  .error { grid-column: span 12; color: var(--bad); }
+  .loading { opacity: .55; transition: opacity .2s; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🥡 <span>Foodstalker</span> dashboard</h1>
+  <div class="periods" role="group" aria-label="Periode">
+    <button data-days="7">7 dager</button>
+    <button data-days="30">30 dager</button>
+    <button data-days="90">90 dager</button>
+    <button data-days="365">12 måneder</button>
+  </div>
+  <button class="btn" id="refresh" title="Hent ferske tall fra Plausible">↻ Oppdater</button>
+  <span class="meta" id="meta"></span>
+</header>
+<main id="app"><p class="muted span-12">Henter tall fra Plausible …</p></main>
+
+<script>
+const $ = (sel, el = document) => el.querySelector(sel);
+const nf = new Intl.NumberFormat("nb-NO");
+const fmt = (n) => nf.format(Math.round(n));
+const CAT = { hverdag: "🥦 Hverdag", helg: "🌮 Helg", søtt: "🍩 Søtt", tilbehør: "🥗 Tilbehør", turmat: "🏕️ Turmat", drikke: "🍹 Drikke" };
+const MONTHS = ["jan", "feb", "mar", "apr", "mai", "jun", "jul", "aug", "sep", "okt", "nov", "des"];
+const shortDate = (iso) => { const d = new Date(iso + "T00:00:00"); return `${d.getDate()}. ${MONTHS[d.getMonth()]}`; };
+const longDate = (iso) => { const d = new Date(iso.slice(0, 10) + "T00:00:00"); return `${d.getDate()}. ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; };
+const duration = (s) => (s >= 60 ? `${Math.floor(s / 60)} min ${Math.round(s % 60)} s` : `${Math.round(s)} s`);
+const recipeUrl = (r, lang = "no") => `https://foodstalker.no${lang === "en" ? "/en" : ""}/oppskrift/${r.id}`;
+
+// Endring mot forrige periode. lowerIsBetter for fluktfrekvens.
+function delta(cur, prev, { lowerIsBetter = false, suffix = "%" } = {}) {
+  if (!prev && !cur) return `<span class="delta flat">–</span>`;
+  if (!prev) return `<span class="delta up">ny</span>`;
+  const pct = ((cur - prev) / prev) * 100;
+  if (Math.abs(pct) < 1) return `<span class="delta flat">± 0 ${suffix === "%" ? "%" : ""}</span>`;
+  const good = lowerIsBetter ? pct < 0 : pct > 0;
+  return `<span class="delta ${good ? "up" : "down"}">${pct > 0 ? "▲" : "▼"} ${Math.abs(pct).toFixed(0)} %</span>`;
+}
+
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+};
+
+// ---------- Linjediagram med krysshår og verktøytips ----------
+function lineChart(container, seriesList, { height = 240, interval = "day" } = {}) {
+  const W = 800, H = height, P = { t: 12, r: 16, b: 26, l: 40 };
+  const dates = seriesList[0].points.map((p) => p.date);
+  const n = dates.length;
+  const max = Math.max(1, ...seriesList.flatMap((s) => s.points.map((p) => p.value)));
+  // Pene akseverdier: steg på 1, 2, 2,5 eller 5 × 10^n
+  const rawStep = max / 4;
+  const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  const step = [1, 2, 2.5, 5, 10].map((f) => f * mag).find((s) => s >= rawStep);
+  const nice = step * 4;
+  const x = (i) => P.l + (n === 1 ? (W - P.l - P.r) / 2 : (i / (n - 1)) * (W - P.l - P.r));
+  const y = (v) => H - P.b - (v / nice) * (H - P.t - P.b);
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("role", "img");
+  svg.setAttribute("aria-label", seriesList.map((s) => s.name).join(" og ") + " over tid");
+  const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+  const g = mk("g", { class: "axis" });
+  for (let i = 0; i <= 4; i++) {
+    const v = (nice / 4) * i;
+    g.append(mk("line", { class: "gridline", x1: P.l, x2: W - P.r, y1: y(v), y2: y(v) }));
+    const t = mk("text", { x: P.l - 8, y: y(v) + 4, "text-anchor": "end" }); t.textContent = fmt(v); g.append(t);
+  }
+  const ticks = Math.min(n, 7);
+  for (let k = 0; k < ticks; k++) {
+    const i = Math.round((k / Math.max(1, ticks - 1)) * (n - 1));
+    const t = mk("text", { x: x(i), y: H - 6, "text-anchor": k === 0 ? "start" : k === ticks - 1 ? "end" : "middle" });
+    t.textContent = shortDate(dates[i]); g.append(t);
+  }
+  svg.append(g);
+
+  for (const s of seriesList) {
+    const d = s.points.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join("");
+    svg.append(mk("path", { d, fill: "none", style: `stroke:${s.color}`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+  }
+  const hair = mk("line", { y1: P.t, y2: H - P.b, style: "stroke:var(--text-muted)", "stroke-width": 1, opacity: 0 });
+  svg.append(hair);
+  const dots = seriesList.map((s) => { const c = mk("circle", { r: 4.5, style: `fill:${s.color};stroke:var(--surface-1)`, "stroke-width": 2, opacity: 0 }); svg.append(c); return c; });
+
+  const wrap = el("div", { class: "chart" });
+  const tip = el("div", { class: "tooltip", role: "status" });
+  wrap.append(svg, tip);
+  container.append(wrap);
+
+  const show = (i) => {
+    hair.setAttribute("x1", x(i)); hair.setAttribute("x2", x(i)); hair.setAttribute("opacity", 1);
+    tip.replaceChildren();
+    tip.append(el("div", {}, interval === "week" ? `Uke fra ${shortDate(dates[i])}` : longDate(dates[i])));
+    seriesList.forEach((s, k) => {
+      const v = s.points[i].value;
+      dots[k].setAttribute("cx", x(i)); dots[k].setAttribute("cy", y(v)); dots[k].setAttribute("opacity", 1);
+      const row = el("div", { class: "row" });
+      const sw = el("span", { class: "sw" }); sw.style.background = s.color;
+      row.append(sw, el("strong", {}, fmt(v)), el("span", {}, s.name));
+      tip.append(row);
+    });
+    const rect = svg.getBoundingClientRect();
+    tip.style.left = `${(x(i) / W) * rect.width}px`;
+    tip.style.top = `${(Math.min(...seriesList.map((s) => y(s.points[i].value))) / H) * rect.height}px`;
+    tip.style.opacity = 1;
+  };
+  const hide = () => { hair.setAttribute("opacity", 0); dots.forEach((d) => d.setAttribute("opacity", 0)); tip.style.opacity = 0; };
+  svg.addEventListener("pointermove", (e) => {
+    const rect = svg.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * W;
+    show(Math.max(0, Math.min(n - 1, Math.round(((px - P.l) / (W - P.l - P.r)) * (n - 1)))));
+  });
+  svg.addEventListener("pointerleave", hide);
+}
+
+// ---------- Liggende søyler ----------
+function bars(container, rows, { label, value, sub, href, highlight } = {}) {
+  const max = Math.max(1, ...rows.map(value));
+  const list = el("div", { class: "bars" });
+  for (const r of rows) {
+    const row = el("div", { class: "bar" + (highlight?.(r) ? " highlight" : "") });
+    const name = el("div", { class: "name", title: label(r) });
+    if (href) { const a = el("a", { href: href(r), target: "_blank", rel: "noopener" }, label(r)); name.append(a); } else name.textContent = label(r);
+    const track = el("div", { class: "track" });
+    const fill = el("div", { class: "fill" }); fill.style.width = `${(value(r) / max) * 100}%`;
+    track.append(fill);
+    const num = el("div", { class: "num" }, fmt(value(r)));
+    if (sub) { const s = el("small"); s.innerHTML = sub(r); num.append(s); }
+    row.append(name, track, num);
+    list.append(row);
+  }
+  container.append(list);
+}
+
+function card(span, title, subtitle) {
+  const c = el("section", { class: `card span-${span}` });
+  c.append(el("h2", {}, title));
+  if (subtitle) c.append(el("p", { class: "sub" }, subtitle));
+  return c;
+}
+
+// ---------- «Verdt å vite»: automatiske observasjoner ----------
+function insights(d) {
+  const out = [];
+  const t = d.totals;
+  const change = (a, b) => (b ? ((a - b) / b) * 100 : null);
+  const v = change(t.visitors[0], t.visitors[1]);
+  if (v != null) out.push(`Besøkende er ${v >= 0 ? "opp" : "ned"} <strong>${Math.abs(v).toFixed(0)} %</strong> mot forrige periode (${fmt(t.visitors[1])} → ${fmt(t.visitors[0])}).`);
+  const movers = d.recipes.filter((r) => r.visitors + r.prev >= 8).map((r) => ({ ...r, diff: r.visitors - r.prev }));
+  const up = [...movers].sort((a, b) => b.diff - a.diff)[0];
+  const down = [...movers].sort((a, b) => a.diff - b.diff)[0];
+  if (up && up.diff > 0) out.push(`Størst økning: <strong>${up.title}</strong> (${fmt(up.prev)} → ${fmt(up.visitors)} besøk).`);
+  if (down && down.diff < 0) out.push(`Størst nedgang: <strong>${down.title}</strong> (${fmt(down.prev)} → ${fmt(down.visitors)}). Ofte sesong – eller en Google-plassering som har falt.`);
+  const top = d.recipes[0];
+  const recipeTotal = d.recipes.reduce((s, r) => s + r.visitors, 0);
+  if (top && recipeTotal) out.push(`<strong>${top.title}</strong> står for ${((top.visitors / recipeTotal) * 100).toFixed(0)} % av besøkene på oppskriftene.`);
+  const en = d.recipes.reduce((s, r) => s + r.en, 0);
+  if (recipeTotal) out.push(`Engelske oppskriftssider: <strong>${fmt(en)}</strong> besøk (${((en / recipeTotal) * 100).toFixed(1)} %).`);
+  const zero = d.recipes.filter((r) => r.visitors === 0).length;
+  if (zero) out.push(`<strong>${zero}</strong> av ${d.recipes.length} oppskrifter hadde ingen besøk i perioden – se listen nederst.`);
+  if (t.pinterest[0] || d.pinterest.published.length) out.push(`Pinterest: <strong>${fmt(t.pinterest[0])}</strong> besøkende, ${d.pinterest.published.length} pins publisert, ${d.pinterest.upcoming.length} planlagt.`);
+  return out;
+}
+
+// ---------- Tegn alt ----------
+let state = { days: Number(localStorageGet("days") || 30), data: null, sort: { key: "visitors", dir: -1 }, filter: "", cat: "" };
+function localStorageGet(k) { try { return localStorage.getItem("fs-dash-" + k); } catch { return null; } }
+function localStorageSet(k, v) { try { localStorage.setItem("fs-dash-" + k, v); } catch {} }
+
+function render() {
+  const d = state.data;
+  const app = $("#app");
+  app.replaceChildren();
+  const t = d.totals;
+
+  // Oppsett som mangler i Plausible
+  if (!d.coffee.configured || !d.outbound.configured) {
+    const n = el("section", { class: "notice" });
+    n.innerHTML = `<h2>⚙️ Slå på måling av klikk i Plausible (én gang)</h2>
+      Kaffeknappen og lenker ut av siden måles nå på foodstalker.no, men Plausible viser dem først når de er satt opp som mål:
+      <ol>
+        <li>Gå til <a href="https://plausible.io/foodstalker.no/settings/goals" target="_blank" rel="noopener">Plausible → foodstalker.no → Site settings → Goals</a>.</li>
+        ${!d.coffee.configured ? `<li><strong>Add goal → Custom event</strong>, navn: <code>Kaffe</code>. Legg til egenskapen <code>plassering</code> om du får spørsmål.</li>` : ""}
+        ${!d.outbound.configured ? `<li><strong>Add goal → Custom event</strong>, navn: <code>Outbound Link: Click</code>.</li>` : ""}
+      </ol>
+      <span class="muted">Klikk telles fra endringen er publisert, ikke bakover i tid.</span>`;
+    app.append(n);
+  }
+
+  // Nøkkeltall
+  const tiles = el("section", { class: "tiles" });
+  const tile = (label, value, d2) => { const x = el("div", { class: "tile" }); x.innerHTML = `<div class="label">${label}</div><div class="value">${value}</div>${d2 ?? ""}`; tiles.append(x); };
+  tile("Besøkende", fmt(t.visitors[0]), delta(...t.visitors));
+  tile("Sidevisninger", fmt(t.pageviews[0]), delta(...t.pageviews));
+  tile("Snitt besøkstid", duration(t.duration[0]), delta(...t.duration));
+  tile("Fluktfrekvens", `${fmt(t.bounce[0])} %`, delta(t.bounce[0], t.bounce[1], { lowerIsBetter: true }));
+  tile("Fra Pinterest", fmt(t.pinterest[0]), delta(...t.pinterest));
+  tile("Kaffeklikk ☕", t.coffee == null ? "–" : fmt(t.coffee), t.coffee == null ? `<span class="delta flat">ikke satt opp</span>` : "");
+  app.append(tiles);
+
+  // Verdt å vite
+  const ins = card(4, "Verdt å vite", "Regnet ut automatisk for perioden");
+  const ul = el("ul", { class: "insights" });
+  for (const s of insights(d)) { const li = el("li"); li.innerHTML = s; ul.append(li); }
+  ins.append(ul);
+
+  // Besøk over tid, norsk og engelsk
+  const time = card(8, "Besøkende over tid", d.range.interval === "week" ? "Per uke" : "Per dag");
+  const legend = el("div", { class: "legend" });
+  legend.innerHTML = `<span><i style="background:var(--series-1)"></i>Norske sider</span><span><i style="background:var(--series-2)"></i>Engelske sider</span>`;
+  time.append(legend);
+  app.append(time, ins);
+  const byDate = (rows) => new Map(rows.map((r) => [r.date, r.visitors]));
+  const noMap = byDate(d.seriesLang.no), enMap = byDate(d.seriesLang.en);
+  lineChart(time, [
+    { name: "Norske sider", color: "var(--series-1)", points: d.series.map((p) => ({ date: p.date, value: noMap.get(p.date) ?? 0 })) },
+    { name: "Engelske sider", color: "var(--series-2)", points: d.series.map((p) => ({ date: p.date, value: enMap.get(p.date) ?? 0 })) },
+  ], { interval: d.range.interval });
+
+  // Kilder
+  const src = card(6, "Hvor kommer de fra?", "Besøkende per kilde, endring mot forrige periode");
+  bars(src, d.sources, {
+    label: (r) => r.source, value: (r) => r.visitors,
+    sub: (r) => delta(r.visitors, r.prev), highlight: (r) => /pinterest|instagram/i.test(r.source),
+  });
+  // Kategorier
+  const cats = card(6, "Kategorier", "Besøk på oppskriftene, og snitt per oppskrift");
+  bars(cats, d.categories, {
+    label: (r) => CAT[r.category] ?? r.category, value: (r) => r.visitors,
+    sub: (r) => `<span class="muted">${(r.visitors / r.recipes).toFixed(1)} per oppskr.</span>`,
+  });
+  app.append(src, cats);
+
+  // Oppskriftstabell
+  const tab = card(12, "Oppskrifter", "Klikk på en kolonne for å sortere. Besøk = norsk + engelsk side.");
+  const bar = el("div", { class: "toolbar" });
+  const search = el("input", { type: "search", placeholder: "Søk i oppskrifter …", "aria-label": "Søk i oppskrifter" });
+  search.value = state.filter;
+  const sel = el("select", { "aria-label": "Kategori" });
+  sel.append(el("option", { value: "" }, "Alle kategorier"));
+  for (const [k, v] of Object.entries(CAT)) { const o = el("option", { value: k }, v); if (state.cat === k) o.selected = true; sel.append(o); }
+  bar.append(search, sel);
+  const wrap = el("div", { class: "tablewrap" });
+  tab.append(bar, wrap);
+  app.append(tab);
+  const cols = [
+    { key: "title", label: "Oppskrift", l: true },
+    { key: "category", label: "Kategori", l: true },
+    { key: "date", label: "Publisert" },
+    { key: "visitors", label: "Besøk" },
+    { key: "change", label: "Endring" },
+    { key: "no", label: "Norsk" },
+    { key: "en", label: "Engelsk" },
+    { key: "pinterest", label: "Pinterest" },
+  ];
+  const drawTable = () => {
+    const q = state.filter.toLowerCase();
+    let rows = d.recipes
+      .filter((r) => (!state.cat || r.category === state.cat) && (!q || r.title.toLowerCase().includes(q) || r.id.includes(q)))
+      .map((r) => ({ ...r, change: r.prev ? (r.visitors - r.prev) / r.prev : r.visitors ? Infinity : 0 }));
+    const { key, dir } = state.sort;
+    rows.sort((a, b) => (typeof a[key] === "string" ? a[key].localeCompare(b[key], "nb") : a[key] - b[key]) * dir);
+    const table = el("table");
+    const tr = el("tr");
+    for (const c of cols) {
+      const th = el("th", { class: c.l ? "l" : "", scope: "col" }, c.label);
+      if (state.sort.key === c.key) th.setAttribute("aria-sort", state.sort.dir === 1 ? "ascending" : "descending");
+      th.addEventListener("click", () => { state.sort = { key: c.key, dir: state.sort.key === c.key ? -state.sort.dir : c.l ? 1 : -1 }; drawTable(); });
+      tr.append(th);
+    }
+    const thead = el("thead"); thead.append(tr); table.append(thead);
+    const tbody = el("tbody");
+    for (const r of rows) {
+      const row = el("tr");
+      const name = el("td"); name.append(el("a", { href: recipeUrl(r), target: "_blank", rel: "noopener" }, r.title));
+      const cat = el("td", { class: "l" }); cat.append(el("span", { class: "tag" }, CAT[r.category] ?? r.category));
+      const ch = el("td"); ch.innerHTML = delta(r.visitors, r.prev);
+      row.append(name, cat, el("td", { class: "muted" }, longDate(r.date)), el("td", {}, fmt(r.visitors)), ch,
+        el("td", {}, fmt(r.no)), el("td", {}, r.en ? fmt(r.en) : "–"), el("td", {}, r.pinterest ? fmt(r.pinterest) : "–"));
+      tbody.append(row);
+    }
+    table.append(tbody);
+    wrap.replaceChildren(table);
+  };
+  search.addEventListener("input", () => { state.filter = search.value; drawTable(); });
+  sel.addEventListener("change", () => { state.cat = sel.value; drawTable(); });
+  drawTable();
+
+  // Pinterest
+  const pin = card(6, "📌 Pinterest", `${fmt(t.pinterest[0])} besøkende fra Pinterest i perioden`);
+  if (d.pinterest.series.some((p) => p.visitors > 0)) {
+    const pmap = new Map(d.pinterest.series.map((p) => [p.date, p.visitors]));
+    lineChart(pin, [{ name: "Fra Pinterest", color: "var(--series-1)", points: d.series.map((p) => ({ date: p.date, value: pmap.get(p.date) ?? 0 })) }], { height: 160, interval: d.range.interval });
+  } else {
+    pin.append(el("p", { class: "muted" }, "Ingen besøk fra Pinterest ennå – pins trenger gjerne noen uker før de tar av."));
+  }
+  const up = d.pinterest.upcoming.slice(0, 8);
+  pin.append(el("h2", { style: "margin-top:14px" }, `Neste pins (${d.pinterest.upcoming.length} planlagt)`));
+  const ol = el("ul", { class: "pins" });
+  for (const p of up) {
+    const li = el("li");
+    li.append(el("time", {}, longDate(p.date)), el("span", { class: "tag" }, p.lang.toUpperCase()), el("span", {}, p.title));
+    ol.append(li);
+  }
+  if (!up.length) ol.append(el("li", { class: "muted" }, "Ingen planlagte pins – kjør npm run pins:schedule"));
+  pin.append(ol);
+  const last = d.pinterest.upcoming.at(-1);
+  if (last) pin.append(el("p", { class: "sub", style: "margin-top:10px" }, `Siste planlagte pin: ${longDate(last.date)}. Lag ny fil noen dager før.`));
+  app.append(pin);
+
+  // Kaffe + lenker ut
+  const cof = card(6, "☕ Kaffeknappen", d.coffee.configured ? "Klikk på «Spander en kaffe»" : "Ikke satt opp i Plausible ennå – se boksen øverst");
+  if (d.coffee.configured) {
+    if (d.coffee.byPlace.length) {
+      bars(cof, d.coffee.byPlace, { label: (r) => (r.place === "oppskrift" ? "Boksen på oppskriftene" : r.place === "bunntekst" ? "Bunnteksten" : r.place), value: (r) => r.clicks });
+      if (d.coffee.byPage.length) {
+        cof.append(el("h2", { style: "margin-top:14px" }, "Fra hvilke sider"));
+        bars(cof, d.coffee.byPage.slice(0, 8), { label: (r) => r.page, value: (r) => r.clicks });
+      }
+    } else cof.append(el("p", { class: "muted" }, "Ingen klikk i perioden ennå."));
+  }
+  if (d.outbound.configured && d.outbound.links.length) {
+    cof.append(el("h2", { style: "margin-top:14px" }, "Lenker ut av siden"));
+    bars(cof, d.outbound.links.slice(0, 8), { label: (r) => r.url.replace(/^https?:\/\/(www\.)?/, ""), value: (r) => r.clicks });
+  }
+  app.append(cof);
+
+  // Andre sider, land, enheter
+  const other = card(4, "Andre sider", "Forside, temasider, kart …");
+  bars(other, d.otherPages, { label: (r) => r.page, value: (r) => r.visitors });
+  const land = card(4, "Land");
+  bars(land, d.countries, { label: (r) => r.country, value: (r) => r.visitors });
+  const dev = card(4, "Enheter");
+  const DEV = { Mobile: "📱 Mobil", Desktop: "💻 PC", Tablet: "Nettbrett" };
+  bars(dev, d.devices, { label: (r) => DEV[r.device] ?? r.device, value: (r) => r.visitors });
+  app.append(other, land, dev);
+
+  // Oppskrifter uten besøk
+  const zero = d.recipes.filter((r) => r.visitors === 0).sort((a, b) => b.date.localeCompare(a.date));
+  if (zero.length) {
+    const z = card(12, `Ingen besøk i perioden (${zero.length})`, "Kandidater for bedre tittel, bilde, en pin – eller sesong som ikke er nå");
+    const p = el("p");
+    zero.forEach((r, i) => { if (i) p.append(", "); p.append(el("a", { href: recipeUrl(r), target: "_blank", rel: "noopener", style: "color:inherit" }, r.title)); });
+    z.append(p);
+    app.append(z);
+  }
+}
+
+async function load(fresh = false) {
+  document.querySelectorAll(".periods button").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.days) === state.days)));
+  $("#app").classList.add("loading");
+  try {
+    const res = await fetch(`/api/data?days=${state.days}${fresh ? "&fresh" : ""}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    state.data = data;
+    render();
+    $("#meta").textContent = `${longDate(data.range.cur[0])} – ${longDate(data.range.cur[1])} · sammenlignet med ${longDate(data.range.prev[0])} – ${longDate(data.range.prev[1])}`;
+  } catch (e) {
+    $("#app").replaceChildren(el("p", { class: "error" }, `Klarte ikke å hente tall: ${e.message}`));
+  } finally {
+    $("#app").classList.remove("loading");
+  }
+}
+
+document.querySelectorAll(".periods button").forEach((b) =>
+  b.addEventListener("click", () => { state.days = Number(b.dataset.days); localStorageSet("days", state.days); load(); })
+);
+$("#refresh").addEventListener("click", () => load(true));
+load();
+</script>
+</body>
+</html>
