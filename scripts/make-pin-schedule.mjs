@@ -4,6 +4,10 @@
 //   npm run pins:schedule                       # 4 uker fra i morgen
 //   npm run pins:schedule -- --weeks=6 --start=2027-01-05
 //
+// Ekstra tema-runde (f.eks. jul) på dagene som ikke er i bruk, to pins per dag:
+//   npm run pins:schedule -- --keywords=jul,julebakst --days=1,3,5,6 --per-day=2 \
+//     --start=2026-12-12 --end=2026-12-31 --name=jul
+//
 // Bildene må først ligge på Bunny under pinterest/<språk>/<id>.jpg (fra npm run pins).
 // Fila havner i pins/pinterest-<startdato>.csv. Last den opp på Pinterest:
 // Opprett (+) → Opprett pins i bulk / «Bulk create Pins» → last opp CSV.
@@ -91,12 +95,13 @@ async function alreadyScheduled() {
   return { done, last };
 }
 
-function slots(start, weeks) {
+// Publiseringstidspunkt: valgte ukedager, én pin kl. 19 eller to (kl. 12 og 19)
+function slots(start, end, days, perDay) {
+  const hours = perDay >= 2 ? [HOUR_UTC - 7, HOUR_UTC] : [HOUR_UTC];
   const out = [];
-  const d = new Date(start + "T00:00:00Z");
-  const end = new Date(d.getTime() + weeks * 7 * 864e5);
-  for (; d < end; d.setUTCDate(d.getUTCDate() + 1)) {
-    if (DAYS.includes(d.getUTCDay())) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), HOUR_UTC)));
+  for (const d = new Date(start + "T00:00:00Z"); d < end; d.setUTCDate(d.getUTCDate() + 1)) {
+    if (!days.includes(d.getUTCDay())) continue;
+    for (const h of hours) out.push(new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), h)));
   }
   return out;
 }
@@ -112,8 +117,10 @@ async function main() {
   const afterLast = last ? new Date(new Date(last + "T00:00:00Z").getTime() + 864e5).toISOString().slice(0, 10) : null;
   const start = args.start ?? (afterLast && afterLast > tomorrow ? afterLast : tomorrow);
 
+  const only = args.keywords?.split(",");
   const recipes = JSON.parse(await fs.readFile(path.join(ROOT, "src/data/recipes.json"), "utf8"))
-    .filter((r) => BOARDS.no[r.category]); // uten drikke
+    .filter((r) => BOARDS.no[r.category]) // uten drikke
+    .filter((r) => !only || only.some((k) => (r.keywords ?? []).includes(k)));
   const visits = await popularity();
   const site = await loadSiteCode();
 
@@ -124,7 +131,11 @@ async function main() {
 
   const rows = [];
   const used = new Set(done);
-  const times = slots(start, weeks);
+  const days = args.days ? args.days.split(",").map(Number) : DAYS;
+  const end = args.end
+    ? new Date(new Date(args.end + "T00:00:00Z").getTime() + 864e5) // til og med
+    : new Date(new Date(start + "T00:00:00Z").getTime() + weeks * 7 * 864e5);
+  const times = slots(start, end, days, Number(args["per-day"] ?? 1));
   times.forEach((time, i) => {
     const lang = i % 2 === 0 ? "no" : "en";
     // Sesong to uker fram: jul-pins etter ca. 17. desember er for sent
@@ -152,7 +163,7 @@ async function main() {
   const header = ["Title", "Media URL", "Pinterest board", "Thumbnail", "Description", "Link", "Publish date", "Keywords"];
   const csv = [header, ...rows].map((r) => r.map(csvCell).join(",")).join("\n") + "\n";
   await fs.mkdir(OUT, { recursive: true });
-  const file = path.join(OUT, `pinterest-${start}.csv`);
+  const file = path.join(OUT, `pinterest-${start}${args.name ? `-${args.name}` : ""}.csv`);
   await fs.writeFile(file, csv);
   console.log(`✓ ${rows.length} pins fra ${start} → ${path.relative(ROOT, file)}`);
   for (const r of rows) console.log(`  ${r[6].slice(0, 10)}  ${r[1].includes("/en/") ? "EN" : "NO"}  ${r[0]}  (${r[2]})`);
