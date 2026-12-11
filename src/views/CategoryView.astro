@@ -68,13 +68,14 @@ function capitalizeFirstLetter(string) {
     {
       filteredRecipe.map((data) => (
         <Card
-          href={"/oppskrift/" + data.id}
-          title={data.title}
+          href={localize("/oppskrift/" + data.id, lang)}
+          title={getRecipeContent(data, lang).title}
           emoji={data.category}
           image={data.imageurl}
-          description={data.description}
+          description={getRecipeContent(data, lang).description}
           date={data.date}
           recipe={data}
+          lang={lang}
         />
       ))
     }
