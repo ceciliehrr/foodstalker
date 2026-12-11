@@ -8,6 +8,7 @@
 import http from "node:http";
 import fs from "node:fs/promises";
 import path from "node:path";
+import { CITY_COORDS } from "./byer.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const PORT = Number(process.env.PORT ?? 4322);
@@ -47,6 +48,14 @@ async function goalQuery(body) {
 }
 
 const day = (d) => d.toISOString().slice(0, 10);
+const regionNames = new Intl.DisplayNames(["nb"], { type: "region" });
+const countryName = (code) => {
+  try {
+    return code ? regionNames.of(code) : "Ukjent";
+  } catch {
+    return code;
+  }
+};
 function ranges(days) {
   const end = new Date();
   const start = new Date(end.getTime() - (days - 1) * 864e5);
@@ -131,7 +140,7 @@ async function buildData(days) {
 
   const [
     totals, totalsPrev, series, seriesEn, seriesNo, sources, sourcesPrev, pages, pagesPrev,
-    pinTotals, pinTotalsPrev, pinSeries, pinPages, countries, devices, goals, coffeePlace, coffePages, outbound,
+    pinTotals, pinTotalsPrev, pinSeries, pinPages, countries, cities, countriesPrev, devices, goals, coffeePlace, coffePages, outbound,
     recipes, pins,
   ] = await Promise.all([
     query({ metrics: M, date_range: cur }),
@@ -147,7 +156,9 @@ async function buildData(days) {
     query({ metrics: ["visitors"], date_range: prev, filters: PINTEREST }),
     query({ metrics: ["visitors"], date_range: cur, dimensions: [interval], filters: PINTEREST }),
     query({ metrics: ["visitors"], date_range: cur, dimensions: ["event:page"], filters: PINTEREST, pagination: { limit: 50 } }),
-    query({ metrics: ["visitors"], date_range: cur, dimensions: ["visit:country_name"], pagination: { limit: 8 } }),
+    query({ metrics: ["visitors"], date_range: cur, dimensions: ["visit:country"], pagination: { limit: 15 } }),
+    query({ metrics: ["visitors"], date_range: cur, dimensions: ["visit:city_name", "visit:country"], pagination: { limit: 80 } }),
+    query({ metrics: ["visitors"], date_range: prev, dimensions: ["visit:country"], pagination: { limit: 50 } }),
     query({ metrics: ["visitors"], date_range: cur, dimensions: ["visit:device"] }),
     query({ metrics: ["visitors", "events"], date_range: cur, dimensions: ["event:goal"] }),
     goalQuery({ metrics: ["visitors", "events"], date_range: cur, dimensions: ["event:props:plassering"], filters: [["is", "event:goal", ["Kaffe"]]] }),
@@ -215,7 +226,16 @@ async function buildData(days) {
       en: seriesEn.map((r) => ({ date: r.dimensions[0], visitors: r.metrics[0] })),
     },
     sources: sources.map((r) => ({ source: r.dimensions[0], visitors: r.metrics[0], prev: sp.get(r.dimensions[0]) ?? 0 })),
-    countries: countries.map((r) => ({ country: r.dimensions[0], visitors: r.metrics[0] })),
+    // Landkode (NO) → norsk navn (Norge)
+    countries: countries.map((r) => ({
+      code: r.dimensions[0], country: countryName(r.dimensions[0]), visitors: r.metrics[0],
+      prev: prevBy(countriesPrev).get(r.dimensions[0]) ?? 0,
+    })),
+    // Byer, med koordinater for norske byer vi kjenner (byer.mjs) til kartet
+    cities: cities.map((r) => {
+      const [lat, lon] = (r.dimensions[1] === "NO" && CITY_COORDS[r.dimensions[0]]) || [null, null];
+      return { city: r.dimensions[0] || "Ukjent by", country: countryName(r.dimensions[1]), code: r.dimensions[1], visitors: r.metrics[0], lat, lon };
+    }),
     devices: devices.map((r) => ({ device: r.dimensions[0], visitors: r.metrics[0] })),
     recipes: recipeRows.sort((a, b) => b.visitors - a.visitors),
     categories: Object.values(categories).sort((a, b) => b.visitors - a.visitors),
@@ -253,7 +273,10 @@ async function getData(days) {
 
 const html = path.join(path.dirname(new URL(import.meta.url).pathname), "index.html");
 
-http
+// Kjøres direkte (npm run dashboard) → start serveren. Importert (export.mjs) → bare data.
+export { buildData };
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(import.meta.url).pathname);
+if (isMain) http
   .createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`);
     try {
@@ -264,6 +287,9 @@ http
         if (url.searchParams.has("fresh")) cache.delete(days);
         res.writeHead(200, { "Content-Type": "application/json; charset=utf-8" });
         res.end(JSON.stringify(await getData(days)));
+      } else if (url.pathname === "/norge.geo.json") {
+        res.writeHead(200, { "Content-Type": "application/geo+json" });
+        res.end(await fs.readFile(path.join(path.dirname(new URL(import.meta.url).pathname), "norge.geo.json")));
       } else if (url.pathname === "/") {
         res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
         res.end(await fs.readFile(html));

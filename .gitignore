@@ -32,3 +32,6 @@ src/pages/admin/*
 
 # Pinterest-bilder (npm run pins)
 pins/
+
+# Øyeblikksbilde til dashboard-artifacten (npm run dashboard:export)
+dashboard-export/

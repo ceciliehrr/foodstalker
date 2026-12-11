@@ -174,7 +174,8 @@ function lineChart(container, seriesList, { height = 240, interval = "day" } = {
   // Pene akseverdier: steg på 1, 2, 2,5 eller 5 × 10^n
   const rawStep = max / 4;
   const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
-  const step = [1, 2, 2.5, 5, 10].map((f) => f * mag).find((s) => s >= rawStep);
+  // Hele tall: aldri steg under 1 (ellers 0, 0, 1, 1 … på små tall)
+  const step = Math.max(1, [1, 2, 2.5, 5, 10].map((f) => f * mag).find((s) => s >= rawStep));
   const nice = step * 4;
   const x = (i) => P.l + (n === 1 ? (W - P.l - P.r) / 2 : (i / (n - 1)) * (W - P.l - P.r));
   const y = (v) => H - P.b - (v / nice) * (H - P.t - P.b);
@@ -236,6 +237,60 @@ function lineChart(container, seriesList, { height = 240, interval = "day" } = {
     show(Math.max(0, Math.min(n - 1, Math.round(((px - P.l) / (W - P.l - P.r)) * (n - 1)))));
   });
   svg.addEventListener("pointerleave", hide);
+}
+
+// ---------- Kart over Norge, sirkler etter besøk ----------
+let norway = null;
+async function loadNorway() {
+  if (!norway) norway = fetch("/norge.geo.json").then((r) => r.json());
+  return norway;
+}
+async function cityMap(container, cities) {
+  const geo = await loadNorway();
+  const W = 420, H = 560, pad = 10;
+  // Mercator, tilpasset Norges utstrekning
+  const merc = ([lon, lat]) => [lon, Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * (180 / Math.PI)];
+  const all = geo.geometry.coordinates.flat(2).map(merc);
+  const [x0, x1] = [Math.min(...all.map((p) => p[0])), Math.max(...all.map((p) => p[0]))];
+  const [y0, y1] = [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))];
+  const k = Math.min((W - 2 * pad) / (x1 - x0), (H - 2 * pad) / (y1 - y0));
+  const proj = (lonlat) => { const [x, y] = merc(lonlat); return [pad + (x - x0) * k, H - pad - (y - y0) * k]; };
+  const ns = "http://www.w3.org/2000/svg";
+  const mk = (tag, a) => { const e = document.createElementNS(ns, tag); for (const n in a) e.setAttribute(n, a[n]); return e; };
+  const svg = mk("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Kart over Norge med besøkende per by" });
+  const d = geo.geometry.coordinates.map((poly) => poly.map((ring) => ring.map((p, i) => `${i ? "L" : "M"}${proj(p).map((v) => v.toFixed(1)).join(",")}`).join("") + "Z").join("")).join("");
+  svg.append(mk("path", { d, style: "fill:var(--surface-0);stroke:var(--border)", "stroke-width": 1 }));
+  const placed = cities.filter((c) => c.lat != null).sort((a, b) => b.visitors - a.visitors);
+  const max = Math.max(1, ...placed.map((c) => c.visitors));
+  const wrap = el("div", { class: "chart" });
+  const tip = el("div", { class: "tooltip", role: "status" });
+  for (const c of placed) {
+    const [cx, cy] = proj([c.lon, c.lat]);
+    // Areal (ikke radius) følger besøk
+    const r = 3 + 26 * Math.sqrt(c.visitors / max);
+    const dot = mk("circle", { cx, cy, r, style: "fill:var(--series-1);fill-opacity:.55;stroke:var(--surface-1)", "stroke-width": 1.5, tabindex: 0 });
+    const show = () => {
+      tip.replaceChildren(el("strong", {}, fmt(c.visitors)), document.createTextNode(` ${c.city}`));
+      const rect = svg.getBoundingClientRect();
+      tip.style.left = `${(cx / W) * rect.width}px`; tip.style.top = `${((cy - r) / H) * rect.height}px`; tip.style.opacity = 1;
+    };
+    dot.addEventListener("pointerenter", show); dot.addEventListener("focus", show);
+    dot.addEventListener("pointerleave", () => (tip.style.opacity = 0)); dot.addEventListener("blur", () => (tip.style.opacity = 0));
+    svg.append(dot);
+  }
+  // Navn på de største byene, men ikke to navn oppå hverandre
+  const labelled = [];
+  for (const c of placed.slice(0, 8)) {
+    const [cx, cy] = proj([c.lon, c.lat]);
+    if (labelled.some(([x, y]) => Math.abs(x - cx) < 60 && Math.abs(y - cy) < 16)) continue;
+    labelled.push([cx, cy]);
+    const t = mk("text", { x: cx + 3 + 26 * Math.sqrt(c.visitors / max) + 3, y: cy + 4, style: "fill:var(--text-secondary)", "font-size": 12 });
+    t.textContent = c.city; svg.append(t);
+  }
+  wrap.append(svg, tip);
+  container.append(wrap);
+  const missing = cities.filter((c) => c.lat == null && c.code === "NO" && c.city !== "Ukjent by");
+  if (missing.length) container.append(el("p", { class: "sub" }, `Ikke på kartet (mangler koordinater): ${missing.map((c) => c.city).join(", ")}`));
 }
 
 // ---------- Liggende søyler ----------
@@ -364,7 +419,9 @@ function render() {
   const sel = el("select", { "aria-label": "Kategori" });
   sel.append(el("option", { value: "" }, "Alle kategorier"));
   for (const [k, v] of Object.entries(CAT)) { const o = el("option", { value: k }, v); if (state.cat === k) o.selected = true; sel.append(o); }
-  bar.append(search, sel);
+  const view = el("select", { "aria-label": "Vis" });
+  for (const [k, v] of [["topp", "Topp 25"], ["alle", "Alle"], ["null", "Uten besøk"]]) { const o = el("option", { value: k }, v); if ((state.view ?? "topp") === k) o.selected = true; view.append(o); }
+  bar.append(search, sel, view);
   const wrap = el("div", { class: "tablewrap" });
   tab.append(bar, wrap);
   app.append(tab);
@@ -385,6 +442,9 @@ function render() {
       .map((r) => ({ ...r, change: r.prev ? (r.visitors - r.prev) / r.prev : r.visitors ? Infinity : 0 }));
     const { key, dir } = state.sort;
     rows.sort((a, b) => (typeof a[key] === "string" ? a[key].localeCompare(b[key], "nb") : a[key] - b[key]) * dir);
+    const v = state.view ?? "topp";
+    if (v === "null") rows = rows.filter((r) => r.visitors === 0);
+    else if (v === "topp" && !q && !state.cat) rows = rows.slice(0, 25);
     const table = el("table");
     const tr = el("tr");
     for (const c of cols) {
@@ -409,6 +469,7 @@ function render() {
   };
   search.addEventListener("input", () => { state.filter = search.value; drawTable(); });
   sel.addEventListener("change", () => { state.cat = sel.value; drawTable(); });
+  view.addEventListener("change", () => { state.view = view.value; drawTable(); });
   drawTable();
 
   // Pinterest
@@ -451,14 +512,19 @@ function render() {
   app.append(cof);
 
   // Andre sider, land, enheter
-  const other = card(4, "Andre sider", "Forside, temasider, kart …");
+  const other = card(12, "Andre sider", "Forside, temasider, kart …");
   bars(other, d.otherPages, { label: (r) => r.page, value: (r) => r.visitors });
-  const land = card(4, "Land");
-  bars(land, d.countries, { label: (r) => r.country, value: (r) => r.visitors });
+  const land = card(4, "Land", "Endring mot forrige periode");
+  bars(land, d.countries.slice(0, 10), { label: (r) => r.country, value: (r) => r.visitors, sub: (r) => delta(r.visitors, r.prev) });
+  const byer = card(4, "Byer", "«Ukjent by» er besøk Plausible ikke kunne plassere");
+  bars(byer, d.cities.slice(0, 12), { label: (r) => (r.code && r.code !== "NO" ? `${r.city} (${r.country})` : r.city), value: (r) => r.visitors });
   const dev = card(4, "Enheter");
+  dev.classList.replace("span-4", "span-12");
   const DEV = { Mobile: "📱 Mobil", Desktop: "💻 PC", Tablet: "Nettbrett" };
   bars(dev, d.devices, { label: (r) => DEV[r.device] ?? r.device, value: (r) => r.visitors });
-  app.append(other, land, dev);
+  const kart = card(4, "Kart", "Norske byer, sirkelen vokser med antall besøkende");
+  cityMap(kart, d.cities);
+  app.append(kart, byer, land, dev, other);
 
   // Oppskrifter uten besøk
   const zero = d.recipes.filter((r) => r.visitors === 0).sort((a, b) => b.date.localeCompare(a.date));
