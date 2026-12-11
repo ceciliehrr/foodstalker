@@ -36,7 +36,7 @@
         <p class="fs-footer-gdpr-text">
           {{ lang === "en" ? "Like what we do?" : "Liker du det vi gjør?" }}
           <a
-            class="fs-link"
+            class="fs-link plausible-event-name=Kaffe plausible-event-plassering=bunntekst"
             href="https://buymeacoffee.com/foodstalker"
             target="_blank"
             rel="noopener"

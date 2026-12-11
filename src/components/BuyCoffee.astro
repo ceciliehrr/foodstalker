@@ -5,14 +5,14 @@ export interface Props {
   lang?: Lang;
 }
 const { lang = "no" } = Astro.props;
-export const COFFEE_URL = "https://buymeacoffee.com/foodstalker";
+const COFFEE_URL = "https://buymeacoffee.com/foodstalker";
 ---
 
 <div class="buy-coffee">
   <h2 class="buy-coffee__title">☕ {t(lang, "coffee.title")}</h2>
   <p>{t(lang, "coffee.text")}</p>
   <a
-    class="fs-btn fs-btn--primary buy-coffee__button"
+    class="fs-btn fs-btn--primary buy-coffee__button plausible-event-name=Kaffe plausible-event-plassering=oppskrift"
     href={COFFEE_URL}
     target="_blank"
     rel="noopener"

@@ -70,11 +70,12 @@ const altEn = new URL(translatePath(Astro.url.pathname, "en"), Astro.site).href;
     <link rel="dns-prefetch" href="https://plausible.io" />
     <link rel="dns-prefetch" href="https://foodstalker.b-cdn.net" />
 
-    <!-- Analytics - load with better strategy -->
+    <!-- Plausible: besøk + klikk på lenker ut av siden + egne hendelser
+         (class="plausible-event-name=…", f.eks. kaffeknappen) -->
     <script
       defer
       data-domain="foodstalker.no"
-      src="https://plausible.io/js/script.js"></script>
+      src="https://plausible.io/js/script.outbound-links.tagged-events.js"></script>
 
     <title>{title === "Foodstalker" ? title : `${title} | Foodstalker`}</title>
   </head>
