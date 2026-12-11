@@ -1283,7 +1283,8 @@
       "ice",
       "gin",
       "party"
-    ]
+    ],
+    "time": "Quick"
   },
   "limoncello-sour": {
     "title": "Limoncello Sour",
@@ -1387,7 +1388,8 @@
       "cocktail",
       "drink",
       "sugar syrup"
-    ]
+    ],
+    "time": "A few days, then very quick"
   },
   "potetsalat": {
     "title": "Potato Salad",
@@ -1958,7 +1960,8 @@
       "party",
       "festive dinner",
       "easter"
-    ]
+    ],
+    "time": "9–10 hours"
   },
   "ribbe": {
     "title": "Christmas Pork Belly (Juleribbe)",
@@ -2326,7 +2329,8 @@
       "sauerkraut",
       "roast potatoes",
       "stirred lingonberries"
-    ]
+    ],
+    "time": "All day"
   },
   "saltkaramellsaus": {
     "title": "Salted Caramel Sauce",
@@ -4331,7 +4335,8 @@
       "bread",
       "hiking food",
       "17 May"
-    ]
+    ],
+    "time": "Overnight"
   },
   "enkel-tomatsaus": {
     "title": "Simple Tomato Sauce",
@@ -5976,7 +5981,8 @@
       "new year",
       "easter",
       "17 May"
-    ]
+    ],
+    "time": "2–3 days"
   },
   "eplekake": {
     "title": "Apple Cake",
@@ -7635,7 +7641,8 @@
       "christmas baking",
       "ginger",
       "sweet"
-    ]
+    ],
+    "time": "All day and overnight"
   },
   "juleflesk": {
     "title": "Christmas Gummies (Juleflesk)",
@@ -7855,7 +7862,8 @@
       "christmas baking",
       "seven kinds",
       "the 7 kinds"
-    ]
+    ],
+    "time": "max 1 hour"
   },
   "vørterbrød": {
     "title": "Christmas Malt Bread (Vørterbrød)",
@@ -8952,7 +8960,8 @@
       "syrup",
       "side",
       "summer"
-    ]
+    ],
+    "time": "approx. 1 hour"
   },
   "multesirup": {
     "title": "Cloudberry Syrup",

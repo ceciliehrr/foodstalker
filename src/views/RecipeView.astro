@@ -92,12 +92,15 @@ function toIsoDuration(time: string | number | undefined): string | undefined {
     const t = String(time).toLowerCase().trim();
     const m = t.match(/(\d+)\s*(?:min|minutter?)/);
     if (m) return parseInt(m[1]);
+    const d = t.match(/(\d+)\s*døgn/);
+    if (d) return parseInt(d[1]) * 24 * 60;
     const h = t.match(/(\d+(?:[.,]\d+)?)\s*(?:timer?|h)/);
     if (h) return Math.round(parseFloat(h[1].replace(",", ".")) * 60);
     const r = t.match(/(\d+)\s*-\s*(\d+)\s*(?:timer?|h)/);
     if (r) return Math.round(((parseInt(r[1]) + parseInt(r[2])) / 2) * 60);
-    return 30;
+    return undefined; // «hele da'n», «over natta» o.l. – utelat heller enn å gjette
   })();
+  if (!minutes) return undefined;
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;
   return h > 0 ? `PT${h}H${m > 0 ? `${m}M` : ""}` : `PT${m}M`;
@@ -120,7 +123,8 @@ const schema = {
   ...(post.keywords?.length ? { "keywords": post.keywords.join(", ") } : {}),
   "author": { "@type": "Person", "name": post.chef || "Foodstalker" },
   ...(post.date ? { "datePublished": post.date } : {}),
-  ...(post.time ? { "totalTime": toIsoDuration(post.time) } : {}),
+  // Norsk tid (tall eller norsk tekst) – parseren kjenner norske ord
+  ...(toIsoDuration(recipe.time) ? { "totalTime": toIsoDuration(recipe.time) } : {}),
   ...(post.portions ? { "recipeYield": `${post.portions} ${lang === "en" && post.portions === 1 ? "serving" : t(lang, "recipe.portionsShort")}` } : {}),
   ...(post.category ? { "recipeCategory": post.category } : {}),
   "recipeIngredient": recipeIngredients,

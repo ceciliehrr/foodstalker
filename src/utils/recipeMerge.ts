@@ -15,6 +15,8 @@ export interface RecipeTranslation {
   equipment?: Item[];
   images?: { alt?: string }[];
   keywords?: string[];
+  /** Bare når norsk tid er tekst («hele da'n») – tall vises likt på begge språk */
+  time?: string;
 }
 
 const pick = <T,>(value: T | undefined, fallback: T): T =>
@@ -41,6 +43,7 @@ export function mergeTranslation(recipe: any, en: RecipeTranslation | undefined,
     longDescription: pick(en.longDescription, recipe.longDescription),
     tips: pick(en.tips, recipe.tips),
     keywords: pick(en.keywords, recipe.keywords),
+    time: typeof recipe.time === "string" ? pick(en.time, recipe.time) : recipe.time,
     steps: (recipe.steps ?? []).map((step: any, i: number) => ({
       ...step,
       title: pick(en.steps?.[i]?.title, step.title),
