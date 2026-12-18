@@ -18489,5 +18489,193 @@
       }
     ],
     "keywords": ["havregrøt", "grøt", "jul", "frokost", "pepperkakekrydder"]
+  },
+  {
+    "id": "sjakkruter",
+    "imageurl": "https://foodstalker.b-cdn.net/2026/sjakkruter/main.jpg",
+    "alt": "sjakkruter formet som hjerter på hvit og blå tallerken, med julekuler og kakepose i bakgrunnen",
+    "title": "Sjakkruter som julehjerter",
+    "date": "2026-12-18",
+    "category": "søtt",
+    "bakst": true,
+    "description": "Lag sjakkruter som julehjerter for å imponere svigers! Dette er snikskryt-gaven på sitt beste.",
+    "longDescription": "Hjemmelaget er alltid best, dette får du også til! Trikset er å bygge en blokk med 16 små ruter og feste en lys og en mørk bue på toppen, så får hver skive form som et flettet julehjerte. Det krever litt tålmodighet og en linjal, men belønningen er kaker som får alle til å spørre hvordan du fikk det til.",
+    "time": 120,
+    "portions": 21,
+    "tips": "Kald deig er alt. Blir den myk og klissete underveis, ta en pause og la den stivne i kjøleskapet før du fortsetter. Vil du heller ha klassiske sjakkruter, dropper du buene og skjærer rett i ruteblokken. Blokken tåler fryseren godt, så du kan forberede den i god tid og steke ferske kaker når det passer. Ferdige kaker holder seg i flere uker i en boks med lokk.",
+    "chef": "Trines matblogg",
+    "tipsurl": "https://trinesmatblogg.no/recipe/sjakkruter-julekurver/",
+    "ingredients": [
+      {
+        "title": "Grunndeig",
+        "ingredients": [
+          {
+            "quantity": "250 g",
+            "name": "hvetemel",
+            "details": ""
+          },
+          {
+            "quantity": "100 g",
+            "name": "melis",
+            "details": ""
+          },
+          {
+            "quantity": "200 g",
+            "name": "smør",
+            "details": "mykt"
+          }
+        ]
+      },
+      {
+        "title": "Lys deig",
+        "ingredients": [
+          {
+            "quantity": "2 ts",
+            "name": "vaniljesukker",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Mørk deig",
+        "ingredients": [
+          {
+            "quantity": "2 ss",
+            "name": "kakao",
+            "details": ""
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Deig",
+        "description": "Ha smøret i romtemperatur så det er mykt. Rør smør, hvetemel og melis sammen, for hånd eller i kjøkkenmaskin med k-krok, til du har en smidig deig uten melklumper."
+      },
+      {
+        "title": "",
+        "description": "Del deigen i to like store klumper (mål og del på to). Kna vaniljesukker inn i den ene og kakao inn i den andre, til fargen er jevn. Dette kan også gjøres i maskinen."
+      },
+      {
+        "title": "Kjevle ut",
+        "description": "Ta litt over halvparten av den lyse deigen og kjevle ut et rektangel på 15 × 10 cm, 1 cm tykt. Gjør det samme med den mørke. Resten av deigen trenger du til buene."
+      },
+      {
+        "title": "Skjær remser",
+        "description": "Bruk linjal og skarp kniv, og skjær åtte lyse og åtte mørke remser på 1 × 1 cm, 15 cm lange. Sett remsene i kjøleskapet i 10 minutter så de blir lettere å flytte.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/remser.svg",
+          "alt": "Én lys og én mørk deigplate på 15 × 10 cm, delt i 8 remser på 1 cm og en rest på 2 cm",
+          "width": 820,
+          "height": 450
+        }
+      },
+      {
+        "title": "Bygg sjakkmønsteret",
+        "description": "Legg fire remser ved siden av hverandre, lys – mørk – lys – mørk. Neste lag starter med mørk, så annenhver farge oppover. Klem lett sammen etter hvert lag så det ikke blir luft mellom remsene.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/lag-for-lag.svg",
+          "alt": "Fire lag med lyse og mørke remser stablet i sjakkmønster, sett fra kortenden",
+          "width": 820,
+          "height": 300
+        }
+      },
+      {
+        "title": "",
+        "description": "Når alle fire lagene er på plass, har du en kvadratisk blokk på 4 × 4 × 15 cm. Skal du bare ha klassiske sjakkruter, hopp rett til kjøling og skjæring.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/blokk.svg",
+          "alt": "Ferdig deigblokk på 4 × 4 × 15 cm med sjakkmønster på kortenden",
+          "width": 820,
+          "height": 410
+        }
+      },
+      {
+        "title": "Lag buene",
+        "description": "Rull resten av den lyse og den mørke deigen til hver sin pølse, ca. 4 cm tykk og 15 cm lang. Skjær pølsene på langs så du får halvsirkler. Du trenger én lys og én mørk halvdel. Rekker ikke deigen til hele lengden, lag en kortere hjerteblokk.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/polser.svg",
+          "alt": "Én lys og én mørk deigpølse på 15 cm deles på langs til halvsirkler",
+          "width": 820,
+          "height": 340
+        }
+      },
+      {
+        "title": "Sett sammen hjertet",
+        "description": "Vipp blokken 45 grader så den står på en kant, som en ruter sett fra enden. Legg den lyse buen med flatsiden mot den ene øvre siden og den mørke mot den andre. Klem forsiktig langs hele blokken, spiss til bunnen og rund av buene med fingrene.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/hjerte.svg",
+          "alt": "Sjakkblokken settes på skrå med en lys og en mørk halvsirkel på hver øvre side, og presses sammen til et hjerte",
+          "width": 820,
+          "height": 390
+        }
+      },
+      {
+        "title": "",
+        "description": "Pakk blokken inn og sett den kaldt i minst en halvtime. Jo kaldere, jo penere skiver."
+      },
+      {
+        "title": "Skjær og stek",
+        "description": "Skjær blokken i skiver på ca. 7 mm med en skarp kniv uten tagger. Legg skivene på brett med bakepapir. 15 cm blokk gir rundt 21 kaker."
+      },
+      {
+        "title": "",
+        "description": "Stek på 175 grader over- og undervarme i 10-12 minutter. Kakene er ferdige når den lyse deigen akkurat har fått en gyllen kant. Flytt dem over på rist når de har stivnet litt."
+      }
+    ],
+    "equipment": [
+      {
+        "name": "linjal",
+        "details": ""
+      },
+      {
+        "name": "skarp kniv",
+        "details": "glatt, ikke tagget"
+      },
+      {
+        "name": "bakepapir",
+        "details": ""
+      }
+    ],
+    "images": [
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01869.jpg",
+        "alt": "ferdigstekte sjakkrutehjerter på rad på bakepapir"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01880.jpg",
+        "alt": "ustekte sjakkrutehjerter i lys og mørk deig på bakepapir"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01903.jpg",
+        "alt": "rader med stekte sjakkrutehjerter, nært utsnitt"
+      },
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01888.jpg",
+        "alt": "sjakkrutehjerter stablet på hvit og blå tallerken med julekuler rundt"
+      },
+      {
+        "orientation": "landscape",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01869.jpg",
+        "alt": "stekte sjakkruter formet som hjerter på bakepapir"
+      },
+      {
+        "orientation": "portrait",
+        "url": "https://foodstalker.b-cdn.net/2026/sjakkruter/DSC01891.jpg",
+        "alt": "tallerken med sjakkrutehjerter, julekuler og pose med kaker i bakgrunnen"
+      }
+    ],
+    "keywords": [
+      "sjakkruter",
+      "julekaker",
+      "sju slag",
+      "hjerter",
+      "småkaker",
+      "jul"
+    ]
   }
 ]

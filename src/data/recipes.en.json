@@ -1,4 +1,156 @@
 {
+  "sjakkruter": {
+    "title": "Checkerboard Christmas Hearts",
+    "alt": "checkerboard cookies shaped like hearts on a white and blue plate, with baubles and a bag of cookies in the background",
+    "description": "Checkerboard cookies in a festive mood – squares in the middle, curves on top, and suddenly you have hearts.",
+    "longDescription": "Regular checkerboard cookies are lovely, but this year we wanted hearts on the cookie platter. The trick is to build a block of 16 small squares and attach a light and a dark curve on top, so every slice looks like a woven Scandinavian Christmas heart. It takes a little patience and a ruler, but the reward is cookies that make everyone ask how you did it.",
+    "tips": "Cold dough is everything. If it turns soft and sticky along the way, take a break and let it firm up in the fridge before you carry on. Prefer classic checkerboard cookies? Skip the curves and slice the square block straight away. The block freezes well, so you can prepare it well ahead and bake fresh cookies whenever it suits you. Baked cookies keep for several weeks in a tin with a lid.",
+    "ingredients": [
+      {
+        "title": "Base dough",
+        "ingredients": [
+          {
+            "name": "plain flour",
+            "details": ""
+          },
+          {
+            "name": "icing sugar",
+            "details": ""
+          },
+          {
+            "name": "butter",
+            "details": "soft"
+          }
+        ]
+      },
+      {
+        "title": "Light dough",
+        "ingredients": [
+          {
+            "name": "vanilla sugar",
+            "details": ""
+          }
+        ]
+      },
+      {
+        "title": "Dark dough",
+        "ingredients": [
+          {
+            "name": "cocoa powder",
+            "details": ""
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Dough",
+        "description": "Leave the butter at room temperature until soft. Mix butter, flour and icing sugar, by hand or in a stand mixer, until you have a smooth dough with no lumps of flour."
+      },
+      {
+        "title": "",
+        "description": "Divide the dough into two equal pieces. Knead vanilla sugar into one and cocoa into the other until the colour is even."
+      },
+      {
+        "title": "Roll out",
+        "description": "Take a little over half of the light dough and roll it into a rectangle of 15 × 10 cm, 1 cm thick. Do the same with the dark dough. You will need the rest of the dough for the curves."
+      },
+      {
+        "title": "Cut strips",
+        "description": "Using a ruler and a sharp knife, cut eight light and eight dark strips of 1 × 1 cm, 15 cm long. Chill the strips for 10 minutes so they are easier to move.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/remser-en.svg",
+          "alt": "A light and a dark sheet of dough, 15 × 10 cm, cut into 8 strips of 1 cm with 2 cm left over"
+        }
+      },
+      {
+        "title": "Build the checkerboard",
+        "description": "Lay four strips side by side, light – dark – light – dark. The next layer starts with dark, alternating colours as you go up. Press gently after each layer so there is no air between the strips.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/lag-for-lag-en.svg",
+          "alt": "Four layers of light and dark strips stacked in a checkerboard pattern, seen from the short end"
+        }
+      },
+      {
+        "title": "",
+        "description": "Once all four layers are in place, you have a square block of 4 × 4 × 15 cm. If you just want classic checkerboard cookies, skip straight to chilling and slicing.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/blokk-en.svg",
+          "alt": "Finished dough block of 4 × 4 × 15 cm with a checkerboard pattern on the end"
+        }
+      },
+      {
+        "title": "Make the curves",
+        "description": "Roll the rest of the light and dark dough into a log each, about 4 cm thick and 15 cm long. Cut the logs lengthways into half-moons. You need one light and one dark half. If there is not enough dough for the full length, make a shorter heart block.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/polser-en.svg",
+          "alt": "A light and a dark log of dough, 15 cm long, cut lengthways into half-moons"
+        }
+      },
+      {
+        "title": "Assemble the heart",
+        "description": "Tip the block 45 degrees so it stands on an edge, like a diamond seen from the end. Place the light curve flat side down on one upper side and the dark curve on the other. Press gently along the whole block, pinch the bottom into a point and round off the curves with your fingers.",
+        "image": {
+          "url": "/illustrasjoner/sjakkruter/hjerte-en.svg",
+          "alt": "The checkerboard block tilted on its edge with a light and a dark half-moon on each upper side, pressed together into a heart"
+        }
+      },
+      {
+        "title": "",
+        "description": "Wrap the block and chill it for at least half an hour. The colder it is, the neater the slices."
+      },
+      {
+        "title": "Slice and bake",
+        "description": "Cut the block into slices of about 7 mm with a sharp, non-serrated knife. Place the slices on trays lined with baking paper. A 15 cm block makes around 21 cookies."
+      },
+      {
+        "title": "",
+        "description": "Bake at 175 °C, top and bottom heat, for 10–12 minutes. The cookies are done when the light dough has just turned golden at the edges. Move them to a rack once they have firmed up a little."
+      }
+    ],
+    "equipment": [
+      {
+        "name": "ruler",
+        "details": ""
+      },
+      {
+        "name": "sharp knife",
+        "details": "smooth, not serrated"
+      },
+      {
+        "name": "baking paper",
+        "details": ""
+      }
+    ],
+    "images": [
+      {
+        "alt": "baked checkerboard hearts in rows on baking paper"
+      },
+      {
+        "alt": "unbaked checkerboard hearts in light and dark dough on baking paper"
+      },
+      {
+        "alt": "rows of baked checkerboard hearts, close-up"
+      },
+      {
+        "alt": "checkerboard hearts stacked on a white and blue plate with baubles around"
+      },
+      {
+        "alt": "baked heart-shaped checkerboard cookies on baking paper"
+      },
+      {
+        "alt": "plate of checkerboard hearts, baubles and a bag of cookies in the background"
+      }
+    ],
+    "keywords": [
+      "checkerboard cookies",
+      "christmas cookies",
+      "hearts",
+      "biscuits",
+      "christmas",
+      "baking"
+    ]
+  },
   "julehavregrøt": {
     "title": "Christmas Oatmeal",
     "alt": "oatmeal with cherry jam, almonds and raisins in a blue porcelain bowl, with orange slices and a cinnamon stick around it",

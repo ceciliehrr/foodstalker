@@ -1,7 +1,16 @@
 ---
+export interface StepImage {
+  url: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export interface Step {
   title: string;
   description: string;
+  /** Valgfri illustrasjon som forklarer steget (f.eks. SVG i public/illustrasjoner/) */
+  image?: StepImage;
 }
 
 export interface Props {
@@ -16,7 +25,21 @@ const { steps } = Astro.props;
   steps.map((step, index) => (
     <ul class="fs-step" data-key={index}>
       {step.title && <h3>{step.title}</h3>}
-      <li class="fs-step__description" set:html={step.description} />
+      <li class="fs-step__description">
+        <Fragment set:html={step.description} />
+        {step.image && (
+          <figure class="fs-step__figure">
+            <img
+              src={step.image.url}
+              alt={step.image.alt}
+              width={step.image.width}
+              height={step.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        )}
+      </li>
     </ul>
   ))
 }
@@ -40,6 +63,19 @@ const { steps } = Astro.props;
     &__description {
       @include get-text("fs-oppskrift-steps");
       padding: 16px 32px 16px 0;
+    }
+    &__figure {
+      margin: 16px 0 0;
+      padding: 12px;
+      max-width: 640px;
+      background-color: var(--fs-berries-50);
+      border-radius: 8px;
+
+      & img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
     }
   }
 </style>

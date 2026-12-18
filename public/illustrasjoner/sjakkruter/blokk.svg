@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 410" width="820" height="410" role="img">
+<title>Ferdig deigblokk på 4 × 4 × 15 cm med sjakkmønster på kortenden</title>
+<polygon points="90,175 130,175 600,35 560,35" fill="#6f4a35" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="130,175 170,175 640,35 600,35" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="170,175 210,175 680,35 640,35" fill="#6f4a35" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="210,175 250,175 720,35 680,35" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="250,295 250,335 720,195 720,155" fill="#573826" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="250,255 250,295 720,155 720,115" fill="#d9c592" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="250,215 250,255 720,115 720,75" fill="#573826" stroke="#9b8467" stroke-width="1.2"/>
+<polygon points="250,175 250,215 720,75 720,35" fill="#d9c592" stroke="#9b8467" stroke-width="1.2"/>
+<rect x="90" y="295" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="130" y="295" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="170" y="295" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="210" y="295" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="90" y="255" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="130" y="255" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="170" y="255" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="210" y="255" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="90" y="215" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="130" y="215" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="170" y="215" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="210" y="215" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="90" y="175" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="130" y="175" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="170" y="175" width="40" height="40" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<rect x="210" y="175" width="40" height="40" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<path d="M90,353 V361 H250 V353" fill="none" stroke="#4b5563" stroke-width="2"/><text x="170.0" y="385" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#4b5563" text-anchor="middle">4 cm</text>
+<path d="M76,175 H68 V335 H76" fill="none" stroke="#4b5563" stroke-width="2"/><text font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563" text-anchor="middle" transform="translate(56,255.0) rotate(-90)">4 cm</text>
+<line x1="268" y1="353" x2="738" y2="213" stroke="#4b5563" stroke-width="2"/>
+<text font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" fill="#4b5563" text-anchor="middle" transform="translate(513.0,309.0) rotate(-16.6)">15 cm</text>
+</svg>

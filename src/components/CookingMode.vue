@@ -133,6 +133,16 @@
               ></label>
             </li>
           </ul>
+          <img
+            v-if="step.image"
+            class="cm-step__image"
+            :src="step.image.url"
+            :alt="step.image.alt"
+            :width="step.image.width"
+            :height="step.image.height"
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </div>
       <div class="reset">
@@ -335,6 +345,13 @@ button {
   font-size: 0.8rem;
   color: var(--fs-gray-600);
   margin: 0.5rem 0 0;
+}
+.cm-step__image {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0.5rem 0 0.5rem 2rem;
 }
 .cm-step {
   padding: 0.5rem 0.75rem;

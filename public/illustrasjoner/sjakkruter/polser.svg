@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" width="820" height="340" role="img">
+<title>Én lys og én mørk deigpølse på 15 cm deles på langs til halvsirkler</title>
+<rect x="50" y="40" width="300" height="80" fill="#ecdcb0"/><ellipse cx="350" cy="80.0" rx="16" ry="40.0" fill="#d9c592"/><path d="M50,40 H350 M50,120 H350" stroke="#9b8467" stroke-width="1.5"/><ellipse cx="50" cy="80.0" rx="16" ry="40.0" fill="#f5ead0" stroke="#9b8467" stroke-width="1.5"/><line x1="34" y1="80.0" x2="366" y2="80.0" stroke="#c06c7e" stroke-width="3" stroke-dasharray="10 7"/>
+<path d="M50,144 V152 H350 V144" fill="none" stroke="#4b5563" stroke-width="2"/><text x="200.0" y="176" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#4b5563" text-anchor="middle">15 cm</text>
+<path d="M150.0,290 A50,50 0 0 1 250.0,290 Z" fill="#ecdcb0" stroke="#9b8467" stroke-width="1.5"/>
+<text x="200.0" y="318" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">Ø 4 cm, delt på langs</text>
+<rect x="450" y="40" width="300" height="80" fill="#6f4a35"/><ellipse cx="750" cy="80.0" rx="16" ry="40.0" fill="#573826"/><path d="M450,40 H750 M450,120 H750" stroke="#9b8467" stroke-width="1.5"/><ellipse cx="450" cy="80.0" rx="16" ry="40.0" fill="#85604a" stroke="#9b8467" stroke-width="1.5"/><line x1="434" y1="80.0" x2="766" y2="80.0" stroke="#c06c7e" stroke-width="3" stroke-dasharray="10 7"/>
+<path d="M450,144 V152 H750 V144" fill="none" stroke="#4b5563" stroke-width="2"/><text x="600.0" y="176" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#4b5563" text-anchor="middle">15 cm</text>
+<path d="M550.0,290 A50,50 0 0 1 650.0,290 Z" fill="#6f4a35" stroke="#9b8467" stroke-width="1.5"/>
+<text x="600.0" y="318" font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#4b5563" text-anchor="middle">Ø 4 cm, delt på langs</text>
+</svg>

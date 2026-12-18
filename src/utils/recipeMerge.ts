@@ -10,7 +10,7 @@ export interface RecipeTranslation {
   description?: string;
   longDescription?: string;
   tips?: string;
-  steps?: { title?: string; description?: string }[];
+  steps?: { title?: string; description?: string; image?: { url?: string; alt?: string } }[];
   ingredients?: { title?: string; ingredients?: Item[] }[];
   equipment?: Item[];
   images?: { alt?: string }[];
@@ -48,6 +48,14 @@ export function mergeTranslation(recipe: any, en: RecipeTranslation | undefined,
       ...step,
       title: pick(en.steps?.[i]?.title, step.title),
       description: pick(en.steps?.[i]?.description, step.description),
+      ...(step.image && {
+        image: {
+          ...step.image,
+          // Egen url når illustrasjonen har tekst (f.eks. hjerte-en.svg)
+          url: pick(en.steps?.[i]?.image?.url, step.image.url),
+          alt: pick(en.steps?.[i]?.image?.alt, step.image.alt),
+        },
+      }),
     })),
     ingredients: (recipe.ingredients ?? []).map((group: any, gi: number) => ({
       ...group,
