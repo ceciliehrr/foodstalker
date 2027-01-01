@@ -1,6 +1,6 @@
 ---
 import Navbar from "../components/Navbar.vue";
-import { activeTheme } from "../config/themes.js";
+import { frontDecoration } from "../config/themes.js";
 import Footer from "../components/Footer.vue";
 import "../styles/main.scss";
 import { t, translatePath, getLangFromUrl, type Lang } from "../i18n";
@@ -87,7 +87,7 @@ const altEn = new URL(translatePath(Astro.url.pathname, "en"), Astro.site).href;
           client:idle
           lang={lang}
           currentPath={Astro.url.pathname}
-          showNisse={activeTheme === "jul" && (Astro.url.pathname === "/" || Astro.url.pathname === "/en/")}
+          decoration={Astro.url.pathname === "/" || Astro.url.pathname === "/en/" ? frontDecoration : null}
         />
       )
     }

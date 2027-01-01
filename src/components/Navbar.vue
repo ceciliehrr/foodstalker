@@ -60,7 +60,8 @@
         </div>
         <span v-else><span class="close"></span></span>
       </button>
-      <Rampenisse v-if="showNisse" />
+      <Rampenisse v-if="decoration === 'nisse'" />
+      <Fyrverkeri v-if="decoration === 'fyrverkeri'" />
     </div>
     <nav class="mobile-menu" v-show="showMobileMenu">
       <ul>
@@ -111,6 +112,7 @@
 
 <script>
 import Rampenisse from "./Rampenisse.vue";
+import Fyrverkeri from "./Fyrverkeri.vue";
 import { t, localize, translatePath } from "../i18n";
 
 // Alle sider finnes nå på engelsk (/en/...). Beholdt som én funksjon i tilfelle
@@ -127,12 +129,12 @@ const CATEGORIES = [
 ];
 
 export default {
-  components: { Rampenisse },
+  components: { Rampenisse, Fyrverkeri },
   props: {
     lang: { type: String, default: "no" },
     currentPath: { type: String, default: "/" },
-    // Rampenissen som drysser snø – settes av Layout.astro i julen på forsiden
-    showNisse: { type: Boolean, default: false },
+    // Pynt på streken under menyen på forsiden ("nisse", "fyrverkeri" eller null) – settes av Layout.astro
+    decoration: { type: String, default: null },
   },
   computed: {
     otherLang() {

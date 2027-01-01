@@ -8,7 +8,10 @@ import sitronEmoji from "../assets/tema/lemon.svg";
 import hostEmoji from "../assets/tema/fallen-leaf.svg";
 
 // Sesongtemaet som fremheves på forsiden (snarveiraden). Bytt når sesongen skifter.
-export const activeTheme = "jul";
+export const activeTheme = "sitron";
+
+// Pynten på streken under menyen på forsiden: "nisse" (jul), "fyrverkeri" (nyttår) eller null.
+export const frontDecoration = "fyrverkeri";
 
 export const themes = {
   jul: {
@@ -47,19 +50,23 @@ export const themes = {
   },
   sitron: {
     keyword: "sitron",
-    title: "Sitron oppskrifter",
+    title: "Sitronoppskrifter",
     titleEn: "Lemon recipes",
     description:
-      "Amalfisitroner er i sesong og kan kjøpes i butikken i januar og februar, lag noe godt med sitroner",
+      "Amalfisitroner er i sesong og kan kjøpes i butikken i januar og februar, lag noe godt med sitroner.",
     emoji: sitronEmoji,
-    dividerText: "Sitron Oppskrifter",
+    // Snarveikortet på forsiden ("Utforsk mer")
+    shortcut: "Sitronsesong",
+    shortcutEn: "Lemon season",
+    shortcutEmoji: "🍋",
+    dividerText: "Sitronoppskrifter",
     descriptionEn:
       "Amalfi lemons are in season and in the shops in January and February – make something delicious with lemons.",
     dividerTextEn: "Lemon recipes",
     introTextEn:
       "Amalfi lemons are in season and in the shops in January and February – make something delicious with lemons.",
     introText:
-      "Amalfisitroner er i sesong og kan kjøpes i butikken i januar og februar, lag noe godt med sitroner",
+      "Amalfisitroner er i sesong og kan kjøpes i butikken i januar og februar, lag noe godt med sitroner.",
   },
   grill: {
     keyword: ["grill", "grillmat"],

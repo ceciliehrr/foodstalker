@@ -2,13 +2,17 @@
 import { Image } from "astro:assets";
 import sitron from "../assets/sitron2.jpg";
 import { t, localize, type Lang } from "../i18n";
+import { activeTheme, getTheme } from "../config/themes.js";
 const { lang = "no" } = Astro.props as { lang?: Lang };
+// A-en i tittelen er emojien til sesongtemaet og lenker til temasiden
+const theme = getTheme(activeTheme);
+const themeLabel = lang === "en" ? theme?.shortcutEn ?? theme?.titleEn : theme?.shortcut ?? theme?.title;
 ---
 
 <div class="fs-banner fade-in">
   <div class="fs-banner__text">
     <h1 class="bannerTitle">
-      F O O D S T <a href={localize("/jul", lang)} class="fs-banner__christmastreeLink" aria-label={lang === "en" ? "Christmas recipes" : "Juleoppskrifter"}>🎄</a> L K
+      F O O D S T <a href={localize(`/${activeTheme}`, lang)} class="fs-banner__themeLink" aria-label={themeLabel}>{theme?.shortcutEmoji ?? "A"}</a> L K
       E R
     </h1>
     <p>{t(lang, "home.tagline")}</p>
@@ -59,7 +63,7 @@ const { lang = "no" } = Astro.props as { lang?: Lang };
         max-width: 20rem;
       }
     }
-    &__christmastreeLink {
+    &__themeLink {
       text-decoration: none !important;
       display: inline-block;
       color: var(--fs-black);
