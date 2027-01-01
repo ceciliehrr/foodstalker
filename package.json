@@ -33,17 +33,17 @@
     "proxy": "mkcert -install && mkcert localhost && local-ssl-proxy --source 3010 --target 3000 --cert localhost.pem --key localhost-key.pem"
   },
   "devDependencies": {
-    "@astrojs/sitemap": "^3.7.3",
-    "@astrojs/vue": "^7.1.2",
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.1.7",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
-    "astro": "^7.4.4",
+    "astro": "^7.5.8",
     "leaflet": "^1.9.4",
     "prettier": "^3.8.3",
     "prettier-plugin-astro": "^0.14.1",
     "vue": "^3.5.33"
   },
   "dependencies": {
-    "@astrojs/netlify": "^8.2.10",
+    "@astrojs/netlify": "^8.3.1",
     "@netlify/plugin-csp-nonce": "^1.6.2",
     "@notionhq/client": "^2.3.0",
     "@takuma-ru/vue-swipe-modal": "^5.0.5",
