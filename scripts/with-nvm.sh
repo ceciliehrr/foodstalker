@@ -6,7 +6,11 @@ cd "$ROOT"
 PATH="$ROOT/node_modules/.bin:$PATH"
 
 export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
-if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+# På GitHub Actions (CI) har setup-node allerede riktig Node fra .nvmrc, og nvm nekter
+# å kjøre når npm har satt npm_config_prefix (avslutter med kode 11). Hopp over nvm der.
+if [[ -z "${CI:-}" && -s "$NVM_DIR/nvm.sh" ]]; then
+  # Lokalt kan npm også ha satt denne, og da nekter nvm på samme måte
+  unset npm_config_prefix
   # shellcheck source=/dev/null
   . "$NVM_DIR/nvm.sh"
   if [[ -f .nvmrc ]]; then
