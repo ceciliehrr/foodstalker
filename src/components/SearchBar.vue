@@ -224,7 +224,7 @@
               {{ l("Prøv å fjerne noen filtre, eller søk på noe annet", "Try removing some filters, or search for something else") }}
             </p>
             <p v-else-if="search">
-              {{ l("Prøv et kortere søkeord eller sjekk stavemåten", "Try a shorter search term or check the spelling") }}
+              {{ l("Be Cec&Pete om å lage det!", "Ask Cec&Pete to make it!") }}
             </p>
             <p v-else>{{ l("Prøv å fjerne noen filtre", "Try removing some filters") }}</p>
           </div>
@@ -274,9 +274,6 @@
 </template>
 
 <script lang="ts">
-import getRecipes from "../data/recipes.json";
-import { mergeTranslation } from "../utils/recipeMerge";
-import { loadTranslations } from "../utils/loadTranslations";
 import SmallCards from "./cards/SmallCards.vue";
 import Grid from "./Grid.vue";
 import FilterBox from "./FilterBox.vue";
@@ -306,9 +303,8 @@ export default {
   data() {
     return {
       search: "",
-      // På engelsk byttes dette til oversatt tekst når oversettelsene er lastet
-      // (se mounted). Originalen ligger da i `original`.
-      recipes: getRecipes,
+      // Hentes fra /sok.json (eller /en/sok.json) i mounted – se utils/searchData.ts
+      recipes: [] as any[],
       showRecipes: 20,
       showSuggestions: false,
       selectedDifficulties: [] as string[],
@@ -344,9 +340,11 @@ export default {
 
   async mounted() {
     // Initialize search index
-    if (this.lang === "en") {
-      const translations = await loadTranslations();
-      this.recipes = getRecipes.map((r) => mergeTranslation(r, translations[r.id], "en"));
+    try {
+      const res = await fetch(this.lang === "en" ? "/en/sok.json" : "/sok.json");
+      this.recipes = await res.json();
+    } catch (e) {
+      console.error("Kunne ikke hente søkedata", e);
     }
     this.searchIndex = new RecipeSearchIndex(this.recipes);
     // Set loading to false after search index is ready

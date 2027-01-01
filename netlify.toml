@@ -17,3 +17,10 @@
     X-XSS-Protection = "1; mode=block"
     Referrer-Policy = "same-origin"
     Permissions-Policy = "camera=(), microphone=()"
+
+# Filene i /_astro/ får nytt navn (hash) når innholdet endres, så nettleseren
+# kan trygt beholde dem i et år uten å spørre Netlify på nytt.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

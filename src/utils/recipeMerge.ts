@@ -1,6 +1,6 @@
 // Slår sammen norsk oppskrift og engelsk oversettelse. Ligger i egen fil uten
 // import av recipes.en.json, så Vue-komponenter kan bruke den uten å få hele
-// oversettelsesfila i JavaScript-pakken (de laster den selv med loadTranslations).
+// oversettelsesfila i JavaScript-pakken (søket henter ferdig oversatte data fra /en/sok.json).
 import type { Lang } from "../i18n";
 
 type Item = { name?: string; details?: string };

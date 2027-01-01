@@ -182,6 +182,8 @@ function getTechniqueScore(techniqueAnalysis: any): number {
  * Returns a score from 0-100 where higher = more difficult
  */
 export function calculateDifficulty(input: Recipe): RecipeDifficulty {
+  // Søkedataene (/sok.json) har vanskelighetsgraden ferdig utregnet ved bygging
+  if ((input as any).difficulty?.level) return (input as any).difficulty;
   // Oversatte oppskrifter (recipeContent.ts) har den norske originalen i
   // `original` – teknikkene gjenkjennes på norske ord, så bruk den.
   const recipe: Recipe = (input as any).original ?? input;
